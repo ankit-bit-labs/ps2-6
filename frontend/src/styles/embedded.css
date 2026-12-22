@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Embedded legacy dashboard overrides
+   --------------------------------------------------------------------------
+   Each migrated dashboard was originally a standalone app with its own
+   full-height shell, sidebar offset, background and footer. When rendered
+   inside the unified DashboardLayout (`.pm-embedded`), those outer layout
+   rules are neutralised here so the module only paints its own content.
+   Selectors use three classes (module + state + element) plus !important so
+   they always win over the scoped module CSS, at every breakpoint.
+   ========================================================================== */
+
+/* --- 1. Neutralise module roots: no full-viewport height or own backdrop --- */
+.module-analytics.pm-embedded,
+.module-authority.pm-embedded,
+.module-consumer.pm-embedded,
+.module-field-worker.pm-embedded,
+.module-grievance.pm-embedded {
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  background-attachment: scroll !important;
+}
+
+/* --- 2. Neutralise legacy app shells / main wrappers --- */
+.module-analytics.pm-embedded .app-shell,
+.module-authority.pm-embedded .app-shell,
+.module-consumer.pm-embedded .app-shell,
+.module-field-worker.pm-embedded .app-shell,
+.module-grievance.pm-embedded .app-shell {
+  display: block !important;
+  position: static !important;
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-direction: column !important;
+}
+
+.module-analytics.pm-embedded .main-wrapper,
+.module-authority.pm-embedded .app-main,
+.module-consumer.pm-embedded .main-wrapper,
+.module-field-worker.pm-embedded .main-wrapper,
+.module-grievance.pm-embedded .main-area {
+  display: block !important;
+  flex: none !important;
+  position: static !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* --- 3. Normalise the module's own content padding to the unified rhythm --- */
+.module-analytics.pm-embedded .main-content {
+  padding: 22px 24px 32px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 1440px !important;
+}
+
+.module-authority.pm-embedded .content-area {
+  padding: 22px 24px 32px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 1600px !important;
+}
+
+.module-consumer.pm-embedded .content-container {
+  padding: 22px 24px 32px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 1280px !important;
+}
+
+.module-field-worker.pm-embedded .main-content {
+  padding: 22px 24px 32px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 1280px !important;
+}
+
+.module-grievance.pm-embedded .content-viewport {
+  padding: 22px 24px 32px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 1520px !important;
+}
+
+/* --- 4. Hide legacy in-module footers (the unified shell renders its own) --- */
+.module-consumer.pm-embedded .portal-footer,
+.module-field-worker.pm-embedded .portal-footer,
+.module-grievance.pm-embedded .demo-footer-note {
+  display: none !important;
+}
+
+/* --- 5. Safety net: hide any legacy navigation chrome if it ever renders --- */
+.module-analytics.pm-embedded .sidebar,
+.module-authority.pm-embedded .sidebar,
+.module-consumer.pm-embedded .sidebar,
+.module-field-worker.pm-embedded .sidebar,
+.module-grievance.pm-embedded .sidebar,
+.module-analytics.pm-embedded .mobile-bottom-nav,
+.module-authority.pm-embedded .mobile-bottom-nav,
+.module-consumer.pm-embedded .mobile-bottom-nav,
+.module-grievance.pm-embedded .mobile-bottom-nav,
+.module-field-worker.pm-embedded .bottom-nav,
+.module-field-worker.pm-embedded .mobile-topbar {
+  display: none !important;
+}
+
+/* --- 6. Mobile rhythm --- */
+@media (max-width: 900px) {
+  .module-analytics.pm-embedded .main-content,
+  .module-authority.pm-embedded .content-area,
+  .module-consumer.pm-embedded .content-container,
+  .module-field-worker.pm-embedded .main-content,
+  .module-grievance.pm-embedded .content-viewport {
+    padding: 16px 14px 24px !important;
+  }
+}
+
+/* --- 7. The unified shell must never inherit module-level scroll locks --- */
+.pm-shell-content.is-module {
+  padding: 0 !important;
+  min-width: 0;
+}

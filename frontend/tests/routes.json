@@ -1,0 +1,32 @@
+{
+  "consumer": [
+    "/dashboard", "/usage", "/history", "/anomaly-alerts", "/peak-demand",
+    "/transformer-health", "/segment-insight", "/complaints", "/tracking",
+    "/segment", "/segment-dashboard", "/fraud", "/fraud-monitoring",
+    "/anomaly", "/anomaly-dashboard", "/bill", "/consumption", "/consumption-alert",
+    "/complaints-status", "/demand-forecasting", "/demand-peak", "/energy-report",
+    "/forecast", "/fraud-analysis", "/fraud-dashboard", "/fraud-detection",
+    "/meter", "/meter-monitoring", "/monitoring", "/notifications", "/personal-profile",
+    "/peak", "/profile", "/report", "/reports", "/settings", "/smart-meter",
+    "/smart-meter-overview", "/theft-detection", "/usage-analysis", "/usage-history",
+    "/user", "/user-dashboard", "/user-settings", "/usage-overview"
+  ],
+  "grievance": [
+    "/grievance", "/agents", "/complaints-dashboard", "/complaints", "/consumers",
+    "/field-workers", "/inform-department", "/issues", "/monitoring", "/settings"
+  ],
+  "fieldworker": [
+    "/field-worker", "/attendance", "/inventory", "/power-quality", "/qr-scanner",
+    "/tasks", "/toolbox", "/training"
+  ],
+  "authority": [
+    "/authority", "/admin", "/administration", "/billing", "/complaints",
+    "/consumption", "/customers", "/maintenance", "/meter-data", "/reports",
+    "/settings", "/users"
+  ],
+  "analytics": [
+    "/analytics", "/analyst", "/customer-segmentation", "/data-explorer",
+    "/demand-analysis", "/fraud-detection", "/grid-monitoring", "/revenue",
+    "/settings", "/usage-analytics", "/visualization"
+  ]
+}

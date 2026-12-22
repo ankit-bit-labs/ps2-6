@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Power Monitor design tokens — single source of truth for colour, type,
+   spacing, radius, shadow and motion. Themes switch via [data-theme] on <html>.
+   Dark = brand deep-blue (default). Light = white surfaces, navy text.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Noto Sans Oriya';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/noto-sans-oriya-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Noto Sans Oriya';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/noto-sans-oriya-600.ttf') format('truetype');
+}
+
+:root {
+  color-scheme: dark;
+
+  /* --- Type --- */
+  --pm-font: 'IBM Plex Sans', 'Noto Sans Oriya', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --pm-font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', monospace;
+  --pm-text-xs: 12px;
+  --pm-text-sm: 14px;
+  --pm-text-md: 16px;
+  --pm-text-lg: 20px;
+  --pm-text-xl: 24px;
+  --pm-text-2xl: 32px;
+  --pm-leading-tight: 1.25;
+  --pm-leading-normal: 1.5;
+
+  /* --- Spacing (4/8px scale) --- */
+  --pm-space-1: 4px;
+  --pm-space-2: 8px;
+  --pm-space-3: 12px;
+  --pm-space-4: 16px;
+  --pm-space-5: 24px;
+  --pm-space-6: 32px;
+  --pm-space-7: 48px;
+  --pm-space-8: 64px;
+  --pm-page-padding: 24px;
+
+  /* --- Radius --- */
+  --pm-radius-sm: 6px;
+  --pm-radius: 8px;
+  --pm-radius-lg: 12px;
+  --pm-radius-pill: 999px;
+
+  /* --- Elevation (one soft level) --- */
+  --pm-shadow: 0 1px 2px rgba(2, 8, 23, 0.4);
+  --pm-shadow-soft: 0 4px 16px rgba(2, 8, 23, 0.28);
+
+  /* --- Motion --- */
+  --pm-transition: 150ms ease;
+  --pm-transition-slow: 240ms ease;
+
+  /* --- Shell metrics --- */
+  --pm-sidebar-width: 260px;
+  --pm-sidebar-compact: 72px;
+  --pm-topbar-height: 60px;
+  --pm-navbar-height: var(--pm-topbar-height);
+
+  /* --- Legacy aliases (used by shell styles) --- */
+  --pm-bg-panel: var(--pm-panel-strong);
+  --pm-bg-panel-strong: var(--pm-panel-strong);
+  --pm-bg-elevated: var(--pm-elevated);
+  --pm-accent-glow: var(--pm-accent-soft);
+  --pm-font-display: var(--pm-font);
+  --pm-mono: var(--pm-font-mono);
+}
+
+/* ============================ DARK (brand) ============================ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --pm-bg: #040b1a;
+  --pm-bg-soft: #071226;
+  --pm-panel: #0a1628;
+  --pm-panel-strong: #0d1f3d;
+  --pm-elevated: #10233f;
+  --pm-surface: #0e1c36;
+  --pm-surface-hover: #16294d;
+  --pm-surface-active: rgba(59, 130, 246, 0.14);
+
+  /* Lines */
+  --pm-border: rgba(148, 163, 184, 0.14);
+  --pm-border-strong: rgba(148, 163, 184, 0.28);
+  --pm-border-accent: rgba(59, 130, 246, 0.45);
+
+  /* Text */
+  --pm-text: #e8eefb;
+  --pm-text-soft: #b7c3dd;
+  --pm-muted: #8b9bbd;
+  --pm-faint: #5d6f92;
+
+  /* Brand accents — blue primary, amber secondary */
+  --pm-accent: #3b82f6;
+  --pm-accent-strong: #60a5fa;
+  --pm-accent-ink: #06122b;
+  --pm-accent-soft: rgba(59, 130, 246, 0.14);
+  --pm-accent-2: #f6c453;
+  --pm-accent-2-ink: #241a04;
+  --pm-accent-2-soft: rgba(246, 196, 83, 0.12);
+
+  /* Semantic */
+  --pm-info: #38bdf8;
+  --pm-info-soft: rgba(56, 189, 248, 0.12);
+  --pm-success: #4ade80;
+  --pm-success-soft: rgba(74, 222, 128, 0.12);
+  --pm-warning: #fbbf24;
+  --pm-warning-soft: rgba(251, 191, 36, 0.12);
+  --pm-danger: #fb7185;
+  --pm-danger-soft: rgba(251, 113, 133, 0.12);
+  --pm-violet: #a78bfa;
+  --pm-violet-soft: rgba(167, 139, 250, 0.12);
+
+  /* Sidebar */
+  --pm-sidebar-bg: #060f22;
+  --pm-sidebar-border: rgba(148, 163, 184, 0.1);
+  --pm-sidebar-text: #9fb0d4;
+  --pm-sidebar-text-active: #eef3ff;
+  --pm-sidebar-hover: rgba(148, 163, 184, 0.08);
+  --pm-sidebar-active-bg: rgba(59, 130, 246, 0.14);
+  --pm-sidebar-active-bar: #3b82f6;
+
+  /* Top bar */
+  --pm-topbar-bg: rgba(7, 18, 38, 0.92);
+  --pm-topbar-border: rgba(148, 163, 184, 0.12);
+
+  /* Inputs */
+  --pm-input-bg: #0a1830;
+  --pm-input-border: rgba(148, 163, 184, 0.22);
+  --pm-input-focus: #3b82f6;
+
+  /* Chart palette (brand blue + amber + red) */
+  --pm-chart-1: #3b82f6;
+  --pm-chart-2: #38bdf8;
+  --pm-chart-3: #60a5fa;
+  --pm-chart-4: #f6c453;
+  --pm-chart-5: #fb7185;
+  --pm-chart-6: #a78bfa;
+  --pm-chart-grid: rgba(148, 163, 184, 0.12);
+  --pm-chart-text: #8b9bbd;
+
+  /* Focus ring */
+  --pm-focus-ring: 0 0 0 2px var(--pm-bg), 0 0 0 4px var(--pm-accent);
+
+  /* Modal scrim */
+  --pm-overlay: rgba(2, 8, 23, 0.6);
+  --pm-on-solid: #ffffff;
+}
+
+/* ============================ LIGHT ============================ */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --pm-bg: #f2f6fc;
+  --pm-bg-soft: #e9f0f9;
+  --pm-panel: #ffffff;
+  --pm-panel-strong: #f7fafd;
+  --pm-elevated: #ffffff;
+  --pm-surface: #f4f8fd;
+  --pm-surface-hover: #e8f0fa;
+  --pm-surface-active: rgba(37, 99, 235, 0.08);
+
+  /* Lines */
+  --pm-border: rgba(15, 42, 84, 0.12);
+  --pm-border-strong: rgba(15, 42, 84, 0.24);
+  --pm-border-accent: rgba(37, 99, 235, 0.4);
+
+  /* Text */
+  --pm-text: #0e1e3a;
+  --pm-text-soft: #33456b;
+  --pm-muted: #55688f;
+  --pm-faint: #8496b8;
+
+  /* Brand accents — same blue hue, darkened for contrast on white */
+  --pm-accent: #2563eb;
+  --pm-accent-strong: #1d4ed8;
+  --pm-accent-ink: #ffffff;
+  --pm-accent-soft: rgba(37, 99, 235, 0.1);
+  --pm-accent-2: #d97706;
+  --pm-accent-2-ink: #ffffff;
+  --pm-accent-2-soft: rgba(217, 119, 6, 0.1);
+
+  /* Semantic */
+  --pm-info: #0284c7;
+  --pm-info-soft: rgba(2, 132, 199, 0.1);
+  --pm-success: #16a34a;
+  --pm-success-soft: rgba(22, 163, 74, 0.1);
+  --pm-warning: #d97706;
+  --pm-warning-soft: rgba(217, 119, 6, 0.1);
+  --pm-danger: #dc2626;
+  --pm-danger-soft: rgba(220, 38, 38, 0.1);
+  --pm-violet: #7c3aed;
+  --pm-violet-soft: rgba(124, 58, 237, 0.1);
+
+  /* Sidebar */
+  --pm-sidebar-bg: #ffffff;
+  --pm-sidebar-border: rgba(15, 42, 84, 0.1);
+  --pm-sidebar-text: #4a5d85;
+  --pm-sidebar-text-active: #0e1e3a;
+  --pm-sidebar-hover: rgba(37, 99, 235, 0.06);
+  --pm-sidebar-active-bg: rgba(37, 99, 235, 0.09);
+  --pm-sidebar-active-bar: #2563eb;
+
+  /* Top bar */
+  --pm-topbar-bg: rgba(255, 255, 255, 0.94);
+  --pm-topbar-border: rgba(15, 42, 84, 0.1);
+
+  /* Inputs */
+  --pm-input-bg: #ffffff;
+  --pm-input-border: rgba(15, 42, 84, 0.22);
+  --pm-input-focus: #2563eb;
+
+  /* Chart palette */
+  --pm-chart-1: #2563eb;
+  --pm-chart-2: #0284c7;
+  --pm-chart-3: #60a5fa;
+  --pm-chart-4: #d97706;
+  --pm-chart-5: #dc2626;
+  --pm-chart-6: #7c3aed;
+  --pm-chart-grid: rgba(15, 42, 84, 0.1);
+  --pm-chart-text: #55688f;
+
+  /* Elevation lighter on light theme */
+  --pm-shadow: 0 1px 2px rgba(15, 42, 84, 0.08);
+  --pm-shadow-soft: 0 4px 16px rgba(15, 42, 84, 0.1);
+
+  /* Focus ring */
+  --pm-focus-ring: 0 0 0 2px var(--pm-bg), 0 0 0 4px var(--pm-accent);
+
+  /* Modal scrim */
+  --pm-overlay: rgba(15, 42, 84, 0.35);
+  --pm-on-solid: #ffffff;
+}
+
+/* Type scale + font wiring */
+html {
+  font-family: var(--pm-font);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tnum,
+[data-tnum] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

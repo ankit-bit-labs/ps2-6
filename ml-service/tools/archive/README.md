@@ -1,0 +1,1 @@
+Historical one-off scripts from the first pipeline runs. Their logic now lives in backend/ps2/* (segmentation/train.py, anomaly_detection/health.py, demand_forecasting/{origin_data,evaluation}.py). Kept for reference only - do not import.

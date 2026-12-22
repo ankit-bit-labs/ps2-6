@@ -1,0 +1,190 @@
+.chart-container {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-svg-wrap {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.chart-grid-line {
+  stroke: color-mix(in srgb, var(--pm-border) 12%, transparent);
+  stroke-width: 1;
+}
+
+.chart-axis-text {
+  fill: var(--pm-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 12px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 10px;
+  z-index: 20;
+  pointer-events: none;
+  min-width: 164px;
+  max-width: 260px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pm-bg-soft) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pm-info) 34%, transparent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--pm-overlay) 55%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.tooltip-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pm-border) 14%, transparent);
+}
+
+.tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+.tooltip-row-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tooltip-row-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--pm-on-solid);
+  white-space: nowrap;
+}
+
+/* CSS Horizontal Load Bars (Transformers) */
+.load-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.load-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.load-bar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.load-bar-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--pm-border) 12%, transparent);
+  overflow: visible;
+}
+
+.load-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 320ms var(--ease-out);
+}
+
+.load-threshold-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--pm-warning);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.load-threshold-mark::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -3px;
+  width: 8px;
+  height: 3px;
+  background: var(--pm-warning);
+  border-radius: 1px;
+}
+
+/* Sparkline / Progress */
+.mini-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pm-border) 12%, transparent);
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 260ms var(--ease-out);
+}
+
+.inline-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+}
