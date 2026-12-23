@@ -1,6 +1,7 @@
-import { CheckCircle2, Info, AlertTriangle, XCircle, X, BellRing } from 'lucide-react';
-import { relativeTime } from '../../utils/formatDate.js';
+import { AlertTriangle, BellRing, CheckCircle2, Info, Pin, Reply, X, XCircle } from 'lucide-react';
+import { formatDateTime, relativeTime } from '../../utils/formatDate.js';
 import { useNotifications } from '../../hooks/useNotifications.js';
+import { PRIORITIES, isPinnedEmergency } from '../../services/communicationService.js';
 
 const toneIcon = {
   success: CheckCircle2,
@@ -39,32 +40,58 @@ export function ToastViewport() {
   );
 }
 
-export function NotificationItem({ notification, onMarkRead, onDelete, compact = false }) {
-  const Icon = toneIcon[notification.type] || BellRing;
+export function NotificationItem({ notification, onMarkRead, onDelete, onReply, compact = false }) {
+  const priority = PRIORITIES[notification.priority] || PRIORITIES.information;
+  const pinned = isPinnedEmergency(notification);
+  const Icon = toneIcon[notification.priority ? priority.type : notification.type] || BellRing;
+  const timeLabel = relativeTime(notification.createdAt);
   return (
     <div
       className={`pm-notification-item ${notification.read ? 'is-read' : 'is-unread'} ${
-        compact ? 'is-compact' : ''
-      }`}
+        pinned ? 'is-pinned' : ''
+      } ${compact ? 'is-compact' : ''}`}
     >
-      <span className={`pm-notification-icon tone-${notification.type || 'info'}`}>
+      <span className={`pm-notification-icon tone-${priority.tone}`}>
         <Icon size={16} />
       </span>
       <div className="pm-notification-copy">
         <div className="pm-notification-title-row">
           <strong>{notification.title}</strong>
+          <span className={`pm-priority-badge is-${priority.id}`}>{priority.label}</span>
+          {pinned ? (
+            <span className="pm-priority-badge is-pinned">
+              <Pin size={11} aria-hidden="true" /> Pinned
+            </span>
+          ) : null}
           {!notification.read && <span className="pm-unread-dot" aria-label="Unread" />}
         </div>
+        <div className="pm-notification-meta">
+          <span className="pm-notification-sender">{notification.senderName || 'Power Monitor'}</span>
+          <span className="pm-notification-dept">{notification.department}</span>
+          <span className="pm-notification-time" title={formatDateTime(notification.createdAt)}>
+            {timeLabel}
+          </span>
+        </div>
         <p>{notification.message}</p>
-        <span className="pm-notification-time">{relativeTime(notification.createdAt)}</span>
       </div>
       <div className="pm-notification-actions">
+        {onReply && (
+          <button
+            type="button"
+            className="pm-icon-btn"
+            title="Reply"
+            aria-label={`Reply to ${notification.title}`}
+            onClick={() => onReply(notification)}
+          >
+            <Reply size={15} />
+          </button>
+        )}
         {!notification.read && onMarkRead && (
           <button
             type="button"
             className="pm-icon-btn"
-            title="Mark as read"
-            aria-label="Mark as read"
+            title={pinned ? 'Acknowledge emergency' : 'Mark as read'}
+            aria-label={pinned ? 'Acknowledge emergency' : 'Mark as read'}
             onClick={() => onMarkRead(notification.id)}
           >
             <CheckCircle2 size={15} />
@@ -74,8 +101,9 @@ export function NotificationItem({ notification, onMarkRead, onDelete, compact =
           <button
             type="button"
             className="pm-icon-btn"
-            title="Delete notification"
+            title={pinned ? 'Acknowledge this Emergency message before deleting it' : 'Delete notification'}
             aria-label="Delete notification"
+            disabled={pinned}
             onClick={() => onDelete(notification.id)}
           >
             <X size={15} />
