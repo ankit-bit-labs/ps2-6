@@ -52,6 +52,7 @@ export const DEMO_ACCOUNTS = [
     employeeId: 'EMP-001',
     designation: 'Chief Grid Authority (Demo)',
     department: 'Directorate of Power Operations',
+    division: 'Headquarters',
     phone: '0000-000-001',
     address: 'Sector 01, Demo Nagar, Bhubaneswar (Demo)',
     status: ACCOUNT_STATUS.ACTIVE,
@@ -67,6 +68,7 @@ export const DEMO_ACCOUNTS = [
     employeeId: 'EMP-EL-4082',
     designation: 'Senior Grid Analyst',
     department: 'Grid Analytics & Monitoring Cell',
+    division: 'North Metro',
     phone: '+91 98200 41108',
     address: 'Grid Analytics Cell, North Metro (Demo)',
     status: ACCOUNT_STATUS.ACTIVE,
@@ -82,6 +84,7 @@ export const DEMO_ACCOUNTS = [
     employeeId: 'CON-1001',
     designation: 'LT-Domestic Consumer',
     department: 'Bhubaneswar Central Division',
+    division: 'Bhubaneswar Central Division',
     phone: '+91 98765 43210',
     address: 'Plot 42, Saheed Nagar, Bhubaneswar, Odisha 751007',
     status: ACCOUNT_STATUS.ACTIVE,
@@ -97,6 +100,7 @@ export const DEMO_ACCOUNTS = [
     employeeId: 'PM-4082',
     designation: 'Lineman Grade II',
     department: 'Distribution Operations & Maintenance',
+    division: 'North Grid',
     phone: '9876543210',
     address: 'Quarter No. B-14, Vidyut Colony, Civil Lines, North Grid',
     status: ACCOUNT_STATUS.ACTIVE,
@@ -112,6 +116,7 @@ export const DEMO_ACCOUNTS = [
     employeeId: 'PM-AGT-204',
     designation: 'Grievance Desk Agent (Demo)',
     department: 'Consumer Grievance Cell',
+    division: 'Central Grievance Zone',
     phone: '90000-00412',
     address: 'Odisha Control Circle (Demo)',
     status: ACCOUNT_STATUS.ACTIVE,
@@ -217,7 +222,19 @@ function loadAccountsRaw() {
     writeStorage(AUTH_STORAGE_KEYS.accounts, seeded);
     return seeded;
   }
-  return stored;
+  // Backfill the division field for accounts saved before it existed.
+  let changed = false;
+  const migrated = stored.map((account) => {
+    if (account.division) return account;
+    changed = true;
+    const seed = DEMO_ACCOUNTS.find((item) => item.id === account.id);
+    return {
+      ...account,
+      division: seed?.division || account.department || 'Unassigned',
+    };
+  });
+  if (changed) writeStorage(AUTH_STORAGE_KEYS.accounts, migrated);
+  return migrated;
 }
 
 function saveAccounts(accounts) {
@@ -395,6 +412,7 @@ export async function register(payload) {
     employeeId: payload.employeeId?.trim() || (role === ROLES.CONSUMER ? `CON-${Math.floor(1000 + Math.random() * 9000)}` : makeId('EMP')),
     designation: payload.designation?.trim() || getRoleMeta(role).label,
     department: payload.department?.trim() || 'Power Monitor Demo Utility',
+    division: payload.division?.trim() || payload.department?.trim() || 'Power Monitor Demo Utility',
     phone: payload.phone?.trim() || '',
     address: payload.address?.trim() || '',
     status: ACCOUNT_STATUS.ACTIVE,
@@ -423,6 +441,7 @@ export async function createAccount(draft) {
     employeeId: draft.employeeId?.trim() || makeId('EMP'),
     designation: draft.designation?.trim() || getRoleMeta(draft.role).label,
     department: draft.department?.trim() || 'Power Monitor Demo Utility',
+    division: draft.division?.trim() || draft.department?.trim() || 'Power Monitor Demo Utility',
     phone: draft.phone?.trim() || '',
     address: draft.address?.trim() || '',
     status: draft.status === ACCOUNT_STATUS.INACTIVE ? ACCOUNT_STATUS.INACTIVE : ACCOUNT_STATUS.ACTIVE,
@@ -455,6 +474,7 @@ export async function updateAccount(userId, patch = {}) {
   if (patch.employeeId !== undefined) next.employeeId = patch.employeeId.trim() || current.employeeId;
   if (patch.designation !== undefined) next.designation = patch.designation.trim();
   if (patch.department !== undefined) next.department = patch.department.trim();
+  if (patch.division !== undefined) next.division = patch.division.trim();
   if (patch.phone !== undefined) next.phone = patch.phone.trim();
   if (patch.address !== undefined) next.address = patch.address.trim();
   if (patch.role !== undefined) {
