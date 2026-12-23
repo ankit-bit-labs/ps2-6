@@ -227,7 +227,7 @@ export function AssignEmployeesPage({
             <>
               <div
                 style={{
-                  background: "color-mix(in srgb, var(--pm-sidebar-bg) 68%, transparent)",
+                  background: "var(--pm-bg-soft)",
                   border: "1px solid color-mix(in srgb, var(--pm-border) 16%, transparent)",
                   borderRadius: 10,
                   padding: 14,
@@ -287,7 +287,7 @@ export function AssignEmployeesPage({
                     </strong>{" "}
                     ({complaint.assignmentId}). Duplicate assignments are prevented by default.
                   </div>
-                  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer", color: "var(--pm-on-solid)", fontWeight: 600 }}>
+                  <label style={{ display: "inline-flex", alignItems: "center", gap: 8, cursor: "pointer", color: "var(--pm-text)", fontWeight: 600 }}>
                     <input
                       type="checkbox"
                       checked={allowReassign}
@@ -374,10 +374,10 @@ export function AssignEmployeesPage({
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
                     <div>
-                      <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--pm-on-solid)" }}>
+                      <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--pm-text)" }}>
                         {emp.name}
                       </div>
-                      <div style={{ fontSize: 11.5, color: "var(--pm-border)" }}>
+                      <div style={{ fontSize: 11.5, color: "var(--pm-muted)" }}>
                         <span className="mono">{emp.id}</span> · {emp.designation} · {empDiv?.shortName}
                       </div>
                     </div>

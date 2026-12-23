@@ -26,12 +26,12 @@ export const SUPPORTED_LANGUAGES = [
 
 export const TRANSLATIONS = {
   en: {
-    brandTitle: 'POWER MONITOR',
+    brandTitle: 'Smart Utility Management System',
     brandSubtitle: 'Consumer Portal',
     menuLabel: 'Menu',
     sampleNotice:
       'Demo / Sample Data Notice: This portal uses local browser storage and sample figures. It is not connected to a live electricity meter or utility provider.',
-    footerDisclaimer: 'POWER MONITOR – Consumer Portal · Demo interface using localStorage only.',
+    footerDisclaimer: 'Smart Utility Management System – Consumer Portal · Demo interface using localStorage only.',
     resetDemo: 'Reset Demo Data',
 
     nav: {
@@ -234,7 +234,7 @@ export const TRANSLATIONS = {
     logout: {
       dialogTitle: 'Confirm Logout',
       dialogMessage:
-        'Are you sure you want to log out of Power Monitor? Your saved meter readings, complaints, and preferences remain safely stored in this browser.',
+        'Are you sure you want to log out of Smart Utility Management System? Your saved meter readings, complaints, and preferences remain safely stored in this browser.',
       cancel: 'Cancel',
       confirm: 'Yes, Logout',
       signedOutTitle: 'You have been logged out',
@@ -257,15 +257,35 @@ export const TRANSLATIONS = {
       lessThanPrevious: 'Current reading cannot be less than the previous reading.',
       highWarning: 'Note: This reading jump is significantly above typical monthly usage.',
     },
+
+    bills: {
+      eyebrow: 'Billing & payments',
+      title: 'My Bills',
+      subtitle: 'Current month, past month and yearly electricity summary for your connection.',
+      currentMonth: 'Current Month',
+      pastMonth: 'Past Month',
+      yearlyTotal: 'Yearly Total',
+      year: 'Year',
+      totalAmount: 'Total amount',
+      unitsUsed: 'Units used',
+      totalUnits: 'Total units',
+      monthsIncluded: 'Months included',
+      monthsOfYear: '{count} of 12 months',
+      noData: 'No data',
+      soFar: 'So far',
+      loading: 'Loading your bills…',
+      loadError: 'Could not load your bills.',
+      tryAgain: 'Try again',
+    },
   },
 
   hi: {
-    brandTitle: 'पावर मॉनिटर',
+    brandTitle: 'स्मार्ट यूटिलिटी मैनेजमेंट सिस्टम',
     brandSubtitle: 'उपभोक्ता पोर्टल',
     menuLabel: 'मेनू',
     sampleNotice:
       'डेमो / नमूना डेटा सूचना: यह पोर्टल स्थानीय ब्राउज़र स्टोरेज और नमूना आंकड़ों का उपयोग करता है। यह किसी वास्तविक बिजली मीटर या प्रदाता से जुड़ा नहीं है।',
-    footerDisclaimer: 'पावर मॉनिटर – उपभोक्ता पोर्टल · केवल localStorage आधारित डेमो इंटरफ़ेस।',
+    footerDisclaimer: 'स्मार्ट यूटिलिटी मैनेजमेंट सिस्टम – उपभोक्ता पोर्टल · केवल localStorage आधारित डेमो इंटरफ़ेस।',
     resetDemo: 'डेमो डेटा रीसेट करें',
 
     nav: {
@@ -468,7 +488,7 @@ export const TRANSLATIONS = {
     logout: {
       dialogTitle: 'लॉग आउट की पुष्टि करें',
       dialogMessage:
-        'क्या आप वाकई पावर मॉनिटर से लॉग आउट करना चाहते हैं? आपकी सहेजी गई रीडिंग, शिकायतें और प्राथमिकताएँ इस ब्राउज़र में सुरक्षित रहेंगी।',
+        'क्या आप वाकई स्मार्ट यूटिलिटी मैनेजमेंट सिस्टम से लॉग आउट करना चाहते हैं? आपकी सहेजी गई रीडिंग, शिकायतें और प्राथमिकताएँ इस ब्राउज़र में सुरक्षित रहेंगी।',
       cancel: 'रद्द करें',
       confirm: 'हाँ, लॉग आउट करें',
       signedOutTitle: 'आप लॉग आउट हो चुके हैं',
@@ -490,15 +510,35 @@ export const TRANSLATIONS = {
       lessThanPrevious: 'वर्तमान रीडिंग पिछली रीडिंग से कम नहीं हो सकती।',
       highWarning: 'नोट: यह वृद्धि सामान्य मासिक उपयोग से काफी अधिक है।',
     },
+
+    bills: {
+      eyebrow: 'बिलिंग और भुगतान',
+      title: 'मेरे बिल',
+      subtitle: 'आपके कनेक्शन के लिए वर्तमान माह, पिछले माह और वार्षिक बिजली सारांश।',
+      currentMonth: 'वर्तमान माह',
+      pastMonth: 'पिछला माह',
+      yearlyTotal: 'वार्षिक कुल',
+      year: 'वर्ष',
+      totalAmount: 'कुल राशि',
+      unitsUsed: 'खपत यूनिट',
+      totalUnits: 'कुल यूनिट',
+      monthsIncluded: 'शामिल माह',
+      monthsOfYear: '12 में से {count} माह',
+      noData: 'कोई डेटा नहीं',
+      soFar: 'अब तक',
+      loading: 'आपके बिल लोड हो रहे हैं…',
+      loadError: 'आपके बिल लोड नहीं हो सके।',
+      tryAgain: 'पुनः प्रयास करें',
+    },
   },
 
   or: {
-    brandTitle: 'ପାୱାର୍ ମନିଟର୍',
+    brandTitle: 'ସ୍ମାର୍ଟ ୟୁଟିଲିଟି ମ୍ୟାନେଜମେଣ୍ଟ ସିଷ୍ଟମ୍',
     brandSubtitle: 'ଉପଭୋକ୍ତା ପୋର୍ଟାଲ୍',
     menuLabel: 'ମେନୁ',
     sampleNotice:
       'ଡେମୋ / ନମୁନା ତଥ୍ୟ ସୂଚନା: ଏହି ପୋର୍ଟାଲ୍ ସ୍ଥାନୀୟ ବ୍ରାଉଜର୍ ଷ୍ଟୋରେଜ୍ ଏବଂ ନମୁନା ତଥ୍ୟ ବ୍ୟବହାର କରେ। ଏହା କୌଣସି ପ୍ରକୃତ ବିଦ୍ୟୁତ୍ ମିଟର୍ କିମ୍ବା ପ୍ରଦାତାଙ୍କ ସହ ଯୋଡ଼ି ହୋଇନାହିଁ।',
-    footerDisclaimer: 'ପାୱାର୍ ମନିଟର୍ – ଉପଭୋକ୍ତା ପୋର୍ଟାଲ୍ · କେବଳ localStorage ଆଧାରିତ ଡେମୋ ଇଣ୍ଟରଫେସ୍।',
+    footerDisclaimer: 'ସ୍ମାର୍ଟ ୟୁଟିଲିଟି ମ୍ୟାନେଜମେଣ୍ଟ ସିଷ୍ଟମ୍ – ଉପଭୋକ୍ତା ପୋର୍ଟାଲ୍ · କେବଳ localStorage ଆଧାରିତ ଡେମୋ ଇଣ୍ଟରଫେସ୍।',
     resetDemo: 'ଡେମୋ ତଥ୍ୟ ରିସେଟ୍ କରନ୍ତୁ',
 
     nav: {
@@ -701,7 +741,7 @@ export const TRANSLATIONS = {
     logout: {
       dialogTitle: 'ଲଗ୍ ଆଉଟ୍ ନିଶ୍ଚିତ କରନ୍ତୁ',
       dialogMessage:
-        'ଆପଣ ନିଶ୍ଚିତ ଭାବେ ପାୱାର୍ ମନିଟର୍ ରୁ ଲଗ୍ ଆଉଟ୍ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ଆପଣଙ୍କ ସଞ୍ଚିତ ରିଡିଂ, ଅଭିଯୋଗ ଓ ପସନ୍ଦ ଏହି ବ୍ରାଉଜର୍ ରେ ସୁରକ୍ଷିତ ରହିବ।',
+        'ଆପଣ ନିଶ୍ଚିତ ଭାବେ ସ୍ମାର୍ଟ ୟୁଟିଲିଟି ମ୍ୟାନେଜମେଣ୍ଟ ସିଷ୍ଟମ୍ ରୁ ଲଗ୍ ଆଉଟ୍ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ଆପଣଙ୍କ ସଞ୍ଚିତ ରିଡିଂ, ଅଭିଯୋଗ ଓ ପସନ୍ଦ ଏହି ବ୍ରାଉଜର୍ ରେ ସୁରକ୍ଷିତ ରହିବ।',
       cancel: 'ବାତିଲ୍ କରନ୍ତୁ',
       confirm: 'ହଁ, ଲଗ୍ ଆଉଟ୍ କରନ୍ତୁ',
       signedOutTitle: 'ଆପଣ ଲଗ୍ ଆଉଟ୍ ହୋଇଛନ୍ତି',
@@ -723,6 +763,26 @@ export const TRANSLATIONS = {
       invalidNumber: 'ଦୟାକରି ସଠିକ୍ ସଂଖ୍ୟାତ୍ମକ ରିଡିଂ ଦିଅନ୍ତୁ।',
       lessThanPrevious: 'ବର୍ତ୍ତମାନର ରିଡିଂ ପୂର୍ବ ରିଡିଂଠାରୁ କମ୍ ହୋଇପାରିବ ନାହିଁ।',
       highWarning: 'ସୂଚନା: ଏହି ବୃଦ୍ଧି ସାଧାରଣ ମାସିକ ବ୍ୟବହାରଠାରୁ ବହୁତ ଅଧିକ।',
+    },
+
+    bills: {
+      eyebrow: 'ବିଲିଂ ଓ ଭୁଗତାନ',
+      title: 'ମୋ ବିଲ୍',
+      subtitle: 'ଆପଣଙ୍କ ସଂଯୋଗ ପାଇଁ ବର୍ତ୍ତମାନ ମାସ, ପୂର୍ବ ମାସ ଓ ବାର୍ଷିକ ବିଦ୍ୟୁତ୍ ସାରାଂଶ।',
+      currentMonth: 'ବର୍ତ୍ତମାନ ମାସ',
+      pastMonth: 'ପୂର୍ବ ମାସ',
+      yearlyTotal: 'ବାର୍ଷିକ ମୋଟ',
+      year: 'ବର୍ଷ',
+      totalAmount: 'ମୋଟ ରାଶି',
+      unitsUsed: 'ବ୍ୟବହୃତ ୟୁନିଟ୍',
+      totalUnits: 'ମୋଟ ୟୁନିଟ୍',
+      monthsIncluded: 'ଅନ୍ତର୍ଭୁକ୍ତ ମାସ',
+      monthsOfYear: '12 ମଧ୍ୟରୁ {count} ମାସ',
+      noData: 'କୋଣସି ତଥ୍ୟ ନାହିଁ',
+      soFar: 'ଏପର୍ଯ୍ୟନ୍ତ',
+      loading: 'ଆପଣଙ୍କ ବିଲ୍ ଲୋଡ୍ ହେଉଛି…',
+      loadError: 'ଆପଣଙ୍କ ବିଲ୍ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।',
+      tryAgain: 'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ',
     },
   },
 };

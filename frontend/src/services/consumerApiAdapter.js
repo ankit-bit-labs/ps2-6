@@ -16,7 +16,6 @@ import {
   EMPLOYEES,
   CONSUMERS,
   INITIAL_CANONICAL_METER,
-  INITIAL_CANONICAL_NOTIFICATIONS,
   INITIAL_CANONICAL_COMPLAINTS,
   COMPLAINT_CHANNELS,
   TARIFF_CATEGORIES,
@@ -24,7 +23,7 @@ import {
   buildSmartMeter15MinSeries,
   analyzeSmartMeterSeries,
 } from './consumerMockRegistry.js';
-import { calculateUnitsConsumed, generateId, formatNumber } from '../utils/consumerBilling.js';
+import { calculateUnitsConsumed } from '../utils/consumerBilling.js';
 
 const ADAPTER_STORAGE_KEY = 'pm_portal_v2_store';
 
@@ -36,7 +35,6 @@ function createInitialStore() {
     transformers: TRANSFORMERS,
     employees: EMPLOYEES,
     meter: INITIAL_CANONICAL_METER,
-    notifications: INITIAL_CANONICAL_NOTIFICATIONS,
     complaints: INITIAL_CANONICAL_COMPLAINTS,
     language: 'en',
   };
@@ -130,7 +128,6 @@ export const apiAdapter = {
       transformers: store.transformers,
       employees: store.employees,
       meter: store.meter,
-      notifications: store.notifications,
       complaints,
       liveTickets: true,
       language: store.language || 'en',
@@ -214,60 +211,9 @@ export const apiAdapter = {
       currentReadingDate: date,
       history: [...store.meter.history.slice(-11), { date, reading, units }],
     };
-
-    const note = {
-      id: generateId('NTF'),
-      consumerId,
-      divisionId: store.meter.divisionId,
-      category: 'meter',
-      severity: units > 380 ? 'warning' : 'normal',
-      title: 'Your meter reading has been successfully updated',
-      message: `${consumerId} reading updated to ${formatNumber(reading, reading % 1 === 0 ? 0 : 1)} kWh (${formatNumber(units, units % 1 === 0 ? 0 : 1)} kWh consumed).`,
-      timestamp: new Date().toISOString(),
-      read: false,
-    };
-    store.notifications = [note, ...store.notifications];
     writeStore(store);
 
-    return { meter: store.meter, notifications: store.notifications, units };
-  },
-
-  // ---------- NOTIFICATION WRITES ----------
-  async toggleNotificationRead(id) {
-    const store = readStore();
-    const target = store.notifications.find((n) => n.id === id);
-    const nextRead = target ? !target.read : true;
-    if (isRemoteBackendEnabled()) {
-      await apiRequest(API_ENDPOINTS.notifications.readState(id), {
-        method: 'PATCH',
-        body: { read: nextRead },
-      });
-    }
-    store.notifications = store.notifications.map((n) =>
-      n.id === id ? { ...n, read: nextRead } : n
-    );
-    writeStore(store);
-    return store.notifications;
-  },
-
-  async markAllNotificationsRead() {
-    if (isRemoteBackendEnabled()) {
-      await apiRequest(API_ENDPOINTS.notifications.markAllRead, { method: 'POST' });
-    }
-    const store = readStore();
-    store.notifications = store.notifications.map((n) => ({ ...n, read: true }));
-    writeStore(store);
-    return store.notifications;
-  },
-
-  async deleteNotification(id) {
-    if (isRemoteBackendEnabled()) {
-      await apiRequest(API_ENDPOINTS.notifications.byId(id), { method: 'DELETE' });
-    }
-    const store = readStore();
-    store.notifications = store.notifications.filter((n) => n.id !== id);
-    writeStore(store);
-    return store.notifications;
+    return { meter: store.meter, units };
   },
 
   // ---------- COMPLAINT CREATION, TRIAGE OVERRIDE & DUAL CLOSURE ----------
@@ -276,7 +222,7 @@ export const apiAdapter = {
     const p = complaintToTicketPayload(payload, payload.consumerId);
     const t = await ps6Service.createTicket(p);
     const cmp = ticketToComplaint(t);
-    return { record: cmp, complaints: [cmp], notifications: [], live: true };
+    return { record: cmp, complaints: [cmp], live: true };
   },
 
   async overrideComplaintTriage(complaintId, overrideData, agentId = 'EMP-201') {
@@ -386,23 +332,8 @@ export const apiAdapter = {
       };
     });
 
-    store.notifications = [
-      {
-        id: generateId('NTF'),
-        consumerId,
-        divisionId: 'DIV-BBSR-01',
-        category: 'important',
-        severity: 'warning',
-        title: `Complaint ${complaintId} reopened`,
-        message: 'Consumer marked "Not fixed". Field worker verification has been reset and ticket escalated.',
-        timestamp: new Date().toISOString(),
-        read: false,
-      },
-      ...store.notifications,
-    ];
-
     writeStore(store);
-    return { complaints: store.complaints, notifications: store.notifications };
+    return { complaints: store.complaints };
   },
 
   // ---------- PREFERENCES & SESSION ----------
@@ -436,7 +367,6 @@ export const apiAdapter = {
       transformers: fresh.transformers,
       employees: fresh.employees,
       meter: fresh.meter,
-      notifications: fresh.notifications,
       complaints: fresh.complaints,
       language: fresh.language,
       channels: COMPLAINT_CHANNELS,

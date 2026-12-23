@@ -234,8 +234,8 @@ export function ComplaintsPage({
           </button>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--pm-border)", marginBottom: 12 }}>
-          Showing <strong className="mono" style={{ color: "var(--pm-on-solid)" }}>{filtered.length}</strong> of{" "}
+        <div style={{ fontSize: 12, color: "var(--pm-muted)", marginBottom: 12 }}>
+          Showing <strong className="mono" style={{ color: "var(--pm-text)" }}>{filtered.length}</strong> of{" "}
           <span className="mono">{complaints.length}</span> complaints (DEMO DATA · {slaWarningHours}h SLA warning for Critical)
         </div>
 

@@ -109,14 +109,14 @@ export default function ForgotPassword() {
 
   return (
     <AuthLayout>
-      <section className="login-card" aria-label="Reset your Power Monitor password">
+      <section className="login-card" aria-label="Reset your Smart Utility Management System password">
         <div className="login-card-sheen" aria-hidden="true" />
 
         <header className="login-header">
-          <h1 className="login-brand-name">Power Monitor</h1>
+          <h1 className="login-brand-name">Smart Utility Management System</h1>
           <p className="konark-subtitle">
             {step === 'request'
-              ? 'Recover access to your Power Monitor account'
+              ? 'Recover access to your Smart Utility Management System account'
               : step === 'reset'
               ? 'Enter your reset code and choose a new password'
               : 'Your password has been reset'}

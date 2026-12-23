@@ -1,8 +1,10 @@
-// Communication Centre E2E (demo mode).
+// Communication E2E (demo mode).
 // Verifies Authority sending to a person + consumer alias, receiving as
 // Consumer and Field Worker, recipient isolation, read receipts, consumer
-// reply, staff sending rules, templates, persistence after reload, welcome
-// copy migration and layout at desktop + mobile widths.
+// reply, staff sending rules, templates, unified consumer notifications
+// (search + category tabs + one unread count), old-route redirects,
+// persistence after reload, welcome copy migration and layout at desktop +
+// mobile widths.
 //
 // Usage: node tests/communication_centre_e2e.mjs
 // (Expects the frontend dev/preview server at E2E_BASE_URL, default 5173.)
@@ -19,8 +21,10 @@ fs.mkdirSync(SHOTS_DIR, { recursive: true });
 
 const LOGINS = {
   admin: { identifier: 'admin', password: 'Admin@123' },
+  analytics: { identifier: 'analytics', password: 'Analytics@123' },
   consumer: { identifier: 'consumer', password: 'Consumer@123' },
   worker: { identifier: 'worker', password: 'Field@123' },
+  grievance: { identifier: 'grievance', password: 'Grievance@123' },
 };
 
 const SUBJECT = 'Planned maintenance notice';
@@ -88,8 +92,8 @@ async function logout(page) {
 }
 
 async function openCentre(page, minUnread = 7) {
-  await page.goto(`${BASE_URL}/notifications`, { waitUntil: 'networkidle' });
-  await page.getByRole('heading', { name: 'Communication Centre', exact: true }).waitFor();
+  await page.goto(`${BASE_URL}/communication`, { waitUntil: 'networkidle' });
+  await page.getByRole('heading', { name: 'Communication', exact: true, level: 2 }).waitFor();
   await page.locator('.pm-comm-panel').waitFor();
   // Wait for NotificationProvider to finish seeding / loading for this session
   // so the header bell and inbox list are settled before assertions run.
@@ -97,7 +101,7 @@ async function openCentre(page, minUnread = 7) {
     (minimum) => {
       const badge = document.querySelector('.pm-nav-bell-badge');
       const text = badge ? badge.textContent.trim() : '';
-      const count = text === '9+' ? 99 : text ? Number(text) : 0;
+      const count = text === '99+' ? 999 : text ? Number(text) : 0;
       return (
         count >= minimum && document.querySelectorAll('.pm-notification-item').length > 0
       );
@@ -111,7 +115,15 @@ const bellCount = async (page) => {
   const badge = page.locator('.pm-nav-bell-badge');
   if ((await badge.count()) === 0) return 0;
   const text = (await badge.first().textContent()).trim();
-  return text === '9+' ? 99 : Number(text);
+  return text === '99+' ? 999 : Number(text);
+};
+
+const unreadSummary = async (page) => {
+  const sidebar = (await page.locator('.pm-side-count').first().textContent()).trim();
+  const bell = (await page.locator('.pm-nav-bell-badge').first().textContent()).trim();
+  const inboxTab = (await page.locator('#comm-tab-inbox .pm-filter-tab-count').textContent()).trim();
+  const summary = (await page.locator('.pm-comm-inbox-actions .pm-toolbar-count').textContent()).trim();
+  return { sidebar, bell, inboxTab, summary };
 };
 
 const inboxItem = (page, text) =>
@@ -141,6 +153,19 @@ async function runDesktop(browser) {
 
   const initialUnread = await bellCount(page);
   assert(initialUnread === 7, `header bell shows 7 seeded unread notifications (got ${initialUnread})`);
+  assert(
+    (await page.locator('.pm-side-link', { hasText: 'Communication' }).count()) === 1 &&
+      (await page.locator('.pm-side-link', { hasText: 'Notifications' }).count()) === 0,
+    'sidebar shows a single Communication entry and no Notifications entry'
+  );
+  const adminUnread = await unreadSummary(page);
+  assert(
+    adminUnread.sidebar === '7' &&
+      adminUnread.bell === '7' &&
+      adminUnread.inboxTab === '7' &&
+      adminUnread.summary.startsWith('7 unread'),
+    `sidebar badge, header bell, Inbox tab and summary share one unread count (got ${JSON.stringify(adminUnread)})`
+  );
 
   const firstItem = page.locator('.pm-notification-item').first();
   assert((await firstItem.getAttribute('class')).includes('is-pinned'), 'unacknowledged Emergency is pinned first');
@@ -164,6 +189,22 @@ async function runDesktop(browser) {
   await page.selectOption('#comm-filter-department', 'all');
   await page.selectOption('#comm-filter-priority', 'all');
   assert((await page.locator('.pm-notification-item').count()) === 7, 'all 7 notifications visible after clearing filters');
+
+  // Search box and category tabs from the consumer page.
+  const searchInput = page.getByLabel('Search notifications');
+  await searchInput.fill('Metering');
+  assert((await page.locator('.pm-notification-item').count()) === 1, 'search filters the inbox by text');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  assert((await searchInput.inputValue()) === '', 'clear search resets the query');
+  assert((await page.locator('.pm-notification-item').count()) === 7, 'clearing search restores every notification');
+
+  const categoryTabs = page.locator('.pm-comm-categories');
+  await categoryTabs.getByRole('tab', { name: 'Electricity Bills', exact: true }).click();
+  assert((await page.locator('.pm-notification-item').count()) === 1, 'category tab filters to Electricity Bills');
+  await categoryTabs.getByRole('tab', { name: 'Important', exact: true }).click();
+  assert((await page.locator('.pm-notification-item').count()) === 2, 'category tab filters to Important');
+  await categoryTabs.getByRole('tab', { name: 'All', exact: true }).click();
+  assert((await page.locator('.pm-notification-item').count()) === 7, 'All category tab restores every notification');
 
   await page.locator('.pm-comm-check input[type="checkbox"]').check();
   const unreadOnlyDepts = await page.locator('.pm-notification-item').count();
@@ -251,9 +292,37 @@ async function runDesktop(browser) {
 
   // ---------- Consumer receives, bell accurate, replies ----------
   await login(page, 'consumer');
-  await openCentre(page);
+  // Old consumer notification route redirects to the unified Communication page.
+  await page.goto(`${BASE_URL}/consumer/notifications`, { waitUntil: 'networkidle' });
+  await page.waitForURL((url) => url.pathname === '/communication', { timeout: 10000 });
+  await page.getByRole('heading', { name: 'Communication', exact: true, level: 2 }).waitFor();
+  await page.locator('.pm-comm-panel').waitFor();
+  await page.waitForFunction(() => document.querySelectorAll('.pm-notification-item').length > 0, null, {
+    timeout: 10000,
+  });
   const consumerBell = await bellCount(page);
-  assert(consumerBell === 8, `consumer bell shows 8 unread (7 seeded + 1 new, got ${consumerBell})`);
+  assert(
+    consumerBell === 11,
+    `consumer bell shows 11 unread (7 seeded + 3 migrated consumer + 1 new, got ${consumerBell})`
+  );
+  const consumerUnread = await unreadSummary(page);
+  assert(
+    consumerUnread.sidebar === '11' &&
+      consumerUnread.bell === '11' &&
+      consumerUnread.inboxTab === '11' &&
+      consumerUnread.summary.startsWith('11 unread'),
+    `consumer sidebar badge, bell, Inbox tab and summary share one unread count (got ${JSON.stringify(consumerUnread)})`
+  );
+  assert(
+    (await page.locator('.pm-side-link', { hasText: 'Communication' }).count()) === 1 &&
+      (await page.locator('.pm-side-link', { hasText: 'Notifications' }).count()) === 0,
+    'consumer sidebar shows a single Communication entry'
+  );
+  assert(
+    (await page.locator('.pm-notification-item', { hasText: 'Your electricity bill has been generated' }).count()) === 1 &&
+      (await page.locator('.pm-notification-item', { hasText: 'Rooftop solar & ToD tariff awareness' }).count()) === 1,
+    'migrated consumer notifications appear in the unified inbox'
+  );
   const consumerItem = inboxItem(page, SUBJECT);
   await consumerItem.waitFor();
   const consumerText = await consumerItem.innerText();
@@ -443,19 +512,49 @@ async function runMobile(browser) {
   await item.waitFor();
   assert((await item.getAttribute('class')).includes('is-pinned'), 'mobile unacknowledged Emergency is pinned top');
   assert((await item.locator('.pm-priority-badge.is-emergency').count()) === 1, 'mobile Emergency shows red text badge');
-  assert((await bellCount(page)) === 8, 'mobile consumer bell shows 8 unread');
+  assert((await bellCount(page)) === 11, 'mobile consumer bell shows 11 unread');
   const itemText = await item.innerText();
   assert(!itemText.includes('Arjun') && !itemText.includes('Consumer role'), 'mobile consumer does not see group/other recipient details');
   await shot(page, 'mobile-inbox-consumer.png');
 
   await item.getByRole('button', { name: 'Acknowledge emergency' }).click();
   await page.waitForTimeout(150);
-  assert((await bellCount(page)) === 7, 'mobile bell count decrements after acknowledging Emergency');
+  assert((await bellCount(page)) === 10, 'mobile bell count decrements after acknowledging Emergency');
   await assertNoOverflow(page, 'mobile consumer Inbox after acknowledge');
   await logout(page);
 
   assert(errors.length === 0, `no console/page errors on mobile (${errors.join(' | ')})`);
   await context.close();
+}
+
+async function runRoleSmoke(browser) {
+  console.log('\n=== ROLE SMOKE (analytics, grievance) ===');
+  const roles = ['analytics', 'grievance'];
+  for (const role of roles) {
+    const { context, page, errors } = await newPage(browser, { width: 1280, height: 850 });
+    await login(page, role);
+    // The old /notifications route redirects to /communication.
+    await page.goto(`${BASE_URL}/notifications`, { waitUntil: 'networkidle' });
+    await page.waitForURL((url) => url.pathname === '/communication', { timeout: 10000 });
+    await page.getByRole('heading', { name: 'Communication', exact: true, level: 2 }).waitFor();
+    await page.locator('.pm-notification-item').first().waitFor();
+    const unread = await unreadSummary(page);
+    assert(
+      unread.sidebar === '7' &&
+        unread.bell === '7' &&
+        unread.inboxTab === '7' &&
+        unread.summary.startsWith('7 unread'),
+      `${role}: old route redirects and all unread counters show 7 (got ${JSON.stringify(unread)})`
+    );
+    await page.getByRole('tab', { name: /Compose/ }).click();
+    await page.locator('form.pm-comm-compose').waitFor();
+    assert(true, `${role}: Compose tab remains available`);
+    await page.getByRole('tab', { name: /Templates/ }).click();
+    assert((await page.locator('.pm-comm-template').count()) === 4, `${role}: four templates remain available`);
+    assert((await page.getByRole('button', { name: 'Compose' }).count()) >= 1, `${role}: Compose page action remains available`);
+    assert(errors.length === 0, `${role}: no console/page errors (${errors.join(' | ')})`);
+    await context.close();
+  }
 }
 
 async function main() {
@@ -465,7 +564,8 @@ async function main() {
     await runDesktop(browser);
     await runWelcomeMigration(browser);
     await runMobile(browser);
-    console.log(`\nALL COMMUNICATION CENTRE E2E CHECKS PASSED (${checks} assertions)`);
+    await runRoleSmoke(browser);
+    console.log(`\nALL COMMUNICATION E2E CHECKS PASSED (${checks} assertions)`);
   } finally {
     await browser.close();
   }

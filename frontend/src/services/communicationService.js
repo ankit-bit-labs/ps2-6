@@ -9,13 +9,18 @@
 // ============================================================================
 
 import authService from './authService.js';
+import { INITIAL_CANONICAL_NOTIFICATIONS } from './consumerMockRegistry.js';
 import { ROLES, getRoleMeta } from '../utils/constants.js';
 
 export const COMM_KEYS = {
   notifications: 'pm_unified_notifications_v1',
   messages: 'pm_comm_messages_v1',
   seededUsers: 'pm_comm_seeded_users_v1',
+  legacyImport: 'pm_comm_legacy_import_v1',
 };
+
+export const CONSUMER_PORTAL_STORAGE_KEY = 'pm_portal_v2_store';
+export const CONSUMER_PORTAL_SOURCE = 'consumer-portal';
 
 export const MAX_STORED_NOTIFICATIONS = 200;
 export const MAX_STORED_MESSAGES = 200;
@@ -36,6 +41,40 @@ export const PRIORITIES = {
 };
 
 export const PRIORITY_ORDER = ['emergency', 'important', 'information'];
+
+// Consumer portal categories, shown as tabs in the unified Inbox.
+export const NOTIFICATION_CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'important', label: 'Important' },
+  { id: 'bills', label: 'Electricity Bills' },
+  { id: 'meter', label: 'Meter Reading' },
+  { id: 'maintenance', label: 'Maintenance' },
+  { id: 'announcements', label: 'General Announcements' },
+];
+
+export const NOTIFICATION_CATEGORY_IDS = NOTIFICATION_CATEGORIES.filter(
+  (item) => item.id !== 'all'
+).map((item) => item.id);
+
+export const NOTIFICATION_CATEGORY_LABELS = Object.fromEntries(
+  NOTIFICATION_CATEGORIES.map((item) => [item.id, item.label])
+);
+
+// Legacy consumer portal severity values mapped onto the unified priorities.
+const SEVERITY_TO_PRIORITY = {
+  urgent: 'emergency',
+  warning: 'important',
+  normal: 'information',
+  info: 'information',
+};
+
+const CATEGORY_DEPARTMENT = {
+  bills: 'Billing',
+  meter: 'Metering',
+  maintenance: 'Field Operations',
+  important: 'Grid/Technical',
+  announcements: 'Grid/Technical',
+};
 
 export const MESSAGE_TEMPLATES = [
   {
@@ -134,22 +173,76 @@ export const defaultPriorityForType = (type) => {
 export const priorityToType = (priority) =>
   (PRIORITIES[priority] || PRIORITIES.information).type;
 
+export const priorityFromSeverity = (severity) =>
+  SEVERITY_TO_PRIORITY[String(severity || '').toLowerCase()] || '';
+
+export const resolvePriority = (item = {}) => {
+  if (PRIORITIES[item.priority]) return item.priority;
+  const mapped = priorityFromSeverity(item.severity);
+  if (mapped) return mapped;
+  return defaultPriorityForType(item.type);
+};
+
+export const deriveNotificationCategory = (item = {}, priority = resolvePriority(item)) => {
+  if (NOTIFICATION_CATEGORY_IDS.includes(item.category)) return item.category;
+  if (item.department === 'Billing') return 'bills';
+  if (item.department === 'Metering') return 'meter';
+  if (item.department === 'Field Operations') return 'maintenance';
+  if (priority === 'emergency' || priority === 'important') return 'important';
+  return 'announcements';
+};
+
 export const normalizeNotification = (item = {}) => {
-  const priority = PRIORITIES[item.priority] ? item.priority : defaultPriorityForType(item.type);
+  // Strip legacy consumer-only fields so every stored notification uses one model.
+  const { severity, timestamp, consumerId, divisionId, ...rest } = item || {};
+  const priority = resolvePriority(item);
+  const department = item.department || CATEGORY_DEPARTMENT[item.category] || 'Grid/Technical';
   return {
-    ...item,
+    ...rest,
     title: item.title || 'Notification',
     message: migrateWelcomeMessage(item.message || ''),
     type: item.type || priorityToType(priority),
     priority,
-    department: item.department || 'Grid/Technical',
+    category: deriveNotificationCategory({ ...item, department }, priority),
+    department,
     senderId: item.senderId || 'SYSTEM',
-    senderName: item.senderName || 'Power Monitor',
+    senderName: item.senderName || 'Smart Utility Management System',
     senderRole: item.senderRole || '',
     messageId: item.messageId || null,
     read: Boolean(item.read),
-    createdAt: item.createdAt || new Date().toISOString(),
+    createdAt: item.createdAt || timestamp || new Date().toISOString(),
   };
+};
+
+const normalizeKeyPart = (value) =>
+  String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ');
+
+/** Identity key used to remove only true duplicates (same content, user and time). */
+export const notificationDedupeKey = (item = {}) =>
+  [
+    item.userId || '',
+    normalizeKeyPart(item.title),
+    normalizeKeyPart(item.message),
+    item.createdAt || '',
+  ].join('|');
+
+export const dedupeNotifications = (items = []) => {
+  const seenIds = new Set();
+  const seenKeys = new Set();
+  const result = [];
+  (Array.isArray(items) ? items : []).forEach((item) => {
+    if (!item) return;
+    const id = item.id ? String(item.id) : '';
+    const key = notificationDedupeKey(item);
+    if ((id && seenIds.has(id)) || seenKeys.has(key)) return;
+    if (id) seenIds.add(id);
+    seenKeys.add(key);
+    result.push(item);
+  });
+  return result;
 };
 
 export const isPinnedEmergency = (item) =>
@@ -166,11 +259,14 @@ export const sortInbox = (items = []) =>
 export const readStoredNotifications = () => {
   const raw = readJson(COMM_KEYS.notifications, []);
   if (!Array.isArray(raw)) return [];
-  return raw.map(normalizeNotification);
+  return dedupeNotifications(raw.map(normalizeNotification));
 };
 
 export const writeStoredNotifications = (items = []) =>
-  writeJson(COMM_KEYS.notifications, items.slice(0, MAX_STORED_NOTIFICATIONS));
+  writeJson(
+    COMM_KEYS.notifications,
+    dedupeNotifications(items).slice(0, MAX_STORED_NOTIFICATIONS)
+  );
 
 const normalizeMessage = (message = {}) => ({
   ...message,
@@ -204,7 +300,7 @@ export const writeSeededUsers = (ids = []) =>
 // --- Directory, aliases & permissions --------------------------------------
 
 export const cleanAccountName = (name = '') =>
-  String(name).replace(/\s*\(demo\)/gi, '').trim() || 'Power Monitor User';
+  String(name).replace(/\s*\(demo\)/gi, '').trim() || 'Smart Utility Management System User';
 
 /** Consumers are always shown by a meter alias, e.g. CON-1001 -> "Meter 001". */
 export const consumerAlias = (account = {}) => {
@@ -252,6 +348,80 @@ export const getDirectoryAccounts = () => {
 
 export const isConsumerUser = (user) => user?.role === ROLES.CONSUMER;
 export const isAuthorityUser = (user) => user?.role === ROLES.AUTHORITY;
+
+// --- Legacy consumer notification migration ---------------------------------
+
+const sameAccountIdentifier = (account, consumerId) =>
+  [account.id, account.employeeId, account.moduleUserId]
+    .filter(Boolean)
+    .some((value) => String(value) === String(consumerId));
+
+/**
+ * Maps consumer portal notifications (severity/timestamp/consumerId) onto the
+ * unified notification model and re-keys them onto the matching login account
+ * (e.g. CON-1001 -> USR-003) so one inbox and one unread count exist.
+ */
+export const normalizeLegacyConsumerNotifications = (legacyItems = [], accounts = []) => {
+  const list = Array.isArray(legacyItems) ? legacyItems : [];
+  return list
+    .filter((item) => item && typeof item === 'object')
+    .map((item) => {
+      const consumerId = item.consumerId || item.userId || '';
+      const account = accounts.find(
+        (entry) =>
+          entry &&
+          entry.role === ROLES.CONSUMER &&
+          sameAccountIdentifier(entry, consumerId)
+      );
+      return normalizeNotification({
+        ...item,
+        userId: item.userId || account?.id || consumerId,
+        source: CONSUMER_PORTAL_SOURCE,
+        senderId: item.senderId || 'SYSTEM',
+        senderName: item.senderName || 'Smart Utility Management System',
+        senderRole: item.senderRole || 'system',
+      });
+    })
+    .filter((item) => item.userId);
+};
+
+/**
+ * One-time move of legacy consumer notifications into the unified store.
+ * Preserves read state, removes true duplicates and clears the legacy copy so
+ * the portal store can no longer diverge from the unified unread count.
+ */
+export const importLegacyConsumerNotifications = ({
+  accounts = getDirectoryAccounts(),
+  fallbackItems = INITIAL_CANONICAL_NOTIFICATIONS,
+} = {}) => {
+  const existing = readStoredNotifications();
+  if (readJson(COMM_KEYS.legacyImport, null)) return { items: existing, imported: 0 };
+
+  const portal = readJson(CONSUMER_PORTAL_STORAGE_KEY, null);
+  const portalHasStore = Boolean(portal && typeof portal === 'object');
+  const portalNotifications =
+    portalHasStore && Array.isArray(portal.notifications) ? portal.notifications : null;
+  // Fresh browser: seed from the canonical consumer list. Existing portal store
+  // with an empty list means the consumer already cleared them — do not re-add.
+  const legacyItems = portalNotifications
+    ? portalNotifications
+    : portalHasStore
+      ? []
+      : Array.isArray(fallbackItems)
+        ? fallbackItems
+        : [];
+
+  const imported = normalizeLegacyConsumerNotifications(legacyItems, accounts);
+  const merged = dedupeNotifications([...existing, ...imported]);
+  const added = Math.max(merged.length - existing.length, 0);
+
+  writeJson(COMM_KEYS.legacyImport, true);
+  if (portalHasStore && portalNotifications) {
+    writeJson(CONSUMER_PORTAL_STORAGE_KEY, { ...portal, notifications: [] });
+  }
+  if (added > 0 || merged.length !== existing.length) writeStoredNotifications(merged);
+  return { items: readStoredNotifications(), imported: added };
+};
 
 /**
  * Demo-level sending rules:
@@ -407,7 +577,7 @@ export const buildSeedNotifications = (user, now = Date.now()) => {
     userId: user.id,
     read: false,
     senderId: 'SYSTEM',
-    senderName: 'Power Monitor',
+    senderName: 'Smart Utility Management System',
     senderRole: 'system',
   };
 
@@ -677,13 +847,17 @@ export default {
   COMM_DEPARTMENTS,
   PRIORITIES,
   PRIORITY_ORDER,
+  NOTIFICATION_CATEGORIES,
   MESSAGE_TEMPLATES,
   buildDirectory,
   buildGroups,
   buildSeedNotifications,
   canMessage,
+  dedupeNotifications,
   findReplyRecipient,
   getDirectoryAccounts,
+  importLegacyConsumerNotifications,
+  normalizeLegacyConsumerNotifications,
   readStoredMessages,
   readStoredNotifications,
   resolveRecipients,

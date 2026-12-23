@@ -44,10 +44,10 @@ export function Sidebar({
     <aside className="sidebar" aria-label="Primary navigation">
       <div className="sidebar-brand">
         <div className="brand-mark">
-          <IconBolt size={20} />
+          <img src="/logo.png" alt="Smart Utility Management System logo" />
         </div>
         <div className="brand-text">
-          <span className="brand-title">POWER MONITOR</span>
+          <span className="brand-title">Smart Utility Management System</span>
           <span className="brand-subtitle">Authority Portal</span>
         </div>
       </div>

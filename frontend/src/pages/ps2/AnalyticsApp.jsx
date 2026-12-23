@@ -385,7 +385,7 @@ export function PortalApp({ embedded = false, page, onNavigate } = {}) {
 
         {!embedded && logoutModalOpen && (
           <Modal
-            title="Sign Out of Power Monitor?"
+            title="Sign Out of Smart Utility Management System?"
             subtitle="Your local demo records and preferences remain saved in this browser."
             onClose={() => setLogoutModalOpen(false)}
             footer={

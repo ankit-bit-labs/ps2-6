@@ -1,7 +1,9 @@
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { LogOut, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { LogOut } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useNotifications } from '../../hooks/useNotifications.js';
+import { useLanguage } from '../../hooks/useLanguage.js';
 import {
   ROLES,
   SHARED_NAV,
@@ -11,18 +13,25 @@ import {
   getRoleMeta,
 } from '../../utils/constants.js';
 import { getIcon } from '../../utils/iconMap.js';
+import { translateNavLabel } from '../../utils/navLabels.js';
 import { getInitials } from '../../utils/formatDate.js';
 
 /**
  * Unified sidebar. The rendered navigation groups are generated from
- * WORKSPACE_NAV for the active workspace, so Authority sees every dashboard
- * through the workspace switcher while other roles only see their own module.
+ * WORKSPACE_NAV for the active workspace. On desktop/laptop the shell toggles
+ * between this full sidebar and the compact icon rail (72px); in rail mode the
+ * module name appears in a tooltip on hover or keyboard focus.
  */
-export default function Sidebar({ open = false, onClose, compact = false, workspacePrefs, onLogout }) {
+export default function Sidebar({ compact = false, onLogout }) {
   const { user } = useAuth();
   const { unreadCount } = useNotifications();
+  const { language } = useLanguage();
   const location = useLocation();
-  const navigate = useNavigate();
+  const [tip, setTip] = useState(null);
+
+  useEffect(() => {
+    setTip(null);
+  }, [compact, location.pathname]);
 
   if (!user) return null;
 
@@ -31,96 +40,61 @@ export default function Sidebar({ open = false, onClose, compact = false, worksp
   const currentWorkspace = WORKSPACES[activeWorkspaceId] || WORKSPACES.authority;
   const isAuthority = user.role === ROLES.AUTHORITY;
 
-  const order = workspacePrefs?.order || Object.keys(WORKSPACES);
-  const hidden = workspacePrefs?.hidden || [];
-  const switcherWorkspaces = isAuthority
-    ? order
-        .map((id) => WORKSPACES[id])
-        .filter((ws) => Boolean(ws))
-        .filter((ws) => ws.id === 'authority' || !hidden.includes(ws.id))
-    : [];
-
   const groups = WORKSPACE_NAV[activeWorkspaceId] || [];
 
-  const go = (path) => {
-    navigate(path);
-    onClose?.();
-  };
+  const classes = ['pm-sidebar', compact ? 'is-compact' : ''].filter(Boolean).join(' ');
 
-  const classes = ['pm-sidebar', open ? 'is-open' : '', compact ? 'is-compact' : '']
-    .filter(Boolean)
-    .join(' ');
+  const showTip = (label) => (event) => {
+    if (!compact) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTip({
+      label,
+      top: Math.max(56, Math.min(window.innerHeight - 56, rect.top + rect.height / 2)),
+    });
+  };
+  const hideTip = () => setTip(null);
+
+  const railTipProps = (label) => ({
+    title: compact ? undefined : label,
+    'aria-label': label,
+    onMouseEnter: showTip(label),
+    onMouseLeave: hideTip,
+    onFocus: showTip(label),
+    onBlur: hideTip,
+    onClick: hideTip,
+  });
 
   return (
     <aside id="pm-sidebar" className={classes} aria-label="Primary navigation">
       <div className="pm-sidebar-brand">
-        <img src="/logo.svg" alt="" className="pm-brand-logo" />
+        <img src="/logo.png" alt="Smart Utility Management System logo" className="pm-brand-logo" />
         <div className="pm-brand-copy">
-          <strong>Power Monitor</strong>
+          <strong>Smart Utility Management System</strong>
           <span>Unified Grid Suite</span>
         </div>
-        <button
-          type="button"
-          className="pm-icon-btn pm-sidebar-close"
-          onClick={onClose}
-          aria-label="Close navigation"
-        >
-          <X size={18} />
-        </button>
       </div>
 
-      <div className="pm-sidebar-scroll">
-        {isAuthority ? (
-          <div className="pm-workspace-switcher">
-            <p className="pm-side-section-label">Dashboards</p>
-            <div className="pm-workspace-list">
-              {switcherWorkspaces.map((ws) => {
-                const Icon = getIcon(ws.icon);
-                const active = ws.id === activeWorkspaceId;
-                return (
-                  <button
-                    key={ws.id}
-                    type="button"
-                    className={`pm-workspace-btn${active ? ' is-active' : ''}`}
-                    style={{ '--ws-accent': ws.accent }}
-                    onClick={() => go(ws.homePath)}
-                    aria-current={active ? 'page' : undefined}
-                    title={ws.title}
-                  >
-                    <span className="pm-workspace-dot">
-                      <Icon size={15} />
-                    </span>
-                    <span className="pm-workspace-copy">
-                      <strong>{ws.label}</strong>
-                      <small>{ws.subtitle}</small>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : null}
-
+      <div className="pm-sidebar-scroll" onScroll={hideTip}>
         <nav className="pm-side-nav-groups" aria-label={`${currentWorkspace.label} navigation`}>
           {groups.map((group) => (
             <div key={group.group} className="pm-side-group">
-              <p className="pm-side-group-title">{group.group}</p>
+              <p className="pm-side-group-title">{translateNavLabel(group.group, language)}</p>
               <div className="pm-side-nav">
                 {group.items.map((item) => {
                   const Icon = getIcon(item.icon);
+                  const label = translateNavLabel(item.label, language);
                   return (
                     <NavLink
                       key={item.path}
                       to={item.path}
                       end
-                      title={item.label}
                       className={({ isActive }) => `pm-side-link${isActive ? ' is-active' : ''}`}
-                      onClick={onClose}
+                      {...railTipProps(label)}
                     >
                       <span className="pm-side-link-icon">
                         <Icon size={16} />
                       </span>
-                      <span className="pm-side-link-label">{item.label}</span>
+                      <span className="pm-side-link-label">{label}</span>
                     </NavLink>
                   );
                 })}
@@ -130,25 +104,25 @@ export default function Sidebar({ open = false, onClose, compact = false, worksp
         </nav>
 
         <div className="pm-side-group">
-          <p className="pm-side-group-title">Account</p>
+          <p className="pm-side-group-title">{translateNavLabel('Account', language)}</p>
           <div className="pm-side-nav">
             {SHARED_NAV.map((item) => {
               const Icon = getIcon(item.icon);
+              const label = translateNavLabel(item.label, language);
               return (
                 <NavLink
                   key={item.path}
                   to={item.path}
                   end
-                  title={item.label}
                   className={({ isActive }) => `pm-side-link${isActive ? ' is-active' : ''}`}
-                  onClick={onClose}
+                  {...railTipProps(label)}
                 >
                   <span className="pm-side-link-icon">
                     <Icon size={16} />
                   </span>
-                  <span className="pm-side-link-label">{item.label}</span>
-                  {item.path === '/notifications' && unreadCount > 0 ? (
-                    <span className="pm-side-count">{unreadCount > 9 ? '9+' : unreadCount}</span>
+                  <span className="pm-side-link-label">{label}</span>
+                  {item.path === '/communication' && unreadCount > 0 ? (
+                    <span className="pm-side-count">{unreadCount > 99 ? '99+' : unreadCount}</span>
                   ) : null}
                 </NavLink>
               );
@@ -172,11 +146,17 @@ export default function Sidebar({ open = false, onClose, compact = false, worksp
           className="pm-icon-btn is-danger"
           onClick={onLogout}
           aria-label="Sign out"
-          title="Sign out"
+          title={translateNavLabel('Sign out', language)}
         >
           <LogOut size={17} />
         </button>
       </div>
+
+      {compact && tip ? (
+        <div className="pm-rail-tooltip" role="tooltip" style={{ top: `${tip.top}px` }}>
+          {tip.label}
+        </div>
+      ) : null}
     </aside>
   );
 }

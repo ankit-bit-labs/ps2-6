@@ -118,12 +118,12 @@ export function TopBar({
     <header className="topbar">
       <div className="topbar-left">
         <div className="mobile-brand-dot" aria-hidden="true">
-          <Zap size={16} />
+          <img src="/logo.png" alt="" />
         </div>
         <div className="topbar-title-wrap">
           <h1 className="topbar-title">{currentNav.label}</h1>
           <span className="topbar-breadcrumb">
-            Power Monitor / {currentNav.group} / {currentNav.shortLabel}
+            Smart Utility Management System / {currentNav.group} / {currentNav.shortLabel}
           </span>
         </div>
       </div>

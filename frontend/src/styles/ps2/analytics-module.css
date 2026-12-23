@@ -26,9 +26,9 @@
   --text-subtle: var(--pm-faint);
 
   /* Accent Colors */
-  --accent-blue: var(--pm-surface-active);
-  --accent-blue-hover: var(--pm-surface-active);
-  --accent-blue-soft: color-mix(in srgb, var(--pm-surface-active) 16%, transparent);
+  --accent-blue: var(--pm-accent);
+  --accent-blue-hover: var(--pm-accent);
+  --accent-blue-soft: color-mix(in srgb, var(--pm-accent) 16%, transparent);
   --accent-cyan: var(--pm-info);
   --accent-cyan-soft: color-mix(in srgb, var(--pm-info) 14%, transparent);
   --accent-purple: var(--pm-violet);
@@ -50,7 +50,7 @@
   --radius-lg: 16px;
   --radius-xl: 20px;
   --shadow-glass: 0 12px 32px color-mix(in srgb, var(--pm-overlay) 42%, transparent);
-  --shadow-glow-blue: 0 0 24px color-mix(in srgb, var(--pm-surface-active) 16%, transparent);
+  --shadow-glow-blue: 0 0 24px color-mix(in srgb, var(--pm-accent) 16%, transparent);
 
   /* Layout Dimensions */
   --sidebar-width: 260px;
@@ -83,7 +83,7 @@
 .module-analytics {
   min-height: 100vh;
   background-image:
-    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--pm-surface-active) 14%, transparent), transparent 36%),
+    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--pm-accent) 14%, transparent), transparent 36%),
     radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--pm-info) 8%, transparent), transparent 32%),
     radial-gradient(circle at 75% 92%, color-mix(in srgb, var(--pm-violet) 9%, transparent), transparent 38%),
     linear-gradient(180deg, var(--pm-bg) 0%, var(--pm-bg-soft) 55%, var(--pm-bg) 100%);
@@ -238,9 +238,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--pm-surface-active) 28%, transparent), color-mix(in srgb, var(--pm-info) 20%, transparent));
+  background: var(--pm-accent-soft);
   border: 1px solid color-mix(in srgb, var(--pm-info) 35%, transparent);
-  color: var(--accent-cyan);
+  color: var(--pm-accent);
   flex-shrink: 0;
 }
 
@@ -305,14 +305,14 @@
 }
 
 .module-analytics .nav-item:hover {
-  background: color-mix(in srgb, var(--pm-surface-active) 9%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 9%, transparent);
   color: var(--text-primary);
 }
 
 .module-analytics .nav-item.active {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--pm-surface-active) 20%, transparent), color-mix(in srgb, var(--pm-info) 8%, transparent));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pm-accent) 18%, transparent), color-mix(in srgb, var(--pm-info) 8%, transparent));
   border-color: color-mix(in srgb, var(--pm-info) 28%, transparent);
-  color: var(--pm-on-solid);
+  color: var(--pm-text);
   font-weight: 600;
 }
 
@@ -573,9 +573,9 @@
     border-radius: 9px;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--pm-surface-active) 28%, transparent), color-mix(in srgb, var(--pm-info) 20%, transparent));
+    background: var(--pm-accent-soft);
     border: 1px solid color-mix(in srgb, var(--pm-info) 35%, transparent);
-    color: var(--accent-cyan);
+    color: var(--pm-accent);
     flex-shrink: 0;
   }
 
@@ -622,7 +622,7 @@
     z-index: 50;
     height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
     padding: 4px 6px env(safe-area-inset-bottom, 4px);
-    background: color-mix(in srgb, var(--pm-sidebar-bg) 96%, transparent);
+    background: var(--pm-panel);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid color-mix(in srgb, var(--pm-info) 18%, transparent);
@@ -711,9 +711,9 @@
   }
 
   .module-analytics .mobile-sheet-item.active {
-    border-color: color-mix(in srgb, var(--pm-info) 40%, transparent);
-    background: color-mix(in srgb, var(--pm-info) 12%, transparent);
-    color: var(--pm-on-solid);
+    border-color: var(--pm-accent);
+    background: var(--pm-accent);
+    color: var(--pm-accent-ink);
   }
 
   .module-analytics .mobile-sheet-item.danger {
@@ -796,11 +796,11 @@
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid color-mix(in srgb, var(--pm-info) 42%, transparent);
-  background: linear-gradient(135deg, var(--pm-surface-active), var(--pm-surface-active));
+  background: var(--pm-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--pm-on-solid);
+  color: var(--pm-accent-ink);
   font-family: var(--font-display);
   font-weight: 700;
   flex-shrink: 0;
@@ -816,7 +816,7 @@
 .module-analytics .welcome-heading {
   font-size: clamp(20px, 2.2vw, 26px);
   font-weight: 700;
-  color: var(--pm-on-solid);
+  color: var(--pm-heading);
 }
 
 .module-analytics .welcome-meta {
@@ -1001,20 +1001,24 @@
 }
 
 .module-analytics .btn:disabled {
-  opacity: 0.5;
+  opacity: 1;
+  background: var(--pm-bg-soft);
+  border-color: var(--pm-border);
+  color: var(--pm-muted);
+  box-shadow: none;
   cursor: not-allowed;
 }
 
 .module-analytics .btn-primary {
-  background: linear-gradient(135deg, var(--pm-surface-active), var(--pm-info));
-  border-color: color-mix(in srgb, var(--pm-info) 50%, transparent);
-  color: var(--pm-on-solid);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--pm-surface-active) 28%, transparent);
+  background: var(--pm-accent);
+  border-color: var(--pm-accent);
+  color: var(--pm-accent-ink);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--pm-accent) 28%, transparent);
 }
 
 .module-analytics .btn-primary:hover {
-  background: linear-gradient(135deg, var(--pm-surface-active), var(--pm-surface-active));
-  border-color: var(--pm-info);
+  background: var(--pm-accent-strong);
+  border-color: var(--pm-accent-strong);
 }
 
 .module-analytics .btn-danger {
@@ -1061,7 +1065,7 @@
   gap: 2px;
   padding: 3px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 80%, transparent);
+  background: var(--pm-bg-soft);
   border: 1px solid var(--border-subtle);
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -1085,8 +1089,8 @@
 }
 
 .module-analytics .segmented-btn.active {
-  background: color-mix(in srgb, var(--pm-surface-active) 28%, transparent);
-  color: var(--pm-on-solid);
+  background: var(--pm-accent);
+  color: var(--pm-accent-ink);
 }
 
 /* Form Controls */
@@ -1121,7 +1125,7 @@
   padding: 8px 12px;
   border-radius: 9px;
   border: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 82%, transparent);
+  background: var(--pm-input-bg);
   color: var(--text-primary);
   font-size: 13px;
   transition: border-color var(--transition-fast), background var(--transition-fast);
@@ -1149,7 +1153,7 @@
 
 .module-analytics .select option {
   background: var(--pm-surface);
-  color: var(--pm-sidebar-text-active);
+  color: var(--pm-text);
 }
 
 .module-analytics .range-input {
@@ -1227,7 +1231,7 @@
 }
 
 .module-analytics .search-result-item:hover {
-  background: color-mix(in srgb, var(--pm-surface-active) 16%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 16%, transparent);
 }
 
 .module-analytics .search-result-main {
@@ -1345,7 +1349,7 @@
 .module-analytics .area-mini-card {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 65%, transparent);
+  background: var(--pm-panel);
   padding: 12px 14px;
   text-align: left;
   display: flex;
@@ -1429,7 +1433,7 @@
   color: var(--text-muted);
   padding: 12px 14px;
   border-bottom: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent);
+  background: var(--pm-bg-soft);
   white-space: nowrap;
 }
 
@@ -1451,7 +1455,7 @@
 }
 
 .module-analytics .data-table tbody tr:hover {
-  background: color-mix(in srgb, var(--pm-surface-active) 7%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 7%, transparent);
 }
 
 .module-analytics .data-table tbody tr.clickable {
@@ -1492,7 +1496,7 @@
   padding: 9px 12px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent);
+  background: var(--pm-panel);
   cursor: pointer;
   transition: border-color var(--transition-fast), background var(--transition-fast);
 }
@@ -1563,7 +1567,7 @@
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--pm-info) 18%, transparent), color-mix(in srgb, var(--pm-surface-active) 20%, transparent));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pm-info) 18%, transparent), color-mix(in srgb, var(--pm-accent) 14%, transparent));
   border: 1px solid color-mix(in srgb, var(--pm-info) 28%, transparent);
   display: flex;
   align-items: center;
@@ -1576,7 +1580,7 @@
   font-family: var(--font-mono);
   font-size: 36px;
   font-weight: 600;
-  color: var(--pm-on-solid);
+  color: var(--pm-heading);
   line-height: 1;
 }
 
@@ -1628,7 +1632,7 @@
   gap: 4px;
   padding: 8px 4px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 50%, transparent);
+  background: var(--pm-panel);
 }
 
 .module-analytics .forecast-name {
@@ -1654,7 +1658,7 @@
 .module-analytics .dropzone {
   border: 1.5px dashed color-mix(in srgb, var(--pm-info) 34%, transparent);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 52%, transparent);
+  background: var(--pm-bg-soft);
   padding: 24px 20px;
   text-align: center;
   display: flex;
@@ -2060,7 +2064,7 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  color: var(--pm-on-solid);
+  color: var(--pm-text);
   white-space: nowrap;
 }
 

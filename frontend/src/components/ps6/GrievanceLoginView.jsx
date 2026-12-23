@@ -21,15 +21,15 @@ export function LoginView({ defaultEmail, onLogin }) {
       <div className="login-card">
         <div className="login-brand">
           <div className="brand-mark" aria-hidden="true">
-            <Zap size={22} strokeWidth={2.4} />
+            <img src="/logo.png" alt="" />
           </div>
           <div>
-            <h1 className="brand-title" style={{ fontSize: 18 }}>POWER MONITOR</h1>
+            <h1 className="brand-title" style={{ fontSize: 16, lineHeight: 1.25 }}>Smart Utility Management System</h1>
             <p className="brand-sub">Grievance Agent Management Portal</p>
           </div>
         </div>
 
-        <p style={{ fontSize: 13.5, color: "var(--pm-border)", marginBottom: 20 }}>
+        <p style={{ fontSize: 13.5, color: "var(--pm-muted)", marginBottom: 20 }}>
           Sign in to review electricity complaints, inspect transformer faults, dispatch ground-level crews, and coordinate departmental transfers.
         </p>
 

@@ -1,7 +1,11 @@
 import { AlertTriangle, BellRing, CheckCircle2, Info, Pin, Reply, X, XCircle } from 'lucide-react';
 import { formatDateTime, relativeTime } from '../../utils/formatDate.js';
 import { useNotifications } from '../../hooks/useNotifications.js';
-import { PRIORITIES, isPinnedEmergency } from '../../services/communicationService.js';
+import {
+  NOTIFICATION_CATEGORY_LABELS,
+  PRIORITIES,
+  isPinnedEmergency,
+} from '../../services/communicationService.js';
 
 const toneIcon = {
   success: CheckCircle2,
@@ -45,6 +49,7 @@ export function NotificationItem({ notification, onMarkRead, onDelete, onReply, 
   const pinned = isPinnedEmergency(notification);
   const Icon = toneIcon[notification.priority ? priority.type : notification.type] || BellRing;
   const timeLabel = relativeTime(notification.createdAt);
+  const categoryLabel = NOTIFICATION_CATEGORY_LABELS[notification.category] || '';
   return (
     <div
       className={`pm-notification-item ${notification.read ? 'is-read' : 'is-unread'} ${
@@ -66,8 +71,9 @@ export function NotificationItem({ notification, onMarkRead, onDelete, onReply, 
           {!notification.read && <span className="pm-unread-dot" aria-label="Unread" />}
         </div>
         <div className="pm-notification-meta">
-          <span className="pm-notification-sender">{notification.senderName || 'Power Monitor'}</span>
+          <span className="pm-notification-sender">{notification.senderName || 'Smart Utility Management System'}</span>
           <span className="pm-notification-dept">{notification.department}</span>
+          {categoryLabel ? <span className="pm-notification-category">{categoryLabel}</span> : null}
           <span className="pm-notification-time" title={formatDateTime(notification.createdAt)}>
             {timeLabel}
           </span>

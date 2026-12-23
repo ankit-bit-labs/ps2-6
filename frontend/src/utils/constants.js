@@ -1,6 +1,6 @@
-// Central constants for the unified Power Monitor frontend.
-export const APP_NAME = 'Power Monitor';
-export const APP_TAGLINE = 'Unified Electricity Management System';
+// Central constants for the unified Smart Utility Management System frontend.
+export const APP_NAME = 'Smart Utility Management System';
+export const APP_TAGLINE = 'Unified Electricity Management';
 
 export const ROLES = {
   AUTHORITY: 'authority',
@@ -204,9 +204,8 @@ export const WORKSPACE_NAV = {
       group: 'Service & Account',
       items: [
         { label: 'My Complaints & Support', path: '/consumer/complaints', icon: 'LifeBuoy', page: 'support' },
-        { label: 'Notifications', path: '/consumer/notifications', icon: 'Bell', page: 'notifications' },
+        { label: 'Area Outage Map', path: '/consumer/outages', icon: 'MapPin', custom: 'outages' },
         { label: 'Account & Profile', path: '/consumer/account', icon: 'UserRound', page: 'account' },
-        { label: 'Language', path: '/consumer/language', icon: 'Languages', page: 'language' },
       ],
     },
   ],
@@ -257,9 +256,21 @@ export const WORKSPACE_NAV = {
 
 export const SHARED_NAV = [
   { label: 'My Profile', path: '/profile', icon: 'UserCircle' },
-  { label: 'Notifications', path: '/notifications', icon: 'Bell' },
+  { label: 'Communication', path: '/communication', icon: 'Bell' },
   { label: 'Settings', path: '/settings', icon: 'Settings' },
 ];
+
+// Flat menu for a workspace: configured groups followed by the shared account
+// entries. Used by the phone bottom bar so it shares the sidebar's menu source.
+export const getWorkspaceNavItems = (workspaceId) => {
+  const groups = WORKSPACE_NAV[workspaceId] || [];
+  const items = groups.flatMap((group) => group.items);
+  const seen = new Set(items.map((item) => item.path));
+  SHARED_NAV.forEach((item) => {
+    if (!seen.has(item.path)) items.push(item);
+  });
+  return items;
+};
 
 export const ROLE_PERMISSION_DEFINITIONS = [
   { key: 'viewAnalytics', label: 'View analytics dashboards', roles: ['authority', 'analytics'] },
@@ -345,7 +356,9 @@ export const findWorkspaceByPath = (pathname = '') => {
 
 export const findNavItemByPath = (pathname = '') => {
   if (pathname.startsWith('/profile')) return { label: 'My Profile', path: '/profile' };
-  if (pathname.startsWith('/notifications')) return { label: 'Notifications', path: '/notifications' };
+  if (pathname.startsWith('/communication') || pathname.startsWith('/notifications')) {
+    return { label: 'Communication', path: '/communication' };
+  }
   if (pathname.startsWith('/settings')) return { label: 'Settings', path: '/settings' };
   for (const sections of Object.values(WORKSPACE_NAV)) {
     for (const section of sections) {

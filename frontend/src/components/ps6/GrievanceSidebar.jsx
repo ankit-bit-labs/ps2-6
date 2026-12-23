@@ -42,10 +42,10 @@ export function Sidebar({ activePage, onNavigate, counts, agentName, badgeId }) 
     <aside className="sidebar" aria-label="Main navigation">
       <div className="sidebar-brand">
         <div className="brand-mark" aria-hidden="true">
-          <Zap size={20} strokeWidth={2.4} />
+          <img src="/logo.png" alt="" />
         </div>
         <div className="brand-text">
-          <span className="brand-title">POWER MONITOR</span>
+          <span className="brand-title">Smart Utility Management System</span>
           <span className="brand-sub">Grievance Agent Portal</span>
         </div>
       </div>

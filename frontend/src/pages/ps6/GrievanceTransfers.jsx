@@ -216,7 +216,7 @@ export function TransfersPage({
                   <span style={{ fontWeight: 600, color: "var(--pm-text-soft)" }}>{ins.fromDept}</span>
                   <StatusText label={ins.priority} tone={priorityTone(ins.priority)} />
                 </div>
-                <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--pm-on-solid)", marginBottom: 4 }}>
+                <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--pm-text)", marginBottom: 4 }}>
                   {ins.subject}
                 </div>
                 <div className="note-item-body" style={{ marginBottom: 10 }}>{ins.body}</div>

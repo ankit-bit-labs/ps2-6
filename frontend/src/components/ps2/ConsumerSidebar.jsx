@@ -5,7 +5,6 @@ import {
   BellIcon,
   UserIcon,
   HelpIcon,
-  GlobeIcon,
   LogoutIcon,
   CloseIcon,
 } from './ConsumerIcons.jsx';
@@ -32,7 +31,6 @@ export default function Sidebar({
     },
     { id: 'account', label: t.nav.account, Icon: UserIcon },
     { id: 'support', label: t.nav.support, Icon: HelpIcon },
-    { id: 'language', label: t.nav.language, Icon: GlobeIcon },
   ];
 
   const handleNavClick = (pageId) => {
@@ -50,7 +48,7 @@ export default function Sidebar({
       <aside className={`sidebar ${mobileOpen ? 'open' : ''}`} aria-label="Main navigation">
         <div className="sidebar-brand">
           <div className="brand-mark">
-            <BoltIcon size={21} />
+            <img src="/logo.png" alt="Smart Utility Management System logo" />
           </div>
           <div className="brand-text">
             <div className="brand-title">{t.brandTitle}</div>

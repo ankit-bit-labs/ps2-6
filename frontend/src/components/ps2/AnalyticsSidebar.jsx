@@ -33,10 +33,10 @@ export function Sidebar({ activePage, onNavigate, profile, onLogout }) {
     <aside className="sidebar" aria-label="Primary navigation">
       <div className="sidebar-brand">
         <div className="brand-mark">
-          <Zap size={20} />
+          <img src="/logo.png" alt="Smart Utility Management System logo" />
         </div>
         <div className="brand-text">
-          <span className="brand-name">POWER MONITOR</span>
+          <span className="brand-name">Smart Utility Management System</span>
           <span className="brand-sub">Analytics Portal</span>
         </div>
       </div>

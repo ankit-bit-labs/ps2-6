@@ -109,7 +109,7 @@ export default function WorkCard({
           <div
             className="work-kv-value tabular"
             style={{
-              color: overdue ? 'var(--pm-danger)' : approaching ? 'var(--pm-warning)' : 'var(--pm-sidebar-text-active)',
+              color: overdue ? 'var(--pm-danger)' : approaching ? 'var(--pm-warning)' : 'var(--pm-text)',
             }}
           >
             {formatDateTime(work.deadline)}

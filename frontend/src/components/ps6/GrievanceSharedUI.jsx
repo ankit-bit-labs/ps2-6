@@ -74,7 +74,7 @@ export function ToastList({ toasts, onDismiss }) {
             <button
               type="button"
               onClick={() => onDismiss(t.id)}
-              style={{ background: "transparent", border: "none", color: "var(--pm-border)", padding: 2 }}
+              style={{ background: "transparent", border: "none", color: "var(--pm-muted)", padding: 2 }}
               aria-label="Dismiss notification"
             >
               <X size={14} />
@@ -130,14 +130,14 @@ export function GroupedBarChart({ data, series, height = 250, onBarClick }) {
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke="color-mix(in srgb, var(--pm-border) 16%, transparent)"
+                stroke="var(--pm-chart-grid)"
                 strokeDasharray={idx === 0 ? "0" : "3 4"}
               />
               <text
                 x={padLeft - 8}
                 y={y + 4}
                 textAnchor="end"
-                fill="var(--pm-border)"
+                fill="var(--pm-muted)"
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -234,7 +234,7 @@ export function DonutChart({ segments, centerValue, centerLabel }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="color-mix(in srgb, var(--pm-border) 14%, transparent)"
+          stroke="var(--pm-border)"
           strokeWidth={stroke}
         />
         {segments.map((seg) => {
@@ -265,7 +265,7 @@ export function DonutChart({ segments, centerValue, centerLabel }) {
           x={size / 2}
           y={size / 2 - 4}
           textAnchor="middle"
-          fill="var(--pm-on-solid)"
+          fill="var(--pm-text)"
           fontSize="26"
           fontWeight="700"
           fontFamily="Plus Jakarta Sans, sans-serif"
@@ -276,7 +276,7 @@ export function DonutChart({ segments, centerValue, centerLabel }) {
           x={size / 2}
           y={size / 2 + 16}
           textAnchor="middle"
-          fill="var(--pm-border)"
+          fill="var(--pm-muted)"
           fontSize="11.5"
         >
           {centerLabel}

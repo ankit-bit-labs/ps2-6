@@ -131,7 +131,7 @@ export default function AssignedWorkPage({
                   <span className="meta-sep">·</span>
                   <span>{w.areaName}</span>
                 </div>
-                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-sidebar-text-active)' }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-text)' }}>
                   {w.category} — {w.consumerName}
                 </div>
                 <div className="meta-row" style={{ marginTop: 3 }}>

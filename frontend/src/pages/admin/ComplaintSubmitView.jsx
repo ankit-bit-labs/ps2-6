@@ -94,9 +94,9 @@ export function ComplaintSubmitView({
           type="button"
           className="btn"
           style={{
-            background: 'var(--pm-danger)',
-            color: 'var(--pm-on-solid)',
-            border: '1px solid var(--pm-danger)',
+            background: 'var(--pm-danger-solid)',
+            color: 'var(--pm-danger-on-solid)',
+            border: '1px solid var(--pm-danger-solid)',
             boxShadow: '0 0 22px color-mix(in srgb, var(--pm-danger) 35%, transparent)',
             fontWeight: 700,
           }}
@@ -204,7 +204,7 @@ export function ComplaintSubmitView({
                   padding: '11px 13px',
                   borderRadius: 10,
                   border: isFallenWireDanger ? '1px solid var(--pm-danger)' : '1px solid var(--border-subtle)',
-                  background: isFallenWireDanger ? 'color-mix(in srgb, var(--pm-danger) 14%, transparent)' : 'color-mix(in srgb, var(--pm-sidebar-bg) 50%, transparent)',
+                  background: isFallenWireDanger ? 'var(--pm-danger-soft)' : 'var(--pm-bg-soft)',
                   cursor: 'pointer',
                   fontSize: 13,
                   fontWeight: 600,
@@ -295,8 +295,8 @@ export function ComplaintSubmitView({
                           padding: '4px 8px',
                           borderRadius: 6,
                           border: `1px solid ${reached ? 'color-mix(in srgb, var(--pm-info) 45%, transparent)' : 'var(--border-divider)'}`,
-                          background: reached ? 'color-mix(in srgb, var(--pm-info) 16%, transparent)' : 'color-mix(in srgb, var(--pm-sidebar-bg) 50%, transparent)',
-                          color: reached ? 'var(--pm-on-solid)' : 'var(--text-muted)',
+                          background: reached ? 'var(--pm-info-soft)' : 'var(--pm-bg-soft)',
+                          color: reached ? 'var(--pm-info)' : 'var(--text-muted)',
                           fontWeight: reached ? 600 : 400,
                         }}
                       >

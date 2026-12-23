@@ -281,7 +281,7 @@ export function ConsumptionAnalytics({ areas, settings, onNotify }) {
           </div>
           <GroupedBarChart
             data={monthlyAgg.map((d) => ({ label: d.label, value: scaleVal(d.consumptionKwh) }))}
-            bars={[{ key: "value", name: "Monthly Total", color: "var(--pm-surface-active)" }]}
+            bars={[{ key: "value", name: "Monthly Total", color: "var(--pm-accent)" }]}
             unit={settings.energyUnit}
             height={240}
           />
@@ -314,7 +314,7 @@ export function ConsumptionAnalytics({ areas, settings, onNotify }) {
           </div>
           <GroupedBarChart
             data={divisionBreakdown}
-            bars={[{ key: "value", name: "Division Total", color: "var(--pm-surface-active)" }]}
+            bars={[{ key: "value", name: "Division Total", color: "var(--pm-accent)" }]}
             unit={settings.energyUnit}
             height={250}
           />

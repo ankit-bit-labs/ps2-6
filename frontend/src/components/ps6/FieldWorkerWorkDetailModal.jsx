@@ -95,7 +95,7 @@ export default function WorkDetailModal({
               style={{
                 fontSize: 13,
                 fontWeight: 600,
-                color: overdue ? 'var(--pm-danger)' : approaching ? 'var(--pm-warning)' : 'var(--pm-border)',
+                color: overdue ? 'var(--pm-danger)' : approaching ? 'var(--pm-warning)' : 'var(--pm-muted)',
               }}
             >
               {getTimeRemainingLabel(work.deadline, work.status)}
@@ -107,7 +107,7 @@ export default function WorkDetailModal({
           <div className="notice-banner blue">
             <UserCheck size={18} style={{ flexShrink: 0, marginTop: 2 }} />
             <div>
-              <strong style={{ display: 'block', marginBottom: 3, color: 'var(--pm-sidebar-text-active)' }}>
+              <strong style={{ display: 'block', marginBottom: 3, color: 'var(--pm-text)' }}>
                 Supervisor Instructions · {work.assignedOfficer}
               </strong>
               <span>{work.instructions}</span>
@@ -161,7 +161,7 @@ export default function WorkDetailModal({
                 Recorded: {formatDateTime(work.completion.completedAt)}
               </span>
               {work.completion.workPerformed && (
-                <p style={{ fontSize: 13, color: 'var(--pm-sidebar-text-active)' }}>
+                <p style={{ fontSize: 13, color: 'var(--pm-text)' }}>
                   <strong>Action:</strong> {work.completion.workPerformed}
                 </p>
               )}
@@ -211,7 +211,7 @@ export default function WorkDetailModal({
                 {work.remarks.map((rmk) => (
                   <div key={rmk.id} className="divider-item">
                     <div className="meta-row" style={{ marginBottom: 3 }}>
-                      <strong style={{ color: 'var(--pm-sidebar-text-active)', fontSize: 13 }}>{rmk.author}</strong>
+                      <strong style={{ color: 'var(--pm-text)', fontSize: 13 }}>{rmk.author}</strong>
                       <span className="meta-sep">·</span>
                       <span className="tabular">{formatDateTime(rmk.time)}</span>
                     </div>

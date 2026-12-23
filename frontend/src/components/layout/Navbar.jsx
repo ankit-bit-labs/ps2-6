@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, ChevronDown, LogOut, Menu, Settings, UserCircle } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useNotifications } from '../../hooks/useNotifications.js';
+import { useLanguage } from '../../hooks/useLanguage.js';
 import {
   ROLES,
   SHARED_NAV,
@@ -13,13 +14,16 @@ import {
   isRoleAllowed,
 } from '../../utils/constants.js';
 import { getIcon } from '../../utils/iconMap.js';
+import { translateNavLabel } from '../../utils/navLabels.js';
 import { getInitials } from '../../utils/formatDate.js';
 import SearchBar from '../common/SearchBar.jsx';
 import ThemeToggle from '../ui/ThemeToggle.jsx';
+import LanguageSwitcher from '../ui/LanguageSwitcher.jsx';
 
-export default function Navbar({ onOpenSidebar, onLogout, workspacePrefs }) {
+export default function Navbar({ compact = false, onToggleSidebar, onLogout, workspacePrefs }) {
   const { user, roleMeta } = useAuth();
   const { unreadCount } = useNotifications();
+  const { language } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -102,7 +106,10 @@ export default function Navbar({ onOpenSidebar, onLogout, workspacePrefs }) {
   const activeWorkspace = findWorkspaceByPath(location.pathname);
   const navItem = findNavItemByPath(location.pathname);
   const eyebrow = activeWorkspace ? `${activeWorkspace.label} workspace` : 'Account';
-  const title = navItem?.label || activeWorkspace?.title || 'Power Monitor';
+  const title = translateNavLabel(
+    navItem?.label || activeWorkspace?.title || 'Smart Utility Management System',
+    language
+  );
 
   const handleSelectResult = (result) => {
     navigate(result.path);
@@ -115,9 +122,11 @@ export default function Navbar({ onOpenSidebar, onLogout, workspacePrefs }) {
         <button
           type="button"
           className="pm-icon-btn pm-nav-toggle"
-          onClick={onOpenSidebar}
-          aria-label="Open navigation"
+          onClick={onToggleSidebar}
+          aria-label={compact ? 'Expand navigation' : 'Collapse navigation'}
+          aria-expanded={!compact}
           aria-controls="pm-sidebar"
+          title={compact ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           <Menu size={20} />
         </button>
@@ -139,15 +148,16 @@ export default function Navbar({ onOpenSidebar, onLogout, workspacePrefs }) {
 
       <div className="pm-navbar-actions">
         <ThemeToggle userId={user?.id} />
+        <LanguageSwitcher />
         <Link
-          to="/notifications"
+          to="/communication"
           className="pm-nav-bell"
-          aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ''}`}
-          title="Notification center"
+          aria-label={`Communication${unreadCount ? `, ${unreadCount} unread` : ''}`}
+          title="Open Communication"
         >
           <Bell size={18} />
           {unreadCount > 0 ? (
-            <span className="pm-nav-bell-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
+            <span className="pm-nav-bell-badge">{unreadCount > 99 ? '99+' : unreadCount}</span>
           ) : null}
         </Link>
 
@@ -183,15 +193,17 @@ export default function Navbar({ onOpenSidebar, onLogout, workspacePrefs }) {
 
               <Link to="/profile" className="pm-dropdown-item" role="menuitem">
                 <UserCircle size={16} />
-                <span>My Profile</span>
+                <span>{translateNavLabel('My Profile', language)}</span>
               </Link>
-              <Link to="/notifications" className="pm-dropdown-item" role="menuitem">
+              <Link to="/communication" className="pm-dropdown-item" role="menuitem">
                 <Bell size={16} />
-                <span>Notifications {unreadCount ? `(${unreadCount})` : ''}</span>
+                <span>
+                  {translateNavLabel('Communication', language)} {unreadCount ? `(${unreadCount})` : ''}
+                </span>
               </Link>
               <Link to="/settings" className="pm-dropdown-item" role="menuitem">
                 <Settings size={16} />
-                <span>Settings</span>
+                <span>{translateNavLabel('Settings', language)}</span>
               </Link>
 
               <div className="pm-dropdown-divider" />
@@ -206,7 +218,7 @@ export default function Navbar({ onOpenSidebar, onLogout, workspacePrefs }) {
                 }}
               >
                 <LogOut size={16} />
-                <span>Sign out</span>
+                <span>{translateNavLabel('Sign out', language)}</span>
               </button>
             </div>
           ) : null}

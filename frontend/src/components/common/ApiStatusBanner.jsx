@@ -25,17 +25,7 @@ export default function ApiStatusBanner() {
 
   const demoMode = state === 'demo';
   return (
-    <div
-      role="status"
-      style={{
-        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 10000,
-        background: 'var(--pm-surface-2, #1b2a4a)',
-        color: 'var(--pm-text, #e8eefb)',
-        borderBottom: '1px solid var(--pm-border, #33415e)',
-        padding: '6px 14px', fontSize: 13, textAlign: 'center',
-        fontFamily: 'inherit',
-      }}
-    >
+    <div role="status" className="pm-api-status">
       {demoMode
         ? 'Demo mode — backend API is not configured. All data is synthetic.'
         : 'Backend API unreachable — some screens may show demo data. Live features are disabled until it is back.'}

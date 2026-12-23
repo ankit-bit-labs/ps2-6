@@ -27,10 +27,10 @@ export function AuthScreen({ profile, onSignIn }) {
         <div className="auth-visual-copy">
           <div className="flex-row" style={{ gap: 10, marginBottom: 14 }}>
             <div className="brand-mark">
-              <Zap size={20} />
+              <img src="/logo.png" alt="Smart Utility Management System logo" />
             </div>
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, letterSpacing: "0.04em" }}>
-              POWER MONITOR
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, letterSpacing: "0.02em" }}>
+              Smart Utility Management System
             </span>
           </div>
           <h1 style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.15, marginBottom: 12 }}>

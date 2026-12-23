@@ -11,17 +11,22 @@ import { BoltIcon } from '../../components/ps2/ConsumerIcons.jsx';
 
 import HomePage from './ConsumerHome.jsx';
 import ConsumptionPage from './ConsumerConsumption.jsx';
-import NotificationsPage from './ConsumerNotifications.jsx';
 import AccountPage from './ConsumerAccount.jsx';
 import HelpSupportPage from './ConsumerHelpSupport.jsx';
-import LanguagePage from './ConsumerLanguage.jsx';
 
+import { useAuth } from '../../hooks/useAuth.js';
+import { useLanguage } from '../../hooks/useLanguage.js';
+import { useNotifications } from '../../hooks/useNotifications.js';
 import { TRANSLATIONS } from '../../services/consumerTranslations.js';
 import { apiAdapter } from '../../services/consumerApiAdapter.js';
 import { ps6Service } from '../../services/ps6Service.js';
 import { formatNumber } from '../../utils/consumerBilling.js';
 
 export default function App({ embedded = false, page, onNavigate } = {}) {
+  const { user } = useAuth();
+  // Notifications live in the unified Communication store so the consumer
+  // inbox, sidebar badge and header bell always show the same unread count.
+  const { notifications, unreadCount, addNotification } = useNotifications();
   const [activePage, setActivePage] = useState(page || 'home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isHydrating, setIsHydrating] = useState(true);
@@ -40,9 +45,9 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
   const [tariffCategories, setTariffCategories] = useState([]);
   const [meter, setMeter] = useState(null);
   const [smartMeter, setSmartMeter] = useState(null);
-  const [notifications, setNotifications] = useState([]);
   const [complaints, setComplaints] = useState([]);
-  const [language, setLanguage] = useState('en');
+  // Language lives in the shared header context so the switcher applies instantly.
+  const { language, setLanguage } = useLanguage();
 
   const pushToast = useCallback((message, type = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -72,7 +77,6 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
         setTariffCategories(data.tariffCategories);
         setMeter(data.meter);
         setSmartMeter(smart);
-        setNotifications(data.notifications);
         setComplaints(data.complaints);
         setLanguage(data.language);
       } catch (err) {
@@ -88,10 +92,6 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
     };
   }, [pushToast]);
 
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-
   // Keep the embedded view in sync with the unified router page prop.
   useEffect(() => {
     if (embedded && page && page !== activePage) {
@@ -102,12 +102,11 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
 
   const t = useMemo(() => TRANSLATIONS[language] || TRANSLATIONS.en, [language]);
 
-  const unreadCount = useMemo(
-    () => notifications.filter((n) => !n.read).length,
-    [notifications]
-  );
-
   const handleNavigate = (pageId) => {
+    if (pageId === 'notifications') {
+      onNavigate?.('notifications');
+      return;
+    }
     if (pageId === activePage) return;
     setIsLoadingPage(true);
     setActivePage(pageId);
@@ -126,7 +125,15 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
         date: newDate,
       });
       if (result.meter) setMeter(result.meter);
-      if (result.notifications) setNotifications(result.notifications);
+      const units = Number(result.units) || 0;
+      addNotification({
+        userId: user?.id,
+        title: 'Your meter reading has been successfully updated',
+        message: `${profile.id} reading updated to ${formatNumber(newReading, newReading % 1 === 0 ? 0 : 1)} kWh (${formatNumber(units, units % 1 === 0 ? 0 : 1)} kWh consumed).`,
+        priority: units > 380 ? 'important' : 'information',
+        category: 'meter',
+        department: 'Metering',
+      });
       pushToast(
         `Meter reading updated to ${formatNumber(newReading, newReading % 1 === 0 ? 0 : 1)} kWh.`,
         'success'
@@ -144,35 +151,6 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
       pushToast(`Demo connection status set to ${nextStatus}.`, 'info');
     } catch (err) {
       pushToast(err.message || 'Failed to update connection status.', 'error');
-    }
-  };
-
-  const handleMarkReadToggle = async (id) => {
-    try {
-      const updated = await apiAdapter.toggleNotificationRead(id);
-      setNotifications(updated);
-    } catch (err) {
-      pushToast(err.message || 'Failed to update notification.', 'error');
-    }
-  };
-
-  const handleMarkAllRead = async () => {
-    try {
-      const updated = await apiAdapter.markAllNotificationsRead();
-      setNotifications(updated);
-      pushToast('All notifications marked as read.', 'success');
-    } catch (err) {
-      pushToast(err.message || 'Failed to update notifications.', 'error');
-    }
-  };
-
-  const handleDeleteNotification = async (id) => {
-    try {
-      const updated = await apiAdapter.deleteNotification(id);
-      setNotifications(updated);
-      pushToast('Notification deleted.', 'info');
-    } catch (err) {
-      pushToast(err.message || 'Failed to delete notification.', 'error');
     }
   };
 
@@ -200,7 +178,6 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
     try {
       const result = await apiAdapter.createComplaint(payload);
       setComplaints(result.complaints);
-      setNotifications(result.notifications);
       pushToast(
         result.record.isFallenWire
           ? `URGENT Fallen wire ticket ${result.record.id} dispatched (P1 Critical).`
@@ -264,21 +241,17 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
     try {
       const result = await apiAdapter.consumerMarkNotFixed(complaintId, profile.id, reason);
       setComplaints(result.complaints);
-      setNotifications(result.notifications);
+      addNotification({
+        userId: user?.id,
+        title: `Complaint ${complaintId} reopened`,
+        message: 'Consumer marked "Not fixed". Field worker verification has been reset and ticket escalated.',
+        priority: 'important',
+        category: 'important',
+        department: 'Grievance',
+      });
       pushToast(`${complaintId} reopened and escalated.`, 'warning');
     } catch (err) {
       pushToast(err.message || 'Failed to reopen complaint.', 'error');
-    }
-  };
-
-  const handleSaveLanguage = async (langCode) => {
-    try {
-      const saved = await apiAdapter.saveLanguagePreference(langCode);
-      setLanguage(saved);
-      const nextT = TRANSLATIONS[saved] || TRANSLATIONS.en;
-      pushToast(nextT.language.savedToast, 'success');
-    } catch (err) {
-      pushToast(err.message || 'Failed to save language preference.', 'error');
     }
   };
 
@@ -294,7 +267,6 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
     setTariffCategories(defaults.tariffCategories);
     setMeter(defaults.meter);
     setSmartMeter(smart);
-    setNotifications(defaults.notifications);
     setComplaints(defaults.complaints);
     setLanguage(defaults.language);
     pushToast('Demo data restored to initial canonical defaults.', 'info');
@@ -326,7 +298,7 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
         <div className="signed-out-screen animate-fade">
           <div className="glass-card signed-out-card">
             <div className="brand-mark" style={{ width: '52px', height: '52px' }}>
-              <BoltIcon size={26} />
+              <img src="/logo.png" alt="Smart Utility Management System logo" />
             </div>
             <h1 style={{ fontSize: '1.45rem' }}>{t.logout.signedOutTitle}</h1>
             <p style={{ fontSize: '0.92rem', lineHeight: 1.6 }}>{t.logout.signedOutDesc}</p>
@@ -371,7 +343,6 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
               onNavigate={handleNavigate}
               onOpenMobileMenu={() => setMobileMenuOpen(true)}
               unreadCount={unreadCount}
-              language={language}
               profile={profile}
               t={t}
             />
@@ -380,32 +351,12 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
           <main className="content-container">
           {isLoadingPage ? (
             <SkeletonLoader />
-          ) : activePage === 'home' ? (
-            <HomePage
-              profile={profile}
-              meter={meter}
-              notifications={notifications}
-              language={language}
-              onNavigate={handleNavigate}
-              onOpenMeterModal={() => setIsMeterModalOpen(true)}
-              onToggleConnectionStatus={handleToggleConnectionStatus}
-              t={t}
-            />
           ) : activePage === 'consumption' ? (
             <ConsumptionPage
               profile={profile}
               meter={meter}
               smartMeter={smartMeter}
               language={language}
-              t={t}
-            />
-          ) : activePage === 'notifications' ? (
-            <NotificationsPage
-              notifications={notifications}
-              language={language}
-              onMarkReadToggle={handleMarkReadToggle}
-              onMarkAllRead={handleMarkAllRead}
-              onDeleteNotification={handleDeleteNotification}
               t={t}
             />
           ) : activePage === 'account' ? (
@@ -434,9 +385,14 @@ export default function App({ embedded = false, page, onNavigate } = {}) {
               t={t}
             />
           ) : (
-            <LanguagePage
+            <HomePage
+              profile={profile}
+              meter={meter}
+              notifications={notifications}
               language={language}
-              onSaveLanguage={handleSaveLanguage}
+              onNavigate={handleNavigate}
+              onOpenMeterModal={() => setIsMeterModalOpen(true)}
+              onToggleConnectionStatus={handleToggleConnectionStatus}
               t={t}
             />
           )}

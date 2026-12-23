@@ -449,12 +449,12 @@ export default function ComplaintMap({
           <rect x="-200" y="-200" width={WIDTH + 400} height={HEIGHT + 400} fill="url(#gridPattern)" />
 
           <rect x="65" y="290" width="145" height="125" rx="12" fill="color-mix(in srgb, var(--pm-surface-hover) 16%, transparent)" stroke="color-mix(in srgb, var(--pm-success) 18%, transparent)" />
-          <text x="138" y="358" fill="color-mix(in srgb, var(--pm-success) 45%, transparent)" fontSize="11" textAnchor="middle" fontFamily="DM Sans, sans-serif">
+          <text x="138" y="358" fill="var(--pm-muted)" fontSize="11" textAnchor="middle" fontFamily="DM Sans, sans-serif">
             Nehru Park
           </text>
 
           <rect x="520" y="330" width="180" height="115" rx="10" fill="color-mix(in srgb, var(--pm-surface-hover) 14%, transparent)" stroke="color-mix(in srgb, var(--pm-accent-strong) 16%, transparent)" />
-          <text x="610" y="392" fill="color-mix(in srgb, var(--pm-sidebar-text) 42%, transparent)" fontSize="11" textAnchor="middle" fontFamily="DM Sans, sans-serif">
+          <text x="610" y="392" fill="var(--pm-muted)" fontSize="11" textAnchor="middle" fontFamily="DM Sans, sans-serif">
             Industrial Pocket A
           </text>
 
@@ -471,16 +471,16 @@ export default function ComplaintMap({
           <path d="M 465 -40 L 430 560" stroke="color-mix(in srgb, var(--pm-border) 20%, transparent)" strokeWidth="7" />
           <path d="M 650 -40 L 680 560" stroke="color-mix(in srgb, var(--pm-border) 15%, transparent)" strokeWidth="5" />
 
-          <text x="125" y="128" fill="color-mix(in srgb, var(--pm-border) 55%, transparent)" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="125" y="128" fill="var(--pm-muted)" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             CIVIL LINES
           </text>
-          <text x="120" y="232" fill="color-mix(in srgb, var(--pm-border) 55%, transparent)" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="120" y="232" fill="var(--pm-muted)" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             SHASTRI NAGAR
           </text>
-          <text x="530" y="245" fill="color-mix(in srgb, var(--pm-border) 55%, transparent)" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="530" y="245" fill="var(--pm-muted)" fontSize="12" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
             SECTOR 4
           </text>
-          <text x="410" y="272" fill="color-mix(in srgb, var(--pm-border) 45%, transparent)" fontSize="10" textAnchor="middle" fontFamily="DM Sans, sans-serif">
+          <text x="410" y="272" fill="var(--pm-muted)" fontSize="10" textAnchor="middle" fontFamily="DM Sans, sans-serif">
             Main Hospital Road
           </text>
 
@@ -522,7 +522,7 @@ export default function ComplaintMap({
             <text x="0" y="4" fill="var(--pm-info)" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="JetBrains Mono, monospace">
               SS
             </text>
-            <text x="0" y="28" fill="var(--pm-sidebar-text)" fontSize="10" fontWeight="600" textAnchor="middle" fontFamily="DM Sans, sans-serif">
+            <text x="0" y="28" fill="var(--pm-text-soft)" fontSize="10" fontWeight="600" textAnchor="middle" fontFamily="DM Sans, sans-serif">
               Substation II
             </text>
           </g>
@@ -558,7 +558,7 @@ export default function ComplaintMap({
                     stroke={isSelected ? color : 'color-mix(in srgb, var(--pm-border) 22%, transparent)'}
                     strokeWidth="1"
                   />
-                  <text x="0" y="1" fill="var(--pm-on-solid)" fontSize="10" fontWeight="600" textAnchor="middle" fontFamily="JetBrains Mono, monospace">
+                  <text x="0" y="1" fill="var(--pm-text)" fontSize="10" fontWeight="600" textAnchor="middle" fontFamily="JetBrains Mono, monospace">
                     {w.id.replace('WRK-2026-', '#')} · {w.areaName.split(' ')[0]}
                   </text>
                 </g>
@@ -569,7 +569,7 @@ export default function ComplaintMap({
           {workerProjected && (
             <g transform={`translate(${workerProjected.x}, ${workerProjected.y})`}>
               <circle r="15" fill="color-mix(in srgb, var(--pm-info) 28%, transparent)" />
-              <circle r="7" fill="var(--pm-info)" stroke="var(--pm-on-solid)" strokeWidth="2.5" />
+              <circle r="7" fill="var(--pm-info)" stroke="var(--pm-panel)" strokeWidth="2.5" />
               <text x="0" y="22" fill="var(--pm-text)" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="DM Sans, sans-serif">
                 {workerProjected.inside ? 'You' : 'You (outside demo grid)'}
               </text>

@@ -34,12 +34,12 @@ export default function LoginPage({ profile, onLogin }) {
 
       <div className="login-card">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className="brand-mark" style={{ width: 42, height: 42, borderRadius: 12 }}>
-            <Zap size={22} />
+          <span className="brand-mark" style={{ width: 42, height: 42 }}>
+            <img src="/logo.png" alt="Smart Utility Management System logo" />
           </span>
           <div>
-            <h1 style={{ fontSize: 19, lineHeight: 1.2 }}>POWER MONITOR</h1>
-            <p style={{ fontSize: 13, color: 'var(--pm-border)' }}>Field Worker Portal</p>
+            <h1 style={{ fontSize: 17, lineHeight: 1.25 }}>Smart Utility Management System</h1>
+            <p style={{ fontSize: 13, color: 'var(--pm-muted)' }}>Field Worker Portal</p>
           </div>
         </div>
 

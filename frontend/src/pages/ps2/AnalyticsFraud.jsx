@@ -218,7 +218,7 @@ export function FraudAnalysis({
             <GroupedBarChart
               data={gapChartData}
               bars={[
-                { key: "expected", name: "Expected Consumption", color: "var(--pm-surface-active)" },
+                { key: "expected", name: "Expected Consumption", color: "var(--pm-accent)" },
                 { key: "recorded", name: "Recorded Consumption", color: "var(--pm-info)" },
               ]}
               unit="kWh"

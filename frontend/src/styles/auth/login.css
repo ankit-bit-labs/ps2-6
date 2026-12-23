@@ -307,7 +307,7 @@
   border: 1px solid var(--pm-border-strong);
   border-radius: 5px;
   background: var(--pm-input-bg);
-  color: var(--pm-on-solid);
+  color: var(--pm-accent-ink);
 }
 
 .remember-box--checked {
@@ -345,7 +345,7 @@
   border: 0;
   border-radius: var(--pm-radius);
   background: var(--pm-accent);
-  color: var(--pm-on-solid);
+  color: var(--pm-accent-ink);
   font-family: var(--pm-font);
   font-size: var(--pm-text-md);
   font-weight: 600;
@@ -364,7 +364,10 @@
 }
 
 .login-submit-btn:disabled {
-  opacity: 0.6;
+  opacity: 1;
+  background: var(--pm-bg-soft);
+  color: var(--pm-muted);
+  border: 1px solid var(--pm-border);
   cursor: not-allowed;
 }
 

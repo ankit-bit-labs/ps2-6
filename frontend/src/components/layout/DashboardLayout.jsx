@@ -2,13 +2,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar.jsx';
 import Navbar from './Navbar.jsx';
+import BottomNav from './BottomNav.jsx';
 import Footer from './Footer.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useNotifications } from '../../hooks/useNotifications.js';
-import { getWorkspacePrefs, subscribeWorkspacePrefs } from '../../services/workspacePrefs.js';
+import {
+  getWorkspacePrefs,
+  saveWorkspacePrefs,
+  subscribeWorkspacePrefs,
+} from '../../services/workspacePrefs.js';
 import { findNavItemByPath, findWorkspaceByPath } from '../../utils/constants.js';
 
-const DESKTOP_QUERY = '(min-width: 1181px)';
+// 768px is the phone breakpoint: at or above it the sidebar is always visible
+// (full or collapsed rail); below it phones use the floating bottom bar.
+const DESKTOP_QUERY = '(min-width: 768px)';
 
 const readIsDesktop = () => {
   if (typeof window === 'undefined' || !window.matchMedia) return true;
@@ -25,7 +32,6 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [prefs, setPrefs] = useState(() => getWorkspacePrefs());
   const [isDesktop, setIsDesktop] = useState(readIsDesktop);
 
@@ -43,24 +49,16 @@ export default function DashboardLayout() {
     };
   }, []);
 
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (!sidebarOpen) return undefined;
-    const handleKey = (event) => {
-      if (event.key === 'Escape') setSidebarOpen(false);
-    };
-    document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
-  }, [sidebarOpen]);
-
   const handleLogout = useCallback(() => {
     logout();
     toast('You have been signed out.', 'info');
     navigate('/login', { replace: true });
   }, [logout, navigate, toast]);
+
+  const handleToggleSidebar = useCallback(() => {
+    const current = getWorkspacePrefs();
+    saveWorkspacePrefs({ ...current, compactSidebar: !current.compactSidebar });
+  }, []);
 
   const compact = Boolean(prefs.compactSidebar && isDesktop);
   const activeWorkspace = findWorkspaceByPath(location.pathname);
@@ -71,23 +69,11 @@ export default function DashboardLayout() {
 
   return (
     <div className={`pm-shell${compact ? ' is-sidebar-compact' : ''}`}>
-      <Sidebar
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-        compact={compact}
-        workspacePrefs={prefs}
-        onLogout={handleLogout}
-      />
-      <button
-        type="button"
-        className={`pm-sidebar-overlay${sidebarOpen ? ' is-visible' : ''}`}
-        aria-label="Close navigation"
-        tabIndex={-1}
-        onClick={() => setSidebarOpen(false)}
-      />
+      <Sidebar compact={compact} onLogout={handleLogout} />
       <div className="pm-shell-main">
         <Navbar
-          onOpenSidebar={() => setSidebarOpen(true)}
+          compact={compact}
+          onToggleSidebar={handleToggleSidebar}
           onLogout={handleLogout}
           workspacePrefs={prefs}
         />
@@ -99,6 +85,7 @@ export default function DashboardLayout() {
         </main>
         <Footer />
       </div>
+      <BottomNav />
     </div>
   );
 }

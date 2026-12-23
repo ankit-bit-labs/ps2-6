@@ -348,7 +348,7 @@
   padding: 4px;
   border-radius: 12px;
   border: 1px solid var(--pm-border);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 60%, transparent);
+  background: var(--pm-bg-soft);
 }
 
 .pm-filter-tab {
@@ -980,6 +980,168 @@
   justify-content: flex-end;
 }
 
+.pm-bills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+
+.pm-bill-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pm-bill-summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pm-bill-summary-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pm-bill-summary-title {
+  margin: 0;
+  font-family: var(--pm-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--pm-text);
+}
+
+.pm-bill-summary-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.pm-bill-summary-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--pm-border) 16%, transparent);
+}
+
+.pm-bill-summary-metric:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pm-bill-summary-metric dt {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--pm-muted);
+}
+
+.pm-bill-summary-metric dd {
+  margin: 0;
+  font-family: var(--pm-font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--pm-text);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.pm-bill-year-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pm-bill-year-picker .pm-field-label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.pm-bill-year-picker .pm-input {
+  width: auto;
+  min-width: 106px;
+}
+
+.pm-view-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.pm-yearly-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pm-yearly-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pm-yearly-picker .pm-field-label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.pm-yearly-picker .pm-input {
+  width: auto;
+  min-width: 112px;
+}
+
+.pm-yearly-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.pm-yearly-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--pm-border);
+  background: color-mix(in srgb, var(--pm-bg-soft) 66%, transparent);
+  min-width: 0;
+}
+
+.pm-yearly-amount,
+.pm-yearly-units {
+  font-family: var(--pm-font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--pm-text);
+  overflow-wrap: anywhere;
+}
+
+.pm-yearly-units small {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pm-muted);
+}
+
+.pm-yearly-mismatch-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
 .pm-receipt {
   display: flex;
   flex-direction: column;
@@ -1084,7 +1246,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Communication Centre (/notifications)
+   Communication (/communication)
    -------------------------------------------------------------------------- */
 .pm-priority-badge {
   display: inline-flex;
@@ -1145,13 +1307,18 @@
   color: var(--pm-text-soft);
 }
 
-.pm-notification-dept {
+.pm-notification-dept,
+.pm-notification-category {
   padding: 1px 7px;
   border-radius: 999px;
   border: 1px solid var(--pm-border);
   background: color-mix(in srgb, var(--pm-border) 10%, transparent);
   font-size: 0.65rem;
   white-space: nowrap;
+}
+
+.pm-notification-category {
+  border-style: dashed;
 }
 
 .pm-notification-actions .pm-icon-btn:disabled {
@@ -1205,6 +1372,43 @@
 }
 
 /* Inbox filters */
+.pm-comm-inbox-summary {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.pm-comm-inbox-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pm-comm-inbox-search {
+  flex: 1 1 240px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.pm-comm-inbox-search .pm-searchbar-input {
+  height: 38px;
+}
+
+.pm-comm-categories {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+}
+
+.pm-comm-categories .pm-filter-tab {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
 .pm-comm-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1331,7 +1535,7 @@
   padding: 4px;
   border-radius: 11px;
   border: 1px solid var(--pm-border);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 60%, transparent);
+  background: var(--pm-bg-soft);
 }
 
 .pm-comm-mode-btn {
@@ -1939,6 +2143,18 @@
     justify-content: flex-start;
   }
 
+  .pm-comm-inbox-search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .pm-comm-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
   .pm-comm-compose-foot {
     align-items: stretch;
   }
@@ -1952,6 +2168,11 @@
 @media (max-width: 480px) {
   .pm-comm-tabs .pm-filter-tab {
     padding: 7px 11px;
+  }
+
+  .pm-comm-categories .pm-filter-tab {
+    padding: 6px 10px;
+    font-size: 0.73rem;
   }
 
   .pm-comm-filters {

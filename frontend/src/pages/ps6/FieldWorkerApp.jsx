@@ -482,10 +482,10 @@ export default function PortalApp({ embedded = false, page, onNavigate, filter }
           <aside className="sidebar" aria-label="Primary sidebar navigation">
             <div className="sidebar-brand">
               <span className="brand-mark">
-                <Zap size={18} />
+                <img src="/logo.png" alt="Smart Utility Management System logo" />
               </span>
               <div>
-                <div className="sidebar-brand-title">POWER MONITOR</div>
+                <div className="sidebar-brand-title">Smart Utility Management System</div>
                 <div className="sidebar-brand-sub">Field Worker Portal</div>
               </div>
             </div>
@@ -556,9 +556,9 @@ export default function PortalApp({ embedded = false, page, onNavigate, filter }
                 aria-label="Go to Home dashboard"
               >
                 <span className="brand-mark">
-                  <Zap size={16} />
+                  <img src="/logo.png" alt="" />
                 </span>
-                <span>POWER MONITOR</span>
+                <span>Smart Utility Management System</span>
               </button>
 
               <div className="mobile-topbar-actions">
@@ -665,6 +665,7 @@ export default function PortalApp({ embedded = false, page, onNavigate, filter }
 
           {activeTab === 'location' && (
             <LocationPage
+              workerId={profile?.employeeId}
               workOrders={workOrders}
               selectedWorkId={selectedWorkId}
               onSelectWork={setSelectedWorkId}

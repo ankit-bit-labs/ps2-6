@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "k": 5,
+  "note": "Names are matched to groups by profile signature (feature medians in scaled space), not by cluster number.",
+  "groups": [
+    {
+      "name": "Heavy steady users (likely LT)",
+      "signature": {
+        "mean_kwh": 1.051907,
+        "p95_kwh": 1.639,
+        "peak_to_avg": 1.440298,
+        "evening_share": 0.186056,
+        "morning_share": 0.159666,
+        "night_day_ratio": 0.773353,
+        "weekend_ratio": 1.004355,
+        "zero_share": 0.011298
+      },
+      "n_members": 297
+    },
+    {
+      "name": "Light daytime users (DOM/LT mix)",
+      "signature": {
+        "mean_kwh": 0.165483,
+        "p95_kwh": 0.506,
+        "peak_to_avg": 2.953657,
+        "evening_share": 0.178204,
+        "morning_share": 0.147554,
+        "night_day_ratio": 0.899157,
+        "weekend_ratio": 1.00459,
+        "zero_share": 0.010742
+      },
+      "n_members": 494
+    },
+    {
+      "name": "Weekday daytime users (likely commercial)",
+      "signature": {
+        "mean_kwh": 0.379272,
+        "p95_kwh": 1.377825,
+        "peak_to_avg": 3.643537,
+        "evening_share": 0.133471,
+        "morning_share": 0.100793,
+        "night_day_ratio": 0.184857,
+        "weekend_ratio": 0.604275,
+        "zero_share": 0.008449
+      },
+      "n_members": 138
+    },
+    {
+      "name": "Intermittent-load users",
+      "signature": {
+        "mean_kwh": 0.11484,
+        "p95_kwh": 0.64325,
+        "peak_to_avg": 5.044287,
+        "evening_share": 0.053631,
+        "morning_share": 0.382532,
+        "night_day_ratio": 0.095422,
+        "weekend_ratio": 1.026532,
+        "zero_share": 0.494768
+      },
+      "n_members": 143
+    },
+    {
+      "name": "Night public-light users (likely)",
+      "signature": {
+        "mean_kwh": 0.273348,
+        "p95_kwh": 0.61,
+        "peak_to_avg": 2.364652,
+        "evening_share": 0.3283,
+        "morning_share": 0.001489,
+        "night_day_ratio": 123.731736,
+        "weekend_ratio": 1.002582,
+        "zero_share": 0.385301
+      },
+      "n_members": 20
+    }
+  ]
+}

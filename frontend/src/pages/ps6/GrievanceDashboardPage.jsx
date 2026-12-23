@@ -282,7 +282,7 @@ export function DashboardPage({
           </div>
           <div className="tx-mini-cell">
             <span className="tx-mini-label">Avg Transformer Load (Demo)</span>
-            <span className="tx-mini-num" style={{ color: gridSummary.avgTransformerLoadPct >= 85 ? "var(--pm-danger)" : "var(--pm-on-solid)" }}>
+            <span className="tx-mini-num" style={{ color: gridSummary.avgTransformerLoadPct >= 85 ? "var(--pm-danger)" : "var(--pm-text)" }}>
               {gridSummary.avgTransformerLoadPct}%
             </span>
           </div>

@@ -24,7 +24,7 @@ export function DonutChart({ segments, centerValue, centerLabel }) {
             cy="88"
             r={radius}
             fill="none"
-            stroke="color-mix(in srgb, var(--pm-sidebar-text) 12%, transparent)"
+            stroke="var(--pm-chart-grid)"
             strokeWidth={stroke}
           />
           {segments.map((seg, idx) => {
@@ -191,7 +191,7 @@ export function AreaLineChart({
                 x2={w - pad.right}
                 y1={y}
                 y2={y}
-                stroke="color-mix(in srgb, var(--pm-sidebar-text) 12%, transparent)"
+                stroke="var(--pm-chart-grid)"
                 strokeDasharray="3 4"
               />
               <text
@@ -213,7 +213,7 @@ export function AreaLineChart({
           <path
             d={prevPath}
             fill="none"
-            stroke="color-mix(in srgb, var(--pm-sidebar-text) 48%, transparent)"
+            stroke="var(--pm-border-strong)"
             strokeWidth="1.8"
             strokeDasharray="5 5"
           />
@@ -256,7 +256,7 @@ export function AreaLineChart({
                 x={cx}
                 y={h - 10}
                 textAnchor="middle"
-                fill={isH ? 'var(--pm-sidebar-text-active)' : 'var(--pm-muted)'}
+                fill={isH ? 'var(--pm-text)' : 'var(--pm-muted)'}
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -335,7 +335,7 @@ export function BarChart({ items, height = 240, unit = 'kWh', color = 'var(--pm-
             val >= 1000000 ? `${(val / 1000000).toFixed(1)}M` : val >= 1000 ? `${(val / 1000).toFixed(0)}k` : Math.round(val);
           return (
             <g key={t}>
-              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="color-mix(in srgb, var(--pm-sidebar-text) 12%, transparent)" strokeDasharray="3 4" />
+              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="var(--pm-chart-grid)" strokeDasharray="3 4" />
               <text x={pad.left - 8} y={y + 4} textAnchor="end" fill="var(--pm-muted)" fontSize="11" fontFamily="IBM Plex Mono, monospace">
                 {label}
               </text>
@@ -368,7 +368,7 @@ export function BarChart({ items, height = 240, unit = 'kWh', color = 'var(--pm-
                 x={x + barW / 2}
                 y={y - 6}
                 textAnchor="middle"
-                fill={isH ? 'var(--pm-on-solid)' : 'var(--pm-sidebar-text)'}
+                fill={isH ? 'var(--pm-accent-ink)' : 'var(--pm-text-soft)'}
                 fontSize="10.5"
                 fontFamily="IBM Plex Mono, monospace"
               >
@@ -378,7 +378,7 @@ export function BarChart({ items, height = 240, unit = 'kWh', color = 'var(--pm-
                 x={x + barW / 2}
                 y={h - 14}
                 textAnchor="middle"
-                fill={isH ? 'var(--pm-on-solid)' : 'var(--pm-muted)'}
+                fill={isH ? 'var(--pm-text)' : 'var(--pm-muted)'}
                 fontSize="11"
                 fontWeight={isH ? '700' : '500'}
               >
@@ -435,7 +435,7 @@ export function DualBarChart({ items, height = 240 }) {
           const y = pad.top + plotH - t * plotH;
           return (
             <g key={t}>
-              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="color-mix(in srgb, var(--pm-sidebar-text) 12%, transparent)" strokeDasharray="3 4" />
+              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="var(--pm-chart-grid)" strokeDasharray="3 4" />
               <text x={pad.left - 8} y={y + 4} textAnchor="end" fill="var(--pm-muted)" fontSize="11" fontFamily="IBM Plex Mono, monospace">
                 {Math.round(maxVal * t)}
               </text>
@@ -451,7 +451,7 @@ export function DualBarChart({ items, height = 240 }) {
             <g key={item.label} onMouseEnter={() => setHoverIdx(i)} style={{ cursor: 'pointer' }}>
               <rect x={cx - barW - 2} y={pad.top + plotH - solvedH} width={barW} height={solvedH} rx="4" fill="var(--pm-success)" />
               <rect x={cx + 2} y={pad.top + plotH - pendingH} width={barW} height={pendingH} rx="4" fill="var(--pm-warning)" />
-              <text x={cx} y={h - 14} textAnchor="middle" fill={hoverIdx === i ? 'var(--pm-on-solid)' : 'var(--pm-muted)'} fontSize="11">
+              <text x={cx} y={h - 14} textAnchor="middle" fill={hoverIdx === i ? 'var(--pm-text)' : 'var(--pm-muted)'} fontSize="11">
                 {item.label}
               </text>
             </g>

@@ -178,14 +178,14 @@ export default function ConsumptionChart({ data, chartType = 'line', language = 
                     cx={pt.x}
                     cy={pt.y}
                     r={isActive ? 11 : 8}
-                    fill="color-mix(in srgb, var(--pm-surface-active) 22%, transparent)"
+                    fill="color-mix(in srgb, var(--pm-accent) 22%, transparent)"
                     style={{ transition: 'r 140ms ease' }}
                   />
                   <circle
                     cx={pt.x}
                     cy={pt.y}
                     r={isActive ? 5.5 : 4.2}
-                    fill={isActive ? 'var(--pm-on-solid)' : 'var(--pm-accent-strong)'}
+                    fill={isActive ? 'var(--pm-accent)' : 'var(--pm-accent-strong)'}
                     stroke="var(--pm-bg-soft)"
                     strokeWidth="2"
                   />
@@ -242,7 +242,7 @@ export default function ConsumptionChart({ data, chartType = 'line', language = 
                     x={pt.x}
                     y={pt.y - 8}
                     textAnchor="middle"
-                    fill="var(--pm-sidebar-text-active)"
+                    fill="var(--pm-text)"
                     fontSize="11.5"
                     fontWeight="600"
                     fontFamily="JetBrains Mono, monospace"

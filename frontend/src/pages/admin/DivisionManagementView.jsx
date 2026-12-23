@@ -285,7 +285,7 @@ export function DivisionManagementView({
             <div className="grid-2" style={{ marginBottom: 0 }}>
               <div>
                 <h3 style={{ fontSize: 14.5, marginBottom: 10 }}>6-Month Division Consumption (kWh)</h3>
-                <div style={{ padding: '12px 10px 6px', borderRadius: 12, background: 'color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent)', border: '1px solid var(--border-divider)' }}>
+                <div style={{ padding: '12px 10px 6px', borderRadius: 12, background: 'var(--pm-bg-soft)', border: '1px solid var(--border-divider)' }}>
                   <BarChart items={divMonthlyTrend} height={210} unit="kWh" />
                 </div>
               </div>

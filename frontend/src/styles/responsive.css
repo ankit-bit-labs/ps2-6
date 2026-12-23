@@ -1,60 +1,30 @@
 /* ==========================================================================
    Responsive breakpoints for the unified shell and shared pages.
-   Desktop (> 1180px): fixed sidebar + content offset.
-   Drawer (<= 1180px): off-canvas sidebar toggled from the navbar.
+   Desktop/laptop (>= 768px): fixed sidebar + ☰ collapse toggle (full 270px or
+   72px icon rail); content offset follows the sidebar width.
+   Phones (< 768px): sidebar and ☰ are hidden; a floating bottom bar fed by
+   the same menu configuration handles module navigation.
    ========================================================================== */
 
-/* --- Drawer navigation (tablet & mobile) --------------------------------- */
-@media (max-width: 1180px) {
+/* --- Desktop / laptop: always-visible sidebar with collapse toggle -------- */
+@media (min-width: 768px) {
   .pm-nav-toggle {
-    display: inline-flex;
-  }
-
-  .pm-sidebar-close {
     display: inline-flex;
   }
 
   .pm-sidebar,
   .pm-sidebar.is-compact {
-    width: var(--pm-sidebar-width);
-    max-width: 86vw;
-    transform: translateX(-105%);
-    box-shadow: none;
-    visibility: hidden;
-    transition: transform var(--pm-transition-slow), visibility var(--pm-transition-slow);
-  }
-
-  .pm-sidebar.is-open {
-    transform: translateX(0);
     visibility: visible;
-    box-shadow: 24px 0 70px color-mix(in srgb, var(--pm-overlay) 60%, transparent);
+    transform: none;
   }
 
-  /* Compact styling only applies to the desktop rail. */
-  .pm-sidebar.is-compact .pm-side-section-label,
-  .pm-sidebar.is-compact .pm-side-group-title,
-  .pm-sidebar.is-compact .pm-side-link-label,
-  .pm-sidebar.is-compact .pm-workspace-copy,
-  .pm-sidebar.is-compact .pm-side-user-copy {
-    display: initial;
+  .pm-sidebar-overlay {
+    display: none !important;
   }
+}
 
-  .pm-sidebar.is-compact .pm-workspace-btn,
-  .pm-sidebar.is-compact .pm-side-link {
-    justify-content: flex-start;
-    padding: 8px 10px;
-  }
-
-  .pm-sidebar.is-compact .pm-sidebar-footer {
-    flex-direction: row;
-    padding: 12px 14px;
-  }
-
-  .pm-shell-main,
-  .pm-shell.is-sidebar-compact .pm-shell-main {
-    margin-left: 0;
-  }
-
+/* --- Compact laptop widths ------------------------------------------------ */
+@media (max-width: 1180px) {
   .pm-shell-content {
     padding: 22px 20px 32px;
   }
@@ -201,6 +171,15 @@
     gap: 8px;
   }
 
+  .pm-navbar-left {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .pm-navbar-actions {
+    gap: 6px;
+  }
+
   .pm-navbar-titles h1 {
     font-size: 0.98rem;
   }
@@ -223,10 +202,6 @@
   .pm-navbar .pm-icon-btn {
     width: 38px;
     height: 38px;
-  }
-
-  .pm-sidebar {
-    width: min(88vw, 320px);
   }
 
   .pm-shell-content {
@@ -299,6 +274,23 @@
   }
 }
 
+/* --- Phones (< 768px): bottom navigation bar ------------------------------ */
+@media (max-width: 767.98px) {
+  .pm-sidebar,
+  .pm-sidebar.is-compact,
+  .pm-sidebar-overlay,
+  .pm-nav-toggle {
+    display: none !important;
+  }
+
+  .pm-shell-main,
+  .pm-shell.is-sidebar-compact .pm-shell-main {
+    margin-left: 0;
+    /* Keep the last content/buttons clear of the floating bar + safe area. */
+    padding-bottom: calc(var(--pm-bottom-nav-height) + 26px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* --- Short landscape phones ----------------------------------------------- */
 @media (max-height: 520px) and (orientation: landscape) {
   .pm-sidebar {
@@ -318,7 +310,8 @@
   .pm-btn,
   .pm-toast,
   .pm-modal,
-  .pm-sidebar-overlay {
+  .pm-sidebar-overlay,
+  .pm-bottom-link {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }

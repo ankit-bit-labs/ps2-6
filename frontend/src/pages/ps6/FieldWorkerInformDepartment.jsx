@@ -331,7 +331,7 @@ export default function InformDepartmentPage({
                       {rpt.departmentStatus}
                     </span>
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-sidebar-text-active)' }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-text)' }}>
                     {rpt.category}
                   </div>
                   <div className="meta-row">

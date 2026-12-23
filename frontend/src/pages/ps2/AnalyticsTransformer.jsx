@@ -183,7 +183,7 @@ export function TransformerMonitoring({
           <GroupedBarChart
             data={divisionComparison}
             bars={[
-              { key: "capacity", name: "Total Capacity", color: "var(--pm-surface-active)" },
+              { key: "capacity", name: "Total Capacity", color: "var(--pm-accent)" },
               { key: "currentLoad", name: "Current Load", color: "var(--pm-info)" },
             ]}
             unit="kVA"

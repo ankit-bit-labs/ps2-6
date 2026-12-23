@@ -136,7 +136,7 @@ export default function Profile() {
           </span>
           <h2>My Profile</h2>
           <p>
-            Manage the details attached to your unified Power Monitor login. Changes apply to every
+            Manage the details attached to your unified Smart Utility Management System login. Changes apply to every
             dashboard your role can open.
           </p>
         </div>

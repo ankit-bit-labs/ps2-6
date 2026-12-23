@@ -325,7 +325,7 @@ export function DeepAnalysis({ areas, transformers, settings, initialSelectedAre
                         padding: "12px 14px",
                         borderRadius: 12,
                         border: "1px solid var(--border-subtle)",
-                        background: "color-mix(in srgb, var(--pm-sidebar-bg) 60%, transparent)",
+                        background: "var(--pm-bg-soft)",
                       }}
                     >
                       <div className="flex-between">

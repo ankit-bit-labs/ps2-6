@@ -17,7 +17,6 @@ import {
   downloadCSV,
   downloadExcel,
   formatFileSize,
-  formatINR,
   isTransformerComplaint,
   statusTone,
   todayISO,
@@ -171,7 +170,7 @@ function AnalyticsReportsTab({ complaints, divisions, employees, assignments }) 
     ]);
 
   const exportComplaintsExcel = () => {
-    downloadExcel(`PowerMonitor_Complaints_Report_${todayISO()}`, "Power Monitor Complaints Report", complaintHeaders, complaintRows());
+    downloadExcel(`PowerMonitor_Complaints_Report_${todayISO()}`, "Smart Utility Management System Complaints Report", complaintHeaders, complaintRows());
   };
 
   const exportComplaintsCSV = () => {
@@ -222,7 +221,7 @@ function AnalyticsReportsTab({ complaints, divisions, employees, assignments }) 
     downloadExcel(
       `PowerMonitor_Division_Summary_${todayISO()}`,
       "Odisha Division Summary Report",
-      ["Division ID", "Division Name", "Consumption (GWh - Demo)", "Peak Demand (MW - Demo)", "Bill Amount (INR - Demo)", "Total", "Pending", "Resolved", "Transformer Complaints", "Employees"],
+      ["Division ID", "Division Name", "Consumption (GWh - Demo)", "Peak Demand (MW - Demo)", "Total", "Pending", "Resolved", "Transformer Complaints", "Employees"],
       divisions.map((d) => {
         const list = complaints.filter((c) => c.divisionId === d.id);
         return [
@@ -230,7 +229,6 @@ function AnalyticsReportsTab({ complaints, divisions, employees, assignments }) 
           d.name,
           d.demoConsumptionGWh.toFixed(2),
           d.demoPeakDemandMW,
-          d.demoBillAmountINR,
           list.length,
           list.filter((c) => c.status !== "Resolved").length,
           list.filter((c) => c.status === "Resolved").length,
@@ -243,8 +241,8 @@ function AnalyticsReportsTab({ complaints, divisions, employees, assignments }) 
 
   return (
     <div>
-      {/* Matching Authority Consumption, Demand & Billing Summary */}
-      <section className="stats-grid cols-4" style={{ marginBottom: 16 }}>
+      {/* Matching Authority Consumption & Demand Summary */}
+      <section className="stats-grid cols-3" style={{ marginBottom: 16 }}>
         <div className="stat-card">
           <span className="stat-label">Authority Consumption (Demo)</span>
           <span className="stat-value" style={{ color: "var(--pm-info)" }}>{gridSummary.totalConsumptionGWh.toFixed(2)} GWh</span>
@@ -254,11 +252,6 @@ function AnalyticsReportsTab({ complaints, divisions, employees, assignments }) 
           <span className="stat-label">Peak Demand (Demo)</span>
           <span className="stat-value" style={{ color: "var(--pm-warning)" }}>{gridSummary.totalPeakDemandMW} MW</span>
           <span className="stat-foot">Combined across 5 divisions</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">Total Bill Amount (Demo)</span>
-          <span className="stat-value" style={{ color: "var(--pm-success)" }}>{formatINR(gridSummary.totalBillAmountINR)}</span>
-          <span className="stat-foot">Simulated billing figure</span>
         </div>
         <div className="stat-card">
           <span className="stat-label">Resolution Rate</span>
@@ -303,7 +296,7 @@ function AnalyticsReportsTab({ complaints, divisions, employees, assignments }) 
             data={analytics.divBars}
             height={240}
             series={[
-              { key: "total", label: "Total", color: "var(--pm-surface-active)" },
+              { key: "total", label: "Total", color: "var(--pm-accent)" },
               { key: "resolved", label: "Resolved", color: "var(--pm-success)" },
               { key: "pending", label: "Pending", color: "var(--pm-warning)" },
             ]}
@@ -467,7 +460,7 @@ function FileTransferTab({ complaints, files, onSendFile, onUpdateFileStatus }) 
     // Demo placeholder text download for pre-seeded sample metadata records
     const blob = new Blob(
       [
-        `POWER MONITOR – DEMO FILE RECORD\nFile: ${record.fileName}\nDepartment: ${record.department}\nComplaint: ${record.complaintId}\nSubject: ${record.subject}\nMessage: ${record.message}\n`,
+        `SMART UTILITY MANAGEMENT SYSTEM – DEMO FILE RECORD\nFile: ${record.fileName}\nDepartment: ${record.department}\nComplaint: ${record.complaintId}\nSubject: ${record.subject}\nMessage: ${record.message}\n`,
       ],
       { type: "text/plain" }
     );
@@ -515,10 +508,10 @@ function FileTransferTab({ complaints, files, onSendFile, onUpdateFileStatus }) 
             }}
           >
             <Upload size={26} style={{ color: "var(--pm-info)" }} />
-            <div style={{ fontSize: 14, fontWeight: 600, color: "var(--pm-on-solid)" }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: "var(--pm-text)" }}>
               Click to select a file or drag &amp; drop here
             </div>
-            <div style={{ fontSize: 12, color: "var(--pm-border)" }}>
+            <div style={{ fontSize: 12, color: "var(--pm-muted)" }}>
               PDF, XLSX, XLS, CSV, JPG, PNG, TXT (files under 1.2 MB persist full binary locally)
             </div>
             <input

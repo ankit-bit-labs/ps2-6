@@ -111,7 +111,7 @@ export default function HomePage({
               <span>Total Assigned Work</span>
               <ClipboardList size={18} color="var(--pm-info)" aria-hidden="true" />
             </div>
-            <div className="kpi-value" style={{ color: 'var(--pm-sidebar-text-active)' }}>
+            <div className="kpi-value" style={{ color: 'var(--pm-heading)' }}>
               {summary.total}
             </div>
             <div className="kpi-foot">{summary.assigned} awaiting acceptance</div>
@@ -375,7 +375,7 @@ export default function HomePage({
                     {formatDateTime(msg.timestamp)}
                   </span>
                 </div>
-                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-sidebar-text-active)', marginBottom: 3 }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-text)', marginBottom: 3 }}>
                   {msg.title}
                 </div>
                 <div className="meta-row">
@@ -425,7 +425,7 @@ export default function HomePage({
             className="quick-tile"
             onClick={() => onNavigate('support')}
           >
-            <LifeBuoy size={18} color="var(--pm-border)" />
+            <LifeBuoy size={18} color="var(--pm-muted)" />
             Help & Support
           </button>
         </div>

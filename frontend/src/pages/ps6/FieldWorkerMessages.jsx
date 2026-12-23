@@ -130,7 +130,7 @@ export default function MessagesPage({ messages, onMarkRead, onMarkAllRead }) {
                       </span>
                     </div>
 
-                    <h2 style={{ fontSize: 16, fontWeight: 600, color: 'var(--pm-sidebar-text-active)' }}>
+                    <h2 style={{ fontSize: 16, fontWeight: 600, color: 'var(--pm-text)' }}>
                       {msg.title}
                     </h2>
                     <div className="meta-row">

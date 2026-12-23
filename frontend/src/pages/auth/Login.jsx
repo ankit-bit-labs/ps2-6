@@ -142,7 +142,7 @@ export default function Login() {
         role: ROLES.CONSUMER,
       });
       await login({ identifier: account.username, password, remember: true });
-      toast('Consumer account created. Welcome to Power Monitor!', 'success', {
+      toast('Consumer account created. Welcome to Smart Utility Management System!', 'success', {
         title: 'Account ready',
       });
       setPassword('');
@@ -168,11 +168,11 @@ export default function Login() {
 
   return (
     <AuthLayout>
-      <section className="login-card" aria-label="Power Monitor unified sign in">
+      <section className="login-card" aria-label="Smart Utility Management System sign in">
         <div className="login-card-sheen" aria-hidden="true" />
 
         <header className="login-header">
-          <h1 className="login-brand-name">Power Monitor</h1>
+          <h1 className="login-brand-name">Smart Utility Management System</h1>
           <p className="konark-subtitle">
             {mode === 'register'
               ? 'Create your consumer account'

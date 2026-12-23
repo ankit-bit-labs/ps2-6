@@ -61,7 +61,7 @@ function FifteenMinProfileChart({ profile24h }) {
           const y = getY(val);
           return (
             <g key={t}>
-              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="color-mix(in srgb, var(--pm-sidebar-text) 12%, transparent)" strokeDasharray="3 4" />
+              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="var(--pm-chart-grid)" strokeDasharray="3 4" />
               <text x={pad.left - 8} y={y + 4} textAnchor="end" fill="var(--pm-muted)" fontSize="11" fontFamily="IBM Plex Mono, monospace">
                 {val.toFixed(1)}
               </text>
@@ -202,7 +202,7 @@ function ForecastBacktestChart({ octoberForecast }) {
           const y = getY(val);
           return (
             <g key={t}>
-              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="color-mix(in srgb, var(--pm-sidebar-text) 12%, transparent)" strokeDasharray="3 4" />
+              <line x1={pad.left} x2={w - pad.right} y1={y} y2={y} stroke="var(--pm-chart-grid)" strokeDasharray="3 4" />
               <text x={pad.left - 8} y={y + 4} textAnchor="end" fill="var(--pm-muted)" fontSize="11" fontFamily="IBM Plex Mono, monospace">
                 {val.toFixed(0)}
               </text>

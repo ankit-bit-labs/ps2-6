@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IconBolt, IconShield } from '../../components/admin/Icons.jsx';
+import { IconShield } from '../../components/admin/Icons.jsx';
 import { ROLE_DEFINITIONS } from '../../services/authorityDemoData.js';
 
 export function LoginView({ users, apiStatus, onLogin, onTestConnection }) {
@@ -38,11 +38,11 @@ export function LoginView({ users, apiStatus, onLogin, onTestConnection }) {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
               <div className="brand-mark" style={{ width: 44, height: 44 }}>
-                <IconBolt size={24} />
+                <img src="/logo.png" alt="Smart Utility Management System logo" />
               </div>
               <div>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 800 }}>
-                  POWER MONITOR
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 800, lineHeight: 1.25 }}>
+                  Smart Utility Management System
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--accent-blue)' }}>
                   Authority Management Portal

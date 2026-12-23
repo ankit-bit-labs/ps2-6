@@ -1,14 +1,13 @@
-import { MenuIcon, BellIcon, GlobeIcon } from './ConsumerIcons.jsx';
-import { SUPPORTED_LANGUAGES } from '../../services/consumerTranslations.js';
+import { MenuIcon, BellIcon } from './ConsumerIcons.jsx';
 import { getInitials } from '../../utils/consumerBilling.js';
 import ThemeToggle from '../ui/ThemeToggle.jsx';
+import LanguageSwitcher from '../ui/LanguageSwitcher.jsx';
 
 export default function TopBar({
   activePage,
   onNavigate,
   onOpenMobileMenu,
   unreadCount,
-  language,
   profile,
   t,
 }) {
@@ -18,11 +17,7 @@ export default function TopBar({
     notifications: t.nav.notifications,
     account: t.nav.account,
     support: t.nav.support,
-    language: t.nav.language,
   };
-
-  const currentLangObj =
-    SUPPORTED_LANGUAGES.find((item) => item.code === language) || SUPPORTED_LANGUAGES[0];
 
   return (
     <header className="topbar">
@@ -42,17 +37,8 @@ export default function TopBar({
       </div>
 
       <div className="topbar-right">
-        <button
-          type="button"
-          className="topbar-icon-btn"
-          onClick={() => onNavigate('language')}
-          title={t.nav.language}
-        >
-          <GlobeIcon size={17} />
-          <span className="topbar-lang-text">{currentLangObj.nativeName}</span>
-        </button>
-
         <ThemeToggle userId={profile?.id} />
+        <LanguageSwitcher />
         <button
           type="button"
           className="topbar-icon-btn"

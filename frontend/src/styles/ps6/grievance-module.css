@@ -36,13 +36,13 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--pm-surface-active) 0%, var(--pm-info) 100%);
+  background: linear-gradient(135deg, var(--pm-accent) 0%, var(--pm-info) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--pm-on-solid);
+  color: var(--pm-accent-ink);
   flex-shrink: 0;
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--pm-surface-active) 35%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--pm-accent) 35%, transparent);
 }
 
 .module-grievance .brand-text {
@@ -127,9 +127,9 @@
 }
 
 .module-grievance .nav-item.active {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--pm-surface-active) 24%, transparent) 0%, color-mix(in srgb, var(--pm-info) 10%, transparent) 100%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pm-accent) 24%, transparent) 0%, color-mix(in srgb, var(--pm-info) 10%, transparent) 100%);
   border-color: color-mix(in srgb, var(--pm-info) 34%, transparent);
-  color: var(--pm-on-solid);
+  color: var(--pm-text);
   font-weight: 600;
 }
 
@@ -174,14 +174,14 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: linear-gradient(135deg, var(--pm-surface-active), var(--pm-surface-active));
+  background: var(--pm-accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
-  color: var(--pm-on-solid);
+  color: var(--pm-accent-ink);
   flex-shrink: 0;
 }
 
@@ -247,10 +247,10 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--pm-surface-active) 0%, var(--pm-info) 100%);
+  background: linear-gradient(135deg, var(--pm-accent) 0%, var(--pm-info) 100%);
   align-items: center;
   justify-content: center;
-  color: var(--pm-on-solid);
+  color: var(--pm-accent-ink);
   flex-shrink: 0;
 }
 
@@ -550,9 +550,9 @@
   }
 
   .module-grievance .mobile-nav-btn.active {
-    background: color-mix(in srgb, var(--pm-surface-active) 22%, transparent);
-    border-color: color-mix(in srgb, var(--pm-info) 38%, transparent);
-    color: var(--pm-on-solid);
+    background: var(--pm-accent);
+    border-color: var(--pm-accent);
+    color: var(--pm-accent-ink);
     font-weight: 600;
   }
 
@@ -705,7 +705,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--pm-surface-active) 16%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 16%, transparent);
   color: var(--accent-electric);
   flex-shrink: 0;
 }
@@ -760,18 +760,23 @@
 }
 
 .module-grievance .btn:disabled {
-  opacity: 0.48;
+  opacity: 1;
+  background: var(--pm-bg-soft);
+  border-color: var(--pm-border);
+  color: var(--pm-muted);
+  box-shadow: none;
   cursor: not-allowed;
 }
 
 .module-grievance .btn-primary {
-  background: linear-gradient(135deg, var(--pm-surface-active) 0%, var(--pm-surface-active) 100%);
-  color: var(--pm-on-solid);
-  border-color: color-mix(in srgb, var(--pm-info) 35%, transparent);
+  background: var(--pm-accent);
+  color: var(--pm-accent-ink);
+  border-color: var(--pm-accent);
 }
 
 .module-grievance .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--pm-surface-active) 0%, var(--pm-faint) 100%);
+  background: var(--pm-accent-strong);
+  border-color: var(--pm-accent-strong);
 }
 
 .module-grievance .btn-secondary {
@@ -935,7 +940,7 @@
 
 .module-grievance .select option {
   background: var(--pm-input-bg);
-  color: var(--pm-on-solid);
+  color: var(--pm-text);
 }
 
 .module-grievance .textarea {
@@ -970,7 +975,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 72%, transparent);
+  background: var(--pm-bg-soft);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   flex-wrap: wrap;
@@ -993,8 +998,8 @@
 }
 
 .module-grievance .tab-btn.active {
-  background: color-mix(in srgb, var(--pm-surface-active) 28%, transparent);
-  color: var(--pm-on-solid);
+  background: var(--pm-accent);
+  color: var(--pm-accent-ink);
 }
 
 /* Data Tables */
@@ -1039,7 +1044,7 @@
 }
 
 .module-grievance .data-table tbody tr:hover {
-  background: color-mix(in srgb, var(--pm-surface-active) 8%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 8%, transparent);
 }
 
 .module-grievance .data-table tbody tr.clickable {
@@ -1078,7 +1083,7 @@
 }
 
 .module-grievance .progress-fill.blue {
-  background: linear-gradient(90deg, var(--pm-surface-active), var(--pm-info));
+  background: linear-gradient(90deg, var(--pm-accent), var(--pm-info));
 }
 
 .module-grievance .progress-fill.red {
@@ -1413,7 +1418,7 @@
 
 /* Dual-Confirmation Closure Box */
 .module-grievance .closure-box {
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 72%, transparent);
+  background: var(--pm-bg-soft);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 16px;
@@ -1519,7 +1524,7 @@
 .module-grievance .tx-mini-cell {
   padding: 13px 14px;
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 62%, transparent);
+  background: var(--pm-bg-soft);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -1571,7 +1576,7 @@
 .module-grievance .note-item {
   padding: 12px 14px;
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 62%, transparent);
+  background: var(--pm-bg-soft);
   border: 1px solid var(--border-subtle);
 }
 
@@ -1617,7 +1622,7 @@
 
 .module-grievance .division-card.selected {
   border-color: var(--accent-electric);
-  background: color-mix(in srgb, var(--pm-surface-active) 14%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 14%, transparent);
 }
 
 .module-grievance .division-mini-stats {
@@ -1704,7 +1709,7 @@
   position: relative;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
-  background: radial-gradient(circle at 50% 45%, var(--pm-panel-strong) 0%, var(--pm-sidebar-bg) 100%);
+  background: var(--pm-bg-soft);
   overflow: hidden;
   min-height: 490px;
 }
@@ -1782,7 +1787,7 @@
 .module-grievance .assign-emp-card {
   width: 100%;
   text-align: left;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 65%, transparent);
+  background: var(--pm-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 12px 14px;
@@ -1799,7 +1804,7 @@
 
 .module-grievance .assign-emp-card.selected {
   border-color: var(--accent-electric);
-  background: color-mix(in srgb, var(--pm-surface-active) 20%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 20%, transparent);
 }
 
 .module-grievance .assign-emp-card:disabled {
@@ -1833,7 +1838,7 @@
   gap: 14px;
   padding: 12px;
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 72%, transparent);
+  background: var(--pm-bg-soft);
   border: 1px solid var(--border-subtle);
   margin-top: 12px;
 }
@@ -1921,15 +1926,15 @@
   --bg-elevated: var(--pm-input-bg);
   --bg-surface: color-mix(in srgb, var(--pm-input-bg) 72%, transparent);
   --bg-surface-strong: color-mix(in srgb, var(--pm-surface) 90%, transparent);
-  --bg-hover: color-mix(in srgb, var(--pm-surface-active) 14%, transparent);
+  --bg-hover: color-mix(in srgb, var(--pm-accent) 14%, transparent);
   --bg-input: color-mix(in srgb, var(--pm-sidebar-bg) 80%, transparent);
 
   /* Electric Blue Highlights (10% Accent Budget) */
-  --accent-primary: var(--pm-surface-active);
+  --accent-primary: var(--pm-accent);
   --accent-electric: var(--pm-info);
   --accent-cyan: var(--pm-info);
   --accent-glow: color-mix(in srgb, var(--pm-info) 24%, transparent);
-  --accent-soft: color-mix(in srgb, var(--pm-surface-active) 18%, transparent);
+  --accent-soft: color-mix(in srgb, var(--pm-accent) 18%, transparent);
 
   /* Semantic Status Colors (Always paired with text labels) */
   --status-red: var(--pm-danger);
@@ -1948,7 +1953,7 @@
   --status-green-border: color-mix(in srgb, var(--pm-success) 34%, transparent);
 
   --status-blue: var(--pm-accent-strong);
-  --status-blue-bg: color-mix(in srgb, var(--pm-surface-active) 14%, transparent);
+  --status-blue-bg: color-mix(in srgb, var(--pm-accent) 14%, transparent);
   --status-blue-border: color-mix(in srgb, var(--pm-accent-strong) 34%, transparent);
 
   /* Hairline Borders */
@@ -2001,9 +2006,9 @@
 
 .module-grievance {
   background-image:
-    radial-gradient(ellipse 80% 50% at 12% -5%, color-mix(in srgb, var(--pm-surface-active) 20%, transparent), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 12% -5%, color-mix(in srgb, var(--pm-accent) 20%, transparent), transparent 60%),
     radial-gradient(ellipse 60% 45% at 92% 8%, color-mix(in srgb, var(--pm-info) 12%, transparent), transparent 58%),
-    linear-gradient(180deg, var(--pm-bg) 0%, var(--pm-sidebar-bg) 50%, var(--pm-overlay) 100%);
+    linear-gradient(180deg, var(--pm-bg) 0%, var(--pm-bg-soft) 50%, var(--pm-bg) 100%);
   background-attachment: fixed;
   overflow-x: hidden;
 }
@@ -2056,7 +2061,7 @@
 }
 
 .module-grievance ::-webkit-scrollbar-track {
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 50%, transparent);
+  background: var(--pm-bg-soft);
 }
 
 .module-grievance ::-webkit-scrollbar-thumb {

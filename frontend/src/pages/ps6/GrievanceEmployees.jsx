@@ -214,7 +214,7 @@ export function EmployeesPage({
                       <td>{emp.subdivision}</td>
                       <td className="num-right mono">{emp.assignedCount}</td>
                       <td className="num-right mono" style={{ color: "var(--pm-success)" }}>{emp.completedCount}</td>
-                      <td className="num-right mono" style={{ color: emp.pendingCount > 0 ? "var(--pm-warning)" : "var(--pm-border)" }}>
+                      <td className="num-right mono" style={{ color: emp.pendingCount > 0 ? "var(--pm-warning)" : "var(--pm-muted)" }}>
                         {emp.pendingCount}
                       </td>
                       <td>
@@ -286,7 +286,7 @@ export function EmployeesPage({
 
           <h4 style={{ fontSize: 14, marginBottom: 10 }}>Assigned Work History</h4>
           {profileHistory.length === 0 ? (
-            <div style={{ color: "var(--pm-border)", fontSize: 13 }}>No assignment history recorded yet.</div>
+            <div style={{ color: "var(--pm-muted)", fontSize: 13 }}>No assignment history recorded yet.</div>
           ) : (
             <div className="table-wrap">
               <table className="data-table" style={{ minWidth: 520 }}>

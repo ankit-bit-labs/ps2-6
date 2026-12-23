@@ -670,7 +670,7 @@ export default function App({ embedded = false, page, onNavigate, onLogout } = {
           onLogin={() => {
             setIsLoggedOut(false);
             setActivePage("dashboard");
-            addToast("Signed in to Power Monitor Grievance Agent Portal.");
+            addToast("Signed in to Smart Utility Management System Grievance Agent Portal.");
           }}
         />
         <ToastList toasts={toasts} onDismiss={dismissToast} />
@@ -858,7 +858,7 @@ export default function App({ embedded = false, page, onNavigate, onLogout } = {
           )}
 
           <footer className="demo-footer-note">
-            <span>POWER MONITOR – Grievance Agent Portal · Frontend-only demo using browser localStorage</span>
+            <span>Smart Utility Management System – Grievance Agent Portal · Frontend-only demo using browser localStorage</span>
             <span>All complaints, Odisha map points, weather, load &amp; billing totals are DEMO DATA (not real model output)</span>
           </footer>
         </main>
@@ -872,7 +872,7 @@ export default function App({ embedded = false, page, onNavigate, onLogout } = {
 
       {!embedded && showLogoutModal && (
         <Modal
-          title="Sign Out of Power Monitor?"
+          title="Sign Out of Smart Utility Management System?"
           subtitle="Your demo records remain safely saved in browser localStorage."
           narrow
           onClose={() => setShowLogoutModal(false)}

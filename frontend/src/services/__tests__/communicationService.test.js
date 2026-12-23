@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   COMM_KEYS,
+  CONSUMER_PORTAL_SOURCE,
+  CONSUMER_PORTAL_STORAGE_KEY,
   LEGACY_WELCOME_PHRASE,
   MESSAGE_TEMPLATES,
+  NOTIFICATION_CATEGORIES,
   PRIORITIES,
   WELCOME_PHRASE,
   applyReadTracking,
@@ -12,13 +15,17 @@ import {
   canMessage,
   clearReadNotifications,
   consumerAlias,
+  dedupeNotifications,
   deleteNotificationForUser,
   findReplyRecipient,
+  importLegacyConsumerNotifications,
   isPinnedEmergency,
   markAllReadForUser,
   markNotificationRead,
   migrateWelcomeMessage,
+  normalizeLegacyConsumerNotifications,
   normalizeNotification,
+  priorityFromSeverity,
   readStoredMessages,
   readStoredNotifications,
   resolveRecipients,
@@ -120,6 +127,177 @@ describe('priorities and welcome copy migration', () => {
     expect(normalizeNotification({ type: 'error' }).priority).toBe('emergency');
     expect(normalizeNotification({ type: 'warning' }).priority).toBe('important');
     expect(normalizeNotification({ type: 'success' }).priority).toBe('information');
+  });
+});
+
+describe('unified model and legacy consumer mapping', () => {
+  const legacyBill = {
+    id: 'NTF-101',
+    consumerId: 'CON-1001',
+    divisionId: 'DIV-BBSR-01',
+    category: 'bills',
+    severity: 'urgent',
+    title: 'Your electricity bill has been generated',
+    message: 'Statement ready for review.',
+    timestamp: '2026-12-19T09:15:00',
+    read: false,
+  };
+
+  it('maps legacy severities onto the unified priorities consistently', () => {
+    expect(priorityFromSeverity('urgent')).toBe('emergency');
+    expect(priorityFromSeverity('warning')).toBe('important');
+    expect(priorityFromSeverity('normal')).toBe('information');
+    expect(priorityFromSeverity('info')).toBe('information');
+
+    const mapped = normalizeNotification(legacyBill);
+    expect(mapped.priority).toBe('emergency');
+    expect(mapped.type).toBe('error');
+    expect(mapped.category).toBe('bills');
+    expect(mapped.department).toBe('Billing');
+    expect(mapped.createdAt).toBe('2026-12-19T09:15:00');
+    expect(mapped).not.toHaveProperty('severity');
+    expect(mapped).not.toHaveProperty('timestamp');
+    expect(mapped).not.toHaveProperty('consumerId');
+    expect(mapped).not.toHaveProperty('divisionId');
+    expect(isPinnedEmergency(mapped)).toBe(true);
+
+    expect(normalizeNotification({ ...legacyBill, severity: 'warning' }).priority).toBe('important');
+    expect(normalizeNotification({ ...legacyBill, severity: 'normal' }).priority).toBe('information');
+  });
+
+  it('derives inbox categories for unified notifications without one', () => {
+    expect(normalizeNotification({ userId: ADMIN.id, department: 'Billing' }).category).toBe('bills');
+    expect(normalizeNotification({ userId: ADMIN.id, department: 'Metering' }).category).toBe('meter');
+    expect(normalizeNotification({ userId: ADMIN.id, department: 'Field Operations' }).category).toBe(
+      'maintenance'
+    );
+    expect(
+      normalizeNotification({ userId: ADMIN.id, priority: 'important', department: 'Grievance' }).category
+    ).toBe('important');
+    expect(
+      normalizeNotification({ userId: ADMIN.id, priority: 'information', department: 'Grid/Technical' })
+        .category
+    ).toBe('announcements');
+    const categoryIds = NOTIFICATION_CATEGORIES.map((item) => item.id);
+    expect(categoryIds).toEqual(['all', 'important', 'bills', 'meter', 'maintenance', 'announcements']);
+  });
+
+  it('removes only true duplicates by id or by user, title, message and time', () => {
+    const base = {
+      userId: CONSUMER.id,
+      title: 'Bill ready',
+      message: 'Due Dec 30',
+      createdAt: '2026-12-19T09:15:00.000Z',
+    };
+    const items = [
+      normalizeNotification({ ...base, id: 'A' }),
+      normalizeNotification({ ...base, id: 'B', title: '  BILL ready ', message: 'Due   Dec 30' }),
+      normalizeNotification({ ...base, id: 'C', createdAt: '2026-12-20T09:15:00.000Z' }),
+      normalizeNotification({ ...base, id: 'D', userId: WORKER.id }),
+      normalizeNotification({ ...base, id: 'A', title: 'Different title' }),
+      normalizeNotification({ ...base, id: 'E', title: 'Different title' }),
+    ];
+    expect(dedupeNotifications(items).map((item) => item.id)).toEqual(['A', 'C', 'D', 'E']);
+  });
+});
+
+describe('legacy consumer notification migration', () => {
+  const legacyItems = [
+    {
+      id: 'NTF-101',
+      consumerId: 'CON-1001',
+      divisionId: 'DIV-BBSR-01',
+      category: 'bills',
+      severity: 'urgent',
+      title: 'Your electricity bill has been generated',
+      message: 'Statement ready for review.',
+      timestamp: '2026-12-19T09:15:00',
+      read: false,
+    },
+    {
+      id: 'NTF-104',
+      consumerId: 'CON-1001',
+      divisionId: 'DIV-BBSR-01',
+      category: 'meter',
+      severity: 'normal',
+      title: 'Meter reading updated',
+      message: 'Reading recorded.',
+      timestamp: '2026-12-16T08:05:00',
+      read: true,
+    },
+  ];
+
+  it('re-keys consumer portal notifications onto the login account', () => {
+    const mapped = normalizeLegacyConsumerNotifications(legacyItems, ACCOUNTS);
+    expect(mapped).toHaveLength(2);
+    expect(mapped.every((item) => item.userId === CONSUMER.id)).toBe(true);
+    expect(mapped.every((item) => item.source === CONSUMER_PORTAL_SOURCE)).toBe(true);
+    expect(mapped.find((item) => item.id === 'NTF-101').priority).toBe('emergency');
+    expect(mapped.find((item) => item.id === 'NTF-101').department).toBe('Billing');
+    expect(mapped.find((item) => item.id === 'NTF-104').read).toBe(true);
+    expect(mapped.find((item) => item.id === 'NTF-104').category).toBe('meter');
+  });
+
+  it('imports once from the legacy portal store, preserves read state and clears the old copy', () => {
+    globalThis.localStorage.setItem(
+      CONSUMER_PORTAL_STORAGE_KEY,
+      JSON.stringify({ activeConsumerId: 'CON-1001', notifications: legacyItems })
+    );
+    const first = importLegacyConsumerNotifications({ accounts: ACCOUNTS });
+    expect(first.imported).toBe(2);
+    expect(first.items).toHaveLength(2);
+    expect(first.items.filter((item) => !item.read)).toHaveLength(1);
+
+    const portal = JSON.parse(globalThis.localStorage.getItem(CONSUMER_PORTAL_STORAGE_KEY));
+    expect(portal.notifications).toEqual([]);
+    expect(portal.activeConsumerId).toBe('CON-1001');
+
+    // Even if legacy data reappears, the one-time marker prevents duplicates.
+    globalThis.localStorage.setItem(
+      CONSUMER_PORTAL_STORAGE_KEY,
+      JSON.stringify({ activeConsumerId: 'CON-1001', notifications: legacyItems })
+    );
+    const second = importLegacyConsumerNotifications({ accounts: ACCOUNTS });
+    expect(second.imported).toBe(0);
+    expect(second.items).toHaveLength(2);
+  });
+
+  it('falls back to the canonical list when no portal store exists yet', () => {
+    const first = importLegacyConsumerNotifications({ accounts: ACCOUNTS });
+    expect(first.imported).toBe(5);
+    expect(first.items).toHaveLength(5);
+    expect(first.items.filter((item) => !item.read)).toHaveLength(3);
+    expect(first.items.every((item) => item.userId === CONSUMER.id)).toBe(true);
+    expect(globalThis.localStorage.getItem(CONSUMER_PORTAL_STORAGE_KEY)).toBe(null);
+
+    const second = importLegacyConsumerNotifications({ accounts: ACCOUNTS });
+    expect(second.imported).toBe(0);
+    expect(second.items).toHaveLength(5);
+  });
+
+  it('does not re-import when the portal store exists but notifications were cleared', () => {
+    globalThis.localStorage.setItem(
+      CONSUMER_PORTAL_STORAGE_KEY,
+      JSON.stringify({ activeConsumerId: 'CON-1001', notifications: [] })
+    );
+    const result = importLegacyConsumerNotifications({ accounts: ACCOUNTS });
+    expect(result.imported).toBe(0);
+    expect(result.items).toHaveLength(0);
+  });
+
+  it('merges into an existing unified store without duplicating identical notifications', () => {
+    globalThis.localStorage.setItem(
+      CONSUMER_PORTAL_STORAGE_KEY,
+      JSON.stringify({ activeConsumerId: 'CON-1001', notifications: [legacyItems[0]] })
+    );
+    writeStoredNotifications([
+      normalizeNotification({ ...legacyItems[0], userId: CONSUMER.id }),
+      ...buildSeedNotifications(CONSUMER, Date.parse('2026-12-23T10:00:00.000Z')),
+    ]);
+    const result = importLegacyConsumerNotifications({ accounts: ACCOUNTS });
+    expect(result.imported).toBe(0);
+    expect(result.items.filter((item) => item.id === 'NTF-101')).toHaveLength(1);
+    expect(result.items).toHaveLength(8);
   });
 });
 

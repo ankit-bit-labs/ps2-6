@@ -218,7 +218,7 @@ export default function HelpSupportPage({
                       {r.status}
                     </span>
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-sidebar-text-active)' }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-text)' }}>
                     {r.subject}
                   </div>
                   <div className="meta-row">

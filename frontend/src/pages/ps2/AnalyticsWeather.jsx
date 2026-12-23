@@ -328,7 +328,7 @@ export function WeatherMonitoring({
                 style={{
                   padding: "10px 14px",
                   borderRadius: 12,
-                  background: "color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent)",
+                  background: "var(--pm-bg-soft)",
                   border: "1px solid var(--border-subtle)",
                 }}
               >

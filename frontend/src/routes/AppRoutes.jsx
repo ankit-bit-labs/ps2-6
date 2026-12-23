@@ -14,7 +14,7 @@ import NotFound from '../pages/auth/NotFound.jsx';
 
 // Shared pages
 import Profile from '../pages/shared/Profile.jsx';
-import Notifications from '../pages/shared/Notifications.jsx';
+import Communication from '../pages/shared/Communication.jsx';
 import Settings from '../pages/shared/Settings.jsx';
 
 // Authority pages
@@ -129,9 +129,10 @@ const WORKSPACE_ROUTES = [
       { path: '/consumer/history', element: <ConsumptionHistory /> },
       { path: '/consumer/bills', element: <MyBills /> },
       { path: '/consumer/complaints', element: <MyComplaints /> },
-      { path: '/consumer/notifications', element: <ConsumerWorkspace /> },
+      { path: '/consumer/outages', element: <ConsumerWorkspace /> },
+      { path: '/consumer/notifications', element: <Navigate to="/communication" replace /> },
       { path: '/consumer/account', element: <ConsumerWorkspace /> },
-      { path: '/consumer/language', element: <ConsumerWorkspace /> },
+      { path: '/consumer/language', element: <Navigate to="/consumer/dashboard" replace /> },
     ],
   },
   {
@@ -196,7 +197,8 @@ export default function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/profile" element={<Profile />} />
-          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/communication" element={<Communication />} />
+          <Route path="/notifications" element={<Navigate to="/communication" replace />} />
           <Route path="/settings" element={<Settings />} />
 
           {WORKSPACE_ROUTES.map((group) => (

@@ -8,7 +8,7 @@ const FEATURES = [
 ];
 
 /**
- * Split auth layout: brand panel (real Ashoka Chakra artwork) on the left,
+ * Split auth layout: brand panel (project logo) on the left,
  * form panel on the right. ThemeToggle sits top-right of the form panel.
  */
 export default function AuthLayout({ children }) {
@@ -17,15 +17,14 @@ export default function AuthLayout({ children }) {
       <aside className="auth-brand" aria-hidden="true">
         <div className="auth-brand-plate">
           <img
-            src="/assets/ashoka-chakra.png"
-            alt=""
+            src="/logo.png"
+            alt="Smart Utility Management System logo"
             className="auth-chakra"
-            onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
         </div>
         <div className="auth-brand-copy">
           <p className="auth-brand-kicker">Odisha Power Utility</p>
-          <h1 className="auth-brand-name">Power Monitor</h1>
+          <h1 className="auth-brand-name">Smart Utility Management System</h1>
           <p className="auth-brand-tagline">
             Unified grid suite for electricity consumers, field teams and the department
           </p>

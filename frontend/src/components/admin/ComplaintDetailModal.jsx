@@ -180,7 +180,7 @@ export function ComplaintDetailModal({
             </div>
           </div>
 
-          <div style={{ padding: 13, borderRadius: 11, background: 'color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent)', border: '1px solid var(--border-divider)', marginBottom: 16 }}>
+          <div style={{ padding: 13, borderRadius: 11, background: 'var(--pm-bg-soft)', border: '1px solid var(--border-divider)', marginBottom: 16 }}>
             <div className="kv-label" style={{ marginBottom: 4 }}>Description & Critical Facility</div>
             <p style={{ fontSize: 13.5, color: 'var(--text-primary)' }}>{complaint.description}</p>
             <div style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 6 }}>
@@ -202,7 +202,7 @@ export function ComplaintDetailModal({
           </div>
 
           {/* Dual Confirmation Closure Panel */}
-          <div style={{ padding: 14, borderRadius: 12, background: 'color-mix(in srgb, var(--pm-sidebar-bg) 65%, transparent)', border: '1px solid var(--border-strong)', marginBottom: 18 }}>
+          <div style={{ padding: 14, borderRadius: 12, background: 'var(--pm-bg-soft)', border: '1px solid var(--border-strong)', marginBottom: 18 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
               <div>
                 <h3 style={{ fontSize: 14.5 }}>Dual-Confirmation Closure</h3>

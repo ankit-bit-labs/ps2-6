@@ -1,0 +1,40 @@
+{
+  "name": "power-monitor-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Unified Power Monitor electricity management frontend with role-based dashboards.",
+  "scripts": {
+    "dev": "vite --port=5173 --host=0.0.0.0",
+    "dev:https": "vite --config vite.config.https.js --port=5173 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port=4173 --host=0.0.0.0",
+    "scope-css": "node scripts/scope-css.mjs",
+    "test": "vitest run",
+    "test:grep": "node scripts/check-no-direct-supabase.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@supabase/supabase-js": "2.119.2",
+    "@vis.gl/react-google-maps": "^1.10.2",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^2.0.0",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-router-dom": "^6.30.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "2.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "vite": "^8.4.5",
+    "vitest": "5.1.2"
+  }
+}

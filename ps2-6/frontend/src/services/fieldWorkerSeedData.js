@@ -1,0 +1,491 @@
+/*
+ * Realistic SAMPLE DEMO DATA for POWER MONITOR – Field Worker Portal.
+ * All records below are simulated locally for demonstration and stored in localStorage.
+ * Not connected to a live electricity department server or live GPS feed.
+ */
+
+export const DEFAULT_AVATAR_URL = '/assets/images/worker_avatar_1797798133348.jpg';
+export const HERO_SUBSTATION_URL = '/assets/images/hero_substation_1797798130123.jpg';
+
+const now = Date.now();
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+
+const isoOffset = (msOffset) => new Date(now + msOffset).toISOString();
+
+export const INITIAL_WORKER_PROFILE = {
+  employeeId: 'PM-4082',
+  fullName: 'Rajesh Kumar Sharma',
+  profilePhoto: DEFAULT_AVATAR_URL,
+  dateOfBirth: '1993-04-18',
+  gender: 'Male',
+  mobileNumber: '9876543210',
+  email: 'rajesh.sharma@powermonitor.example',
+  residentialAddress: 'Quarter No. B-14, Vidyut Colony, Civil Lines, North Grid',
+  designation: 'Lineman Grade II',
+  department: 'Distribution Operations & Maintenance',
+  assignedDivision: 'North Grid Division',
+  subdivision: 'Subdivision II – Civic Center',
+  section: 'Section 4B (Feeder F-12)',
+  supervisorName: 'Anil Kumar Verma (Junior Engineer)',
+  supervisorPhone: '9811004422',
+  joiningDate: '2018-07-09',
+  employeeStatus: 'Active – On Field Duty',
+  workArea: 'Sector 3, Sector 4 & Industrial Pocket A',
+  // Demo-only password stored locally for UI password-change demonstration
+  demoPassword: 'field123',
+};
+
+export const INITIAL_WORK_ORDERS = [
+  {
+    id: 'WRK-2026-881',
+    complaintId: 'CMP-94012',
+    consumerRegNo: 'CON-4410982',
+    consumerName: 'Meera Healthcare Clinic',
+    consumerContact: '9822103345',
+    category: 'Transformer Sparking',
+    description:
+      'Repeated arcing and smoke observed from the 250 kVA distribution transformer B-phase bushing outside the clinic main gate. Backup generator is currently running.',
+    location: 'Plot 12, Main Hospital Road, Sector 4',
+    areaName: 'Sector 4 Market Block',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6289, lng: 77.2194 }, // Sample demo coordinates
+    assignedDate: isoOffset(-5 * HOUR),
+    deadline: isoOffset(-1.5 * HOUR), // Overdue
+    priority: 'URGENT',
+    status: 'In Progress',
+    assignedOfficer: 'Anil Kumar Verma (Junior Engineer)',
+    instructions:
+      'Isolate Feeder F-12 LT breaker before inspection. Wear 11kV insulated gloves and verify earthing resistance. Coordinate with substation control before re-energizing.',
+    remarks: [
+      {
+        id: 'RMK-101',
+        author: 'Anil Kumar Verma',
+        time: isoOffset(-4.5 * HOUR),
+        text: 'Priority escalation due to medical facility feeder. Reach site immediately.',
+      },
+      {
+        id: 'RMK-102',
+        author: 'Rajesh Kumar Sharma',
+        time: isoOffset(-2 * HOUR),
+        text: 'Arrived at site. LT isolator opened and safety cones placed around pole.',
+      },
+    ],
+    completion: null,
+  },
+  {
+    id: 'WRK-2026-882',
+    complaintId: 'CMP-94018',
+    consumerRegNo: 'CON-4411205',
+    consumerName: 'Sandeep Agarwal',
+    consumerContact: '9818456712',
+    category: 'Overhead Conductor Snapped',
+    description:
+      'Low-tension bare conductor snapped near Pole #42 after a tree branch contact, hanging low across the residential lane. Supply disconnected to 18 houses.',
+    location: 'Lane 6, Shastri Nagar, Sector 3',
+    areaName: 'Shastri Nagar',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6365, lng: 77.2082 },
+    assignedDate: isoOffset(-2 * HOUR),
+    deadline: isoOffset(2.5 * HOUR), // Approaching deadline
+    priority: 'URGENT',
+    status: 'Assigned',
+    assignedOfficer: 'Anil Kumar Verma (Junior Engineer)',
+    instructions:
+      'Cordon off the street first, clear the fallen branch, replace the damaged conductor span with ABC cable jumper, and restore phase balance.',
+    remarks: [],
+    completion: null,
+  },
+  {
+    id: 'WRK-2026-883',
+    complaintId: 'CMP-94021',
+    consumerRegNo: 'CON-4409831',
+    consumerName: 'Sunita Devi',
+    consumerContact: '9910342188',
+    category: 'Complete Power Outage',
+    description:
+      'No electricity supply on ground and first floor since morning. Neighboring meters appear active; suspected service wire carbonization at pole junction box.',
+    location: 'House 208, Block C, Civil Lines',
+    areaName: 'Civil Lines',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6441, lng: 77.2248 },
+    assignedDate: isoOffset(-6 * HOUR),
+    deadline: isoOffset(4 * HOUR), // Approaching deadline
+    priority: 'HIGH',
+    status: 'Accepted',
+    assignedOfficer: 'Priya Nair (Assistant Engineer)',
+    instructions:
+      'Inspect pole junction box lug connector and meter seal. Replace burnt service clamp and verify voltage stability at consumer main switch.',
+    remarks: [
+      {
+        id: 'RMK-103',
+        author: 'Rajesh Kumar Sharma',
+        time: isoOffset(-3 * HOUR),
+        text: 'Job accepted. Collecting service clamps and crimping tool from depot.',
+      },
+    ],
+    completion: null,
+  },
+  {
+    id: 'WRK-2026-884',
+    complaintId: 'CMP-94025',
+    consumerRegNo: 'CON-4413004',
+    consumerName: 'Apex Cold Storage Pvt Ltd',
+    consumerContact: '9871122904',
+    category: 'Voltage Fluctuation',
+    description:
+      'Three-phase industrial connection experiencing severe voltage dip between 165V and 248V during peak load hours, tripping compressor relays.',
+    location: 'Unit 9, Industrial Pocket A',
+    areaName: 'Industrial Pocket A',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6188, lng: 77.2325 },
+    assignedDate: isoOffset(-8 * HOUR),
+    deadline: isoOffset(9 * HOUR),
+    priority: 'HIGH',
+    status: 'Assigned',
+    assignedOfficer: 'Anil Kumar Verma (Junior Engineer)',
+    instructions:
+      'Measure phase-to-neutral load current on feeder pillar P-7. Tighten loose neutral busbar bolts and document readings.',
+    remarks: [],
+    completion: null,
+  },
+  {
+    id: 'WRK-2026-885',
+    complaintId: 'CMP-94030',
+    consumerRegNo: 'CON-4408120',
+    consumerName: 'Vikramjit Singh',
+    consumerContact: '9899776103',
+    category: 'Smart Meter Fault',
+    description:
+      'Digital meter display blank after minor surge, though internal supply is intermittently running. Needs diagnostic check and seal verification.',
+    location: 'Flat 3B, Greenview Apartments, Sector 4',
+    areaName: 'Sector 4 Residential',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6322, lng: 77.2361 },
+    assignedDate: isoOffset(-1 * DAY),
+    deadline: isoOffset(18 * HOUR),
+    priority: 'NORMAL',
+    status: 'Assigned',
+    assignedOfficer: 'Priya Nair (Assistant Engineer)',
+    instructions:
+      'Check incoming terminal tightness before requesting meter replacement token. Take clear photograph of existing meter serial number.',
+    remarks: [],
+    completion: null,
+  },
+  {
+    id: 'WRK-2026-886',
+    complaintId: 'CMP-94034',
+    consumerRegNo: 'CON-4406542',
+    consumerName: 'Municipal Park Lighting Desk',
+    consumerContact: '9810229944',
+    category: 'Streetlight Feeder Trip',
+    description:
+      'Timer contactor on streetlight panel SP-14 tripping continuously, keeping 14 LED streetlights dark along the east walkway.',
+    location: 'East Gate, Nehru Park, Sector 3',
+    areaName: 'Sector 3 Park Road',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6224, lng: 77.2035 },
+    assignedDate: isoOffset(-1.5 * DAY),
+    deadline: isoOffset(26 * HOUR),
+    priority: 'NORMAL',
+    status: 'In Progress',
+    assignedOfficer: 'Anil Kumar Verma (Junior Engineer)',
+    instructions:
+      'Isolate faulty underground loop segment and test timer relay operation for two switching cycles.',
+    remarks: [
+      {
+        id: 'RMK-104',
+        author: 'Rajesh Kumar Sharma',
+        time: isoOffset(-14 * HOUR),
+        text: 'Moisture ingress detected inside junction box near pole #9.',
+      },
+    ],
+    completion: null,
+  },
+  {
+    id: 'WRK-2026-879',
+    complaintId: 'CMP-93995',
+    consumerRegNo: 'CON-4404219',
+    consumerName: 'Ramesh Chandra Joshi',
+    consumerContact: '9811557731',
+    category: 'Service Fuse Blown',
+    description:
+      'Main cutout fuse blown after heavy AC load spike. Consumer reported complete darkness in upper floor rooms.',
+    location: 'House 47, Old Market Lane, Civil Lines',
+    areaName: 'Civil Lines',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6408, lng: 77.2134 },
+    assignedDate: isoOffset(-2 * DAY),
+    deadline: isoOffset(-1.2 * DAY),
+    priority: 'NORMAL',
+    status: 'Completed',
+    assignedOfficer: 'Priya Nair (Assistant Engineer)',
+    instructions: 'Replace porcelain HRC fuse cartridge and verify balanced load.',
+    remarks: [
+      {
+        id: 'RMK-099',
+        author: 'Rajesh Kumar Sharma',
+        time: isoOffset(-1.3 * DAY),
+        text: 'HRC fuse replaced and neutral checked. Full supply restored.',
+      },
+    ],
+    completion: {
+      completedAt: isoOffset(-1.3 * DAY),
+      workPerformed: 'Replaced blown 63A HRC cutout fuse and cleaned oxidized terminal lug.',
+      remarks: 'Tested voltage: 231V L-N stable. Consumer acknowledged restoration.',
+      beforePhoto: null,
+      afterPhoto: null,
+      documentName: 'fuse-check-slip.pdf',
+      unableReason: '',
+    },
+  },
+  {
+    id: 'WRK-2026-876',
+    complaintId: 'CMP-93982',
+    consumerRegNo: 'CON-4403890',
+    consumerName: 'Kiran Electronics Store',
+    consumerContact: '9873098122',
+    category: 'Meter Box Sealing',
+    description:
+      'Routine inspection and tamper-proof poly-carbonate seal replacement requested by billing section.',
+    location: 'Shop 19, Station Road, Sector 4',
+    areaName: 'Sector 4 Market Block',
+    division: 'North Grid Division',
+    subdivision: 'Subdivision II – Civic Center',
+    coords: { lat: 28.6258, lng: 77.2268 },
+    assignedDate: isoOffset(-3 * DAY),
+    deadline: isoOffset(-2 * DAY),
+    priority: 'NORMAL',
+    status: 'Completed',
+    assignedOfficer: 'Anil Kumar Verma (Junior Engineer)',
+    instructions: 'Apply tamper-evident seal #S-882 and log old seal number.',
+    remarks: [],
+    completion: {
+      completedAt: isoOffset(-2.2 * DAY),
+      workPerformed: 'Installed new poly-carbonate seal and verified meter reading.',
+      remarks: 'No tampering observed. Reading logged for billing desk.',
+      beforePhoto: null,
+      afterPhoto: null,
+      documentName: '',
+      unableReason: '',
+    },
+  },
+];
+
+export const INITIAL_MESSAGES = [
+  {
+    id: 'MSG-501',
+    title: 'Emergency Maintenance: Feeder F-12 Transformer Load Transfer',
+    category: 'Emergency Maintenance',
+    priority: 'URGENT',
+    sender: 'Control Room – North Grid Division',
+    timestamp: isoOffset(-2.5 * HOUR),
+    read: false,
+    body: 'All Section 4B field teams are advised to complete urgent fault isolation on Feeder F-12 before 18:00 hours today. Load transfer to Feeder F-14 is scheduled during the maintenance window.',
+  },
+  {
+    id: 'MSG-502',
+    title: 'Mandatory Safety Briefing: Wet Weather & Arc-Flash PPE',
+    category: 'Safety Instructions',
+    priority: 'HIGH',
+    sender: 'Safety Officer – Head Office',
+    timestamp: isoOffset(-7 * HOUR),
+    read: false,
+    body: 'Before working on any overhead LT/HT span or outdoor distribution transformer, inspect 11kV rubber gloves for pinholes, confirm discharge rod earthing, and wear arc-rated helmet visors.',
+  },
+  {
+    id: 'MSG-503',
+    title: 'New Urgent Work Assigned: WRK-2026-882 (Shastri Nagar)',
+    category: 'New Work Assignment',
+    priority: 'URGENT',
+    sender: 'Anil Kumar Verma (Junior Engineer)',
+    timestamp: isoOffset(-2 * HOUR),
+    read: false,
+    body: 'Overhead conductor snap reported in Lane 6, Shastri Nagar. Please review location and accept the job card immediately after completing the current clinic transformer isolation.',
+  },
+  {
+    id: 'MSG-504',
+    title: 'Planned Electricity Shutdown Notice – Industrial Pocket A',
+    category: 'Shutdown Announcement',
+    priority: 'HIGH',
+    sender: 'Executive Engineer Office',
+    timestamp: isoOffset(-1 * DAY),
+    read: true,
+    body: 'A planned 3-hour shutdown is scheduled tomorrow from 07:00 to 10:00 hours for insulator replacement along Pole #14 to Pole #28 in Industrial Pocket A.',
+  },
+  {
+    id: 'MSG-505',
+    title: 'Reminder: Upload Before & After Photos for Work Confirmations',
+    category: 'Deadline Reminder',
+    priority: 'NORMAL',
+    sender: 'Quality & Audit Cell',
+    timestamp: isoOffset(-1.8 * DAY),
+    read: true,
+    body: 'Field staff must attach clear before-work and after-work photos whenever submitting completion confirmations so supervisor verification can be processed quickly.',
+  },
+  {
+    id: 'MSG-506',
+    title: 'Depot Stock Notice: 63A HRC Fuses & ABC Clamps Restocked',
+    category: 'Department Notice',
+    priority: 'NORMAL',
+    sender: 'Storekeeper – Subdivision II',
+    timestamp: isoOffset(-2.6 * DAY),
+    read: true,
+    body: 'Fresh stock of 63A/100A HRC fuses, insulated service clamps, and 16 sqmm aluminum lugs is now available at the Civic Center store counter from 08:00 to 19:00.',
+  },
+];
+
+export const INITIAL_NOTIFICATIONS = [
+  {
+    id: 'NTF-1',
+    type: 'Urgent Work',
+    title: 'Overdue alert: WRK-2026-881',
+    message: 'Meera Healthcare Clinic transformer sparking deadline has passed.',
+    timestamp: isoOffset(-1.2 * HOUR),
+    read: false,
+    targetTab: 'work',
+    targetWorkId: 'WRK-2026-881',
+  },
+  {
+    id: 'NTF-2',
+    type: 'New Assignment',
+    title: 'New urgent complaint assigned',
+    message: 'WRK-2026-882 (Shastri Nagar conductor snap) awaits your acceptance.',
+    timestamp: isoOffset(-2 * HOUR),
+    read: false,
+    targetTab: 'work',
+    targetWorkId: 'WRK-2026-882',
+  },
+  {
+    id: 'NTF-3',
+    type: 'Department Message',
+    title: 'Control room instruction',
+    message: 'Feeder F-12 load transfer scheduled before 18:00 today.',
+    timestamp: isoOffset(-2.5 * HOUR),
+    read: false,
+    targetTab: 'messages',
+    targetWorkId: null,
+  },
+  {
+    id: 'NTF-4',
+    type: 'Deadline Reminder',
+    title: 'Approaching deadline: WRK-2026-883',
+    message: 'Civil Lines service wire outage is due in about 4 hours.',
+    timestamp: isoOffset(-3.2 * HOUR),
+    read: true,
+    targetTab: 'urgency',
+    targetWorkId: 'WRK-2026-883',
+  },
+  {
+    id: 'NTF-5',
+    type: 'Work Approval',
+    title: 'Supervisor approved WRK-2026-879',
+    message: 'Completion report for House 47 Civil Lines verified by Priya Nair.',
+    timestamp: isoOffset(-1.1 * DAY),
+    read: true,
+    targetTab: 'confirm',
+    targetWorkId: 'WRK-2026-879',
+  },
+];
+
+export const INITIAL_SUPPORT_REQUESTS = [
+  {
+    id: 'SUP-3012',
+    category: 'Equipment problem',
+    priority: 'HIGH',
+    subject: 'Replacement insulated rod needed for Van #04',
+    description:
+      'Existing 11kV telescopic discharge rod locking pin is slipping under load. Requesting a replacement from Subdivision II store.',
+    attachment: null,
+    attachmentName: '',
+    status: 'In Review',
+    createdAt: isoOffset(-1 * DAY),
+    response: 'Storekeeper approved replacement. Collect new rod from Counter 2 tomorrow morning.',
+  },
+  {
+    id: 'SUP-3004',
+    category: 'Location problem',
+    priority: 'NORMAL',
+    subject: 'Landmark mismatch on Civil Lines older meters',
+    description:
+      'House numbering in Old Market Lane has two duplicate blocks. Consumer contact number was used to locate the site.',
+    attachment: null,
+    attachmentName: '',
+    status: 'Resolved',
+    createdAt: isoOffset(-4 * DAY),
+    response: 'GIS note updated for future complaints in Old Market Lane.',
+  },
+];
+
+export const INITIAL_DEPARTMENT_REPORTS = [
+  {
+    id: 'RPT-7104',
+    employeeId: 'PM-4082',
+    workId: 'WRK-2026-881',
+    complaintId: 'CMP-94012',
+    category: 'Emergency Situation',
+    currentStatus: 'In Progress',
+    description:
+      'B-phase bushing arcing confirmed at 250 kVA transformer. LT isolator opened safely; requesting oil-testing van and spare bushing kit.',
+    location: 'Plot 12, Main Hospital Road, Sector 4',
+    photo: null,
+    photoName: '',
+    createdAt: isoOffset(-1.8 * HOUR),
+    departmentStatus: 'Acknowledged',
+    departmentResponse: 'Maintenance van with spare bushing kit dispatched from Civic Center yard.',
+  },
+  {
+    id: 'RPT-7092',
+    employeeId: 'PM-4082',
+    workId: 'WRK-2026-879',
+    complaintId: 'CMP-93995',
+    category: 'Work Completed',
+    currentStatus: 'Completed',
+    description: 'Cutout fuse restored and supply voltage verified stable across both phases.',
+    location: 'House 47, Old Market Lane, Civil Lines',
+    photo: null,
+    photoName: '',
+    createdAt: isoOffset(-1.3 * DAY),
+    departmentStatus: 'Closed',
+    departmentResponse: 'Report verified and consumer SMS notification triggered.',
+  },
+];
+
+export const SUPPORT_CATEGORIES = [
+  'Work assignment issue',
+  'Location problem',
+  'Equipment problem',
+  'Safety issue',
+  'Consumer unavailable',
+  'Technical issue',
+  'Other',
+];
+
+export const REPORT_CATEGORIES = [
+  'Work Started',
+  'Work Completed',
+  'Work Delayed',
+  'Unable to Complete',
+  'Equipment Required',
+  'Emergency Situation',
+  'Safety Concern',
+  'Consumer Unavailable',
+  'Other',
+];
+
+export const UNABLE_REASONS = [
+  'Consumer premises locked / unavailable',
+  'Required spare parts not in stock',
+  'Unsafe weather or heavy rain',
+  'Main HT shutdown clearance pending',
+  'Incorrect address or unreachable site',
+  'Access blocked / traffic restriction',
+  'Other operational issue',
+];

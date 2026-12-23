@@ -168,7 +168,7 @@ export function SettingsPage({
           />
 
           <div style={{ borderTop: "1px solid color-mix(in srgb, var(--pm-border) 16%, transparent)", paddingTop: 14, marginTop: 4 }}>
-            <p style={{ fontSize: 12.5, color: "var(--pm-border)", marginBottom: 10 }}>
+            <p style={{ fontSize: 12.5, color: "var(--pm-muted)", marginBottom: 10 }}>
               Restore all complaints, transformer records, employees, assignments, and transfers back to the default sample dataset.
             </p>
             <button type="button" className="btn btn-danger" style={{ width: "100%" }} onClick={() => setShowResetConfirm(true)}>

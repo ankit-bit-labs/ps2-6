@@ -4,6 +4,7 @@ import { ToastViewport } from '../components/common/Notification.jsx';
 import authService from '../services/authService.js';
 import {
   COMM_KEYS,
+  CONSUMER_PORTAL_SOURCE,
   MAX_INBOX_ITEMS,
   MAX_STORED_MESSAGES,
   MAX_STORED_NOTIFICATIONS,
@@ -11,7 +12,9 @@ import {
   buildSeedNotifications,
   clearReadNotifications,
   defaultPriorityForType,
+  dedupeNotifications,
   deleteNotificationForUser,
+  importLegacyConsumerNotifications,
   makeId,
   markAllReadForUser,
   markNotificationRead,
@@ -32,7 +35,12 @@ export const NotificationContext = createContext(null);
 
 export function NotificationProvider({ children }) {
   const { user } = useAuthContext();
-  const [all, setAll] = useState(() => readStoredNotifications());
+  // Migrate legacy consumer portal notifications into the one unified store
+  // before the first read, so both old pages share one inbox and unread count.
+  const [all, setAll] = useState(() => {
+    const { items } = importLegacyConsumerNotifications();
+    return dedupeNotifications(items);
+  });
   const [messages, setMessages] = useState(() => readStoredMessages());
   const [toasts, setToasts] = useState([]);
   const timersRef = useRef(new Map());
@@ -67,11 +75,18 @@ export function NotificationProvider({ children }) {
       // Accounts from an older build already own system notifications (welcome /
       // demo alerts). Messages delivered by another user are not a seed, so an
       // inbox that only contains a newly received message still gets its seeds.
+      // Migrated consumer-portal items are also ignored here: they never
+      // counted as this account's unified seed.
       const hasOwnSeed = prev.some(
-        (item) => item.userId === user.id && item.senderId === 'SYSTEM'
+        (item) =>
+          item.userId === user.id &&
+          item.senderId === 'SYSTEM' &&
+          item.source !== CONSUMER_PORTAL_SOURCE
       );
       if (hasOwnSeed) return prev;
-      return [...buildSeedNotifications(user), ...prev].slice(0, MAX_STORED_NOTIFICATIONS);
+      return dedupeNotifications(
+        [...buildSeedNotifications(user), ...prev].slice(0, MAX_STORED_NOTIFICATIONS)
+      );
     });
   }, [user]);
 
@@ -136,14 +151,16 @@ export function NotificationProvider({ children }) {
       message: payload.message || '',
       type: payload.type || priorityToType(priority),
       priority,
+      category: payload.category,
       department: payload.department || (payload.type === 'success' ? 'Billing' : 'Grid/Technical'),
       senderId: payload.senderId || 'SYSTEM',
-      senderName: payload.senderName || 'Power Monitor',
+      senderName: payload.senderName || 'Smart Utility Management System',
+      senderRole: payload.senderRole || '',
       link: payload.link || '',
       read: false,
       createdAt: new Date().toISOString(),
     });
-    setAll((prev) => [entry, ...prev].slice(0, MAX_STORED_NOTIFICATIONS));
+    setAll((prev) => dedupeNotifications([entry, ...prev]).slice(0, MAX_STORED_NOTIFICATIONS));
   }, []);
 
   const markRead = useCallback(
@@ -203,7 +220,9 @@ export function NotificationProvider({ children }) {
         ...payload,
       });
       setMessages((prev) => [result.message, ...prev].slice(0, MAX_STORED_MESSAGES));
-      setAll((prev) => [...result.notifications, ...prev].slice(0, MAX_STORED_NOTIFICATIONS));
+      setAll((prev) =>
+        dedupeNotifications([...result.notifications, ...prev]).slice(0, MAX_STORED_NOTIFICATIONS)
+      );
       return result;
     },
     [user]

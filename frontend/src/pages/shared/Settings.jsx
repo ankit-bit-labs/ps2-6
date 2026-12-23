@@ -82,7 +82,7 @@ export default function Settings() {
           </span>
           <h2>Settings</h2>
           <p>
-            Personal preferences for the unified Power Monitor shell. Role and workspace access is
+            Personal preferences for the unified Smart Utility Management System shell. Role and workspace access is
             controlled by the Authority administrator.
           </p>
         </div>
@@ -311,9 +311,9 @@ export default function Settings() {
           <Button variant="danger" icon={LogOut} onClick={handleSignOut}>
             Sign out
           </Button>
-          <Link to="/notifications" className="pm-btn pm-btn--ghost pm-btn--md">
+          <Link to="/communication" className="pm-btn pm-btn--ghost pm-btn--md">
             <Bell size={17} />
-            <span>Open notifications</span>
+            <span>Open communication</span>
           </Link>
         </div>
       </div>

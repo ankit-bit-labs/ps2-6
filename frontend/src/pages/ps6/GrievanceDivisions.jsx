@@ -5,7 +5,6 @@ import {
   computeGridSummary,
   downloadCSV,
   downloadExcel,
-  formatINR,
   isTransformerComplaint,
   priorityTone,
   statusTone,
@@ -70,7 +69,6 @@ export function DivisionsPage({
     "Division Name",
     "Consumption (GWh - Demo)",
     "Peak Demand (MW - Demo)",
-    "Bill Amount (INR - Demo)",
     "Transformer Load % (Demo)",
     "Total Complaints",
     "Pending",
@@ -85,7 +83,6 @@ export function DivisionsPage({
       d.name,
       d.demoConsumptionGWh.toFixed(2),
       d.demoPeakDemandMW,
-      d.demoBillAmountINR,
       `${d.demoTransformerLoadPct}%`,
       d.total,
       d.pending,
@@ -101,7 +98,7 @@ export function DivisionsPage({
         <div>
           <h2 className="page-title">Odisha Division-Wise Monitoring</h2>
           <p className="page-desc">
-            Authority consumption (GWh), peak demand (MW), and bill amounts match Dashboard &amp; Reports (DEMO DATA).
+            Authority consumption (GWh) and peak demand (MW) match Dashboard &amp; Reports (DEMO DATA).
           </p>
         </div>
         <div className="page-actions">
@@ -125,7 +122,7 @@ export function DivisionsPage({
       </div>
 
       {/* Matching Authority Totals */}
-      <section className="stats-grid cols-4" style={{ marginBottom: 18 }}>
+      <section className="stats-grid cols-3" style={{ marginBottom: 18 }}>
         <div className="stat-card">
           <span className="stat-label">Total Consumption (Demo)</span>
           <span className="stat-value" style={{ color: "var(--pm-info)" }}>{gridSummary.totalConsumptionGWh.toFixed(2)} GWh</span>
@@ -135,11 +132,6 @@ export function DivisionsPage({
           <span className="stat-label">Total Peak Demand (Demo)</span>
           <span className="stat-value" style={{ color: "var(--pm-warning)" }}>{gridSummary.totalPeakDemandMW} MW</span>
           <span className="stat-foot">Combined across 5 divisions</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">Total Bill Amount (Demo)</span>
-          <span className="stat-value" style={{ color: "var(--pm-success)" }}>{formatINR(gridSummary.totalBillAmountINR)}</span>
-          <span className="stat-foot">Simulated billing cycle total</span>
         </div>
         <div className="stat-card">
           <span className="stat-label">Avg Transformer Load (Demo)</span>
@@ -168,7 +160,7 @@ export function DivisionsPage({
           }))}
           height={260}
           series={[
-            { key: "total", label: "Total", color: "var(--pm-surface-active)" },
+            { key: "total", label: "Total", color: "var(--pm-accent)" },
             { key: "pending", label: "Pending / Active", color: "var(--pm-warning)" },
             { key: "resolved", label: "Resolved", color: "var(--pm-success)" },
             { key: "urgent", label: "Urgent", color: "var(--pm-danger)" },
@@ -191,16 +183,16 @@ export function DivisionsPage({
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
                 <div>
                   <div className="mono" style={{ fontSize: 11.5, color: "var(--pm-info)" }}>{d.id}</div>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: "var(--pm-on-solid)", marginTop: 2 }}>{d.name}</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: "var(--pm-text)", marginTop: 2 }}>{d.name}</div>
                 </div>
-                <Building2 size={17} style={{ color: isSelected ? "var(--pm-info)" : "var(--pm-border)", flexShrink: 0 }} />
+                <Building2 size={17} style={{ color: isSelected ? "var(--pm-info)" : "var(--pm-muted)", flexShrink: 0 }} />
               </div>
 
               <div style={{ fontSize: 12, color: "var(--pm-text-soft)" }} className="mono">
-                {d.demoConsumptionGWh.toFixed(2)} GWh · {d.demoPeakDemandMW} MW · {formatINR(d.demoBillAmountINR)}
+                {d.demoConsumptionGWh.toFixed(2)} GWh · {d.demoPeakDemandMW} MW
               </div>
 
-              <div style={{ fontSize: 11.5, color: "var(--pm-border)" }}>
+              <div style={{ fontSize: 11.5, color: "var(--pm-muted)" }}>
                 Demo Weather: {d.demoWeather.tempC}°C ({d.demoWeather.condition}) · Load: {d.demoTransformerLoadPct}%
               </div>
 
@@ -232,9 +224,9 @@ export function DivisionsPage({
               </div>
 
               <div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, color: "var(--pm-border)", marginBottom: 5 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, color: "var(--pm-muted)", marginBottom: 5 }}>
                   <span>Resolution Rate</span>
-                  <span className="mono" style={{ color: "var(--pm-on-solid)" }}>{d.resolutionRate}%</span>
+                  <span className="mono" style={{ color: "var(--pm-text)" }}>{d.resolutionRate}%</span>
                 </div>
                 <div className="progress-track">
                   <div className="progress-fill green" style={{ width: `${d.resolutionRate}%` }} />

@@ -564,7 +564,4 @@
     flex-direction: column;
     align-items: flex-start;
   }
-  .topbar-lang-text {
-    display: none;
-  }
 }

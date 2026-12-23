@@ -81,10 +81,10 @@ export function TopBar({
     <header className="topbar">
       <div className="topbar-left">
         <div className="mobile-brand-mark" aria-hidden="true">
-          <Zap size={17} strokeWidth={2.5} />
+          <img src="/logo.png" alt="" />
         </div>
         <div className="topbar-title-group">
-          <div className="topbar-breadcrumb">Power Monitor / {currentNav.group}</div>
+          <div className="topbar-breadcrumb">Smart Utility Management System / {currentNav.group}</div>
           <h1 className="topbar-title">{currentNav.label}</h1>
         </div>
       </div>
@@ -120,7 +120,7 @@ export function TopBar({
         {open && query.trim() && (
           <div className="search-dropdown" role="listbox">
             {totalMatches === 0 ? (
-              <div style={{ padding: "18px 12px", textAlign: "center", color: "var(--pm-border)", fontSize: 13 }}>
+              <div style={{ padding: "18px 12px", textAlign: "center", color: "var(--pm-muted)", fontSize: 13 }}>
                 No matching records for &ldquo;{query}&rdquo;.
               </div>
             ) : (
@@ -176,7 +176,7 @@ export function TopBar({
                             {e.designation} · {e.subdivision}
                           </span>
                         </div>
-                        <span style={{ fontSize: 12, color: "var(--pm-border)" }}>{e.availability}</span>
+                        <span style={{ fontSize: 12, color: "var(--pm-muted)" }}>{e.availability}</span>
                       </button>
                     ))}
                   </div>

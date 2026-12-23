@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
-import { IconBolt, IconSearch, IconClose, IconRefresh } from './Icons.jsx';
+import { IconSearch, IconClose, IconRefresh } from './Icons.jsx';
 import { evaluateDeadlineInfo } from '../../utils/authority/calculations.js';
 import { OFFICER_ROSTER } from '../../services/authorityDemoData.js';
 import ThemeToggle from '../ui/ThemeToggle.jsx';
@@ -145,9 +145,9 @@ export function TopBar({
       <div className="topbar-left">
         <div className="mobile-brand-lockup">
           <div className="brand-mark">
-            <IconBolt size={16} />
+            <img src="/logo.png" alt="Smart Utility Management System logo" />
           </div>
-          <span className="brand-title" style={{ fontSize: 13 }}>POWER MONITOR</span>
+          <span className="brand-title" style={{ fontSize: 12 }}>Smart Utility Management System</span>
         </div>
 
         <div className="topbar-title-group">

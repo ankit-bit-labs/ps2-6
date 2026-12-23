@@ -26,10 +26,10 @@
   --text-muted: var(--pm-muted);
 
   /* Brand & Semantic Accents */
-  --accent-blue: var(--pm-surface-active);
-  --accent-blue-hover: var(--pm-surface-active);
+  --accent-blue: var(--pm-accent);
+  --accent-blue-hover: var(--pm-accent);
   --accent-electric: var(--pm-info);
-  --accent-blue-soft: color-mix(in srgb, var(--pm-surface-active) 16%, transparent);
+  --accent-blue-soft: color-mix(in srgb, var(--pm-accent) 16%, transparent);
 
   --status-green: var(--pm-success);
   --status-green-text: var(--pm-success);
@@ -93,7 +93,7 @@
 
 .module-field-worker {
   background-image:
-    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--pm-surface-active) 14%, transparent), transparent 36%),
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--pm-accent) 14%, transparent), transparent 36%),
     radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--pm-info) 8%, transparent), transparent 32%),
     linear-gradient(180deg, var(--pm-bg) 0%, var(--pm-bg-soft) 100%);
   background-attachment: fixed;
@@ -124,8 +124,15 @@
 }
 
 .module-field-worker button:disabled {
-  opacity: 0.52;
+  opacity: 1;
   cursor: not-allowed;
+}
+
+.module-field-worker .btn:disabled {
+  background: var(--pm-bg-soft);
+  border-color: var(--pm-border);
+  color: var(--pm-muted);
+  box-shadow: none;
 }
 
 .module-field-worker a {
@@ -206,7 +213,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 0 14px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 90%, transparent);
+  background: var(--pm-panel);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--border-subtle);
@@ -229,8 +236,8 @@
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: linear-gradient(135deg, var(--pm-surface-active) 0%, var(--pm-info) 100%);
-  color: var(--pm-on-solid);
+  background: linear-gradient(135deg, var(--pm-accent) 0%, var(--pm-info) 100%);
+  color: var(--pm-accent-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -275,8 +282,8 @@
   height: 17px;
   padding: 0 4px;
   border-radius: 999px;
-  background: var(--status-red);
-  color: var(--pm-on-solid);
+  background: var(--pm-danger-solid);
+  color: var(--pm-danger-on-solid);
   font-size: 10px;
   font-weight: 700;
   font-family: var(--font-mono);
@@ -335,7 +342,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: stretch;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 94%, transparent);
+  background: var(--pm-panel);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-top: 1px solid var(--border-subtle);
@@ -363,7 +370,7 @@
 
 .module-field-worker .bottom-nav-btn.active {
   color: var(--accent-electric);
-  background: color-mix(in srgb, var(--pm-surface-active) 12%, transparent);
+  background: var(--pm-accent-soft);
 }
 
 .module-field-worker .bottom-nav-badge {
@@ -374,8 +381,8 @@
   height: 15px;
   padding: 0 3px;
   border-radius: 999px;
-  background: var(--status-red);
-  color: var(--pm-on-solid);
+  background: var(--pm-danger-solid);
+  color: var(--pm-danger-on-solid);
   font-size: 9px;
   font-weight: 700;
   font-family: var(--font-mono);
@@ -688,21 +695,22 @@
 }
 
 .module-field-worker .btn-primary {
-  background: var(--accent-blue);
-  color: var(--pm-on-solid);
+  background: var(--pm-accent);
+  color: var(--pm-accent-ink);
 }
 
 .module-field-worker .btn-primary:hover:not(:disabled) {
-  background: var(--accent-blue-hover);
+  background: var(--pm-accent-strong);
 }
 
 .module-field-worker .btn-success {
-  background: var(--pm-surface-hover);
-  color: var(--pm-on-solid);
+  background: var(--pm-success);
+  color: var(--pm-accent-ink);
 }
 
 .module-field-worker .btn-success:hover:not(:disabled) {
-  background: var(--pm-surface-hover);
+  background: var(--pm-success);
+  filter: brightness(0.94);
 }
 
 .module-field-worker .btn-danger {
@@ -789,9 +797,9 @@
 }
 
 .module-field-worker .filter-btn.active {
-  background: var(--accent-blue);
-  border-color: var(--accent-blue);
-  color: var(--pm-on-solid);
+  background: var(--pm-accent);
+  border-color: var(--pm-accent);
+  color: var(--pm-accent-ink);
   font-weight: 600;
 }
 
@@ -911,7 +919,7 @@
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-md);
   padding: 16px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent);
+  background: var(--pm-bg-soft);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -925,7 +933,7 @@
 
 .module-field-worker .upload-zone:hover {
   border-color: var(--accent-electric);
-  background: color-mix(in srgb, var(--pm-surface-active) 8%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 8%, transparent);
 }
 
 .module-field-worker .upload-preview {
@@ -950,7 +958,7 @@
   padding: 8px 12px;
   font-size: 12px;
   color: var(--text-secondary);
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 92%, transparent);
+  background: var(--pm-bg-soft);
 }
 
 /* Alert Callouts (no thick left border — hairline all around) */
@@ -1426,7 +1434,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 90%, transparent);
+  background: var(--pm-panel);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
   display: flex;
@@ -1436,7 +1444,7 @@
 }
 
 .module-field-worker .map-ctrl-btn:hover {
-  background: color-mix(in srgb, var(--pm-surface-active) 30%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 30%, transparent);
 }
 
 .module-field-worker .map-legend {
@@ -1445,7 +1453,7 @@
   bottom: 12px;
   padding: 8px 12px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--pm-sidebar-bg) 90%, transparent);
+  background: var(--pm-panel);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-wrap: wrap;
@@ -1483,7 +1491,7 @@
 
 .module-field-worker .loc-item.selected {
   border-color: var(--accent-electric);
-  background: color-mix(in srgb, var(--pm-surface-active) 14%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 14%, transparent);
 }
 
 /* ==========================================================================
@@ -1520,8 +1528,8 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: var(--accent-blue);
-  color: var(--pm-on-solid);
+  background: var(--pm-accent);
+  color: var(--pm-accent-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1821,7 +1829,7 @@
 .module-field-worker .record-response {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--pm-surface-active) 10%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--pm-info) 24%, transparent);
   font-size: 13px;
   color: var(--pm-text);
@@ -1852,7 +1860,7 @@
 }
 
 .module-field-worker .unread-row {
-  background: color-mix(in srgb, var(--pm-surface-active) 8%, transparent);
+  background: color-mix(in srgb, var(--pm-accent) 8%, transparent);
   border-radius: var(--radius-sm);
   padding-left: 12px;
   padding-right: 12px;
@@ -1924,7 +1932,7 @@
   border-radius: 6px;
   background: color-mix(in srgb, var(--pm-bg) 94%, transparent);
   border: 1px solid color-mix(in srgb, var(--pm-info) 45%, transparent);
-  color: var(--pm-on-solid);
+  color: var(--pm-text);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
@@ -1938,7 +1946,7 @@
   height: 16px;
   border-radius: 50%;
   background: var(--pm-info);
-  border: 3px solid var(--pm-on-solid);
+  border: 3px solid var(--pm-panel);
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--pm-info) 25%, transparent);
   z-index: 4;
   pointer-events: none;

@@ -14,7 +14,7 @@ export default function Footer() {
       </div>
       <div className="pm-footer-links">
         <Link to="/profile">Profile</Link>
-        <Link to="/notifications">Notifications</Link>
+        <Link to="/communication">Communication</Link>
         <Link to="/settings">Settings</Link>
         <span className="pm-footer-pill">Demo mode · Local data</span>
       </div>

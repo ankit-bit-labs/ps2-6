@@ -231,7 +231,7 @@ export default function WorkConfirmationPage({
                     </div>
                     <PriorityText priority={activeWork.priority} />
                   </div>
-                  <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--pm-sidebar-text-active)' }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--pm-text)' }}>
                     {activeWork.category} — {activeWork.consumerName}
                   </div>
                   <p style={{ fontSize: 13, color: 'var(--pm-text-soft)' }}>{activeWork.description}</p>
@@ -472,7 +472,7 @@ export default function WorkConfirmationPage({
                     </span>
                     <StatusText status={w.status} />
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-sidebar-text-active)' }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-text)' }}>
                     {w.category} — {w.consumerName}
                   </div>
                   {w.completion && (
@@ -491,7 +491,7 @@ export default function WorkConfirmationPage({
                         </p>
                       )}
                       {w.completion.remarks && (
-                        <p style={{ fontSize: 12, color: 'var(--pm-border)' }}>
+                        <p style={{ fontSize: 12, color: 'var(--pm-muted)' }}>
                           Remarks: {w.completion.remarks}
                         </p>
                       )}

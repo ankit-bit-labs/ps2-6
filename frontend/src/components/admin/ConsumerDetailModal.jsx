@@ -117,7 +117,7 @@ export function ConsumerDetailModal({
           </div>
 
           {consumer.investigationNote && (
-            <div style={{ padding: 12, borderRadius: 10, background: 'color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent)', border: '1px solid var(--border-divider)', marginBottom: 16, fontSize: 12.5, color: 'var(--text-secondary)' }}>
+            <div style={{ padding: 12, borderRadius: 10, background: 'var(--pm-bg-soft)', border: '1px solid var(--border-divider)', marginBottom: 16, fontSize: 12.5, color: 'var(--text-secondary)' }}>
               <strong>Meter Health Note:</strong> {consumer.investigationNote}
             </div>
           )}
@@ -127,7 +127,7 @@ export function ConsumerDetailModal({
               <IconBolt size={16} />
               <h3 style={{ fontSize: 15 }}>6-Month Consumption History (kWh)</h3>
             </div>
-            <div style={{ padding: '12px 12px 6px', borderRadius: 12, background: 'color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent)', border: '1px solid var(--border-divider)' }}>
+            <div style={{ padding: '12px 12px 6px', borderRadius: 12, background: 'var(--pm-bg-soft)', border: '1px solid var(--border-divider)' }}>
               <BarChart items={historyItems} height={190} unit="kWh" />
             </div>
           </div>
@@ -138,7 +138,7 @@ export function ConsumerDetailModal({
               <h3 style={{ fontSize: 15 }}>Complaint History ({linkedComplaints.length})</h3>
             </div>
             {linkedComplaints.length === 0 ? (
-              <div style={{ padding: 16, borderRadius: 10, background: 'color-mix(in srgb, var(--pm-sidebar-bg) 55%, transparent)', border: '1px solid var(--border-divider)', color: 'var(--text-muted)', fontSize: 13 }}>
+              <div style={{ padding: 16, borderRadius: 10, background: 'var(--pm-bg-soft)', border: '1px solid var(--border-divider)', color: 'var(--text-muted)', fontSize: 13 }}>
                 No complaints registered for this meter alias.
               </div>
             ) : (

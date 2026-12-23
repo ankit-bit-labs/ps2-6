@@ -75,7 +75,7 @@ export default function HomePage({
   const isActive = profile.status === 'Active';
 
   return (
-    <div className="page-stack animate-page">
+    <div className="page-stack consumer-home animate-page">
       {/* Sample / Demo Data Honesty Notice */}
       <div className="sample-banner" role="note">
         <InfoIcon size={17} />
@@ -263,7 +263,7 @@ export default function HomePage({
               </span>
             </div>
             <div>
-              <div className={`status-inline ${meterStatusConfig.colorClass}`} style={{ fontSize: '1.15rem' }}>
+              <div className={`status-inline kpi-status ${meterStatusConfig.colorClass}`}>
                 {meterStatusConfig.label}
               </div>
             </div>
@@ -335,9 +335,9 @@ export default function HomePage({
             <div className="preview-list">
               {recentNotifications.map((item) => {
                 const statusClass =
-                  item.severity === 'urgent'
+                  item.priority === 'emergency'
                     ? 'critical'
-                    : item.severity === 'warning'
+                    : item.priority === 'important'
                       ? 'warning'
                       : 'info';
                 return (
@@ -354,7 +354,7 @@ export default function HomePage({
                     <div className="meta-line">
                       <span>{t.notifications.categories[item.category] || item.category}</span>
                       <span className="meta-sep" aria-hidden="true">·</span>
-                      <span className="tabular">{formatDateTime(item.timestamp, language)}</span>
+                      <span className="tabular">{formatDateTime(item.createdAt, language)}</span>
                     </div>
                   </div>
                 );

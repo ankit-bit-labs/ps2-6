@@ -1,0 +1,183 @@
+/* =========================================================
+   POWER MONITOR — DESIGN TOKENS & BASE RESET (Pure CSS3)
+   ========================================================= */
+
+:root {
+  /* Palette: Deep Navy & Electric Blue */
+  --bg-canvas: var(--pm-bg);
+  --bg-canvas-elevated: var(--pm-panel);
+  --bg-sidebar: color-mix(in srgb, var(--pm-bg-soft) 88%, transparent);
+  --bg-topbar: color-mix(in srgb, var(--pm-bg) 78%, transparent);
+  --bg-surface: color-mix(in srgb, var(--pm-input-bg) 72%, transparent);
+  --bg-surface-strong: color-mix(in srgb, var(--pm-surface) 90%, transparent);
+  --bg-surface-hover: color-mix(in srgb, var(--pm-surface-hover) 85%, transparent);
+  --bg-input: color-mix(in srgb, var(--pm-sidebar-bg) 80%, transparent);
+  --bg-modal: color-mix(in srgb, var(--pm-panel) 96%, transparent);
+
+  /* Electric Blue Accents (10% budget) */
+  --accent: var(--pm-surface-active);
+  --accent-bright: var(--pm-accent-strong);
+  --accent-deep: var(--pm-surface-active);
+  --accent-soft: color-mix(in srgb, var(--pm-surface-active) 14%, transparent);
+  --accent-soft-strong: color-mix(in srgb, var(--pm-surface-active) 24%, transparent);
+  --accent-glow: 0 0 24px color-mix(in srgb, var(--pm-surface-active) 26%, transparent);
+  --accent-glow-sm: 0 0 12px color-mix(in srgb, var(--pm-surface-active) 22%, transparent);
+
+  /* Hairline Borders */
+  --border-subtle: color-mix(in srgb, var(--pm-accent-strong) 14%, transparent);
+  --border-hover: color-mix(in srgb, var(--pm-accent-strong) 34%, transparent);
+  --border-focus: color-mix(in srgb, var(--pm-surface-active) 65%, transparent);
+
+  /* Semantic Status Colors (paired with text + icons) */
+  --status-normal: var(--pm-success);
+  --status-normal-soft: color-mix(in srgb, var(--pm-success) 13%, transparent);
+  --status-normal-border: color-mix(in srgb, var(--pm-success) 32%, transparent);
+
+  --status-warning: var(--pm-warning);
+  --status-warning-soft: color-mix(in srgb, var(--pm-warning) 13%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--pm-warning) 34%, transparent);
+
+  --status-critical: var(--pm-danger);
+  --status-critical-soft: color-mix(in srgb, var(--pm-danger) 13%, transparent);
+  --status-critical-border: color-mix(in srgb, var(--pm-danger) 34%, transparent);
+
+  /* Typography Colors */
+  --text-primary: var(--pm-sidebar-text-active);
+  --text-secondary: var(--pm-text-soft);
+  --text-muted: var(--pm-muted);
+  --text-inverse: var(--pm-sidebar-bg);
+
+  /* Font Families */
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif;
+  --font-body: 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans Oriya', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout Dimensions */
+  --sidebar-width: 262px;
+  --topbar-height: 68px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-smooth: 260ms var(--ease-out);
+
+  /* Elevation */
+  --shadow-card: 0 12px 32px color-mix(in srgb, var(--pm-overlay) 38%, transparent);
+  --shadow-modal: 0 24px 64px color-mix(in srgb, var(--pm-overlay) 62%, transparent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 18% -10%, color-mix(in srgb, var(--pm-faint) 28%, transparent), transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 8%, color-mix(in srgb, var(--pm-surface-active) 16%, transparent), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 105%, color-mix(in srgb, var(--pm-surface-hover) 22%, transparent), transparent 65%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: hidden;
+  letter-spacing: 0.008em;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--pm-bg) 60%, transparent);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--pm-accent-strong) 28%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--pm-accent-strong) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

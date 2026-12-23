@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calculateElectricityBill, calculateUnitsConsumed } from '../../utils/consumerBilling.js';
+import { buildBills, buildYearlyBills } from '../../utils/consumerBillUtils.js';
 import { complaintToTicketPayload, ticketToComplaint } from '../ticketMapper.js';
 import { ApiError, apiRequest, isLiveMode } from '../api.js';
 
@@ -16,6 +17,52 @@ describe('consumerBilling parity with backend', () => {
   it('never returns negative units', () => {
     expect(calculateUnitsConsumed(100, 120)).toBe(0);
     expect(calculateUnitsConsumed(150.5, 100.25)).toBe(50.25);
+  });
+});
+
+describe('yearly bill summaries', () => {
+  const meter = {
+    history: [
+      { date: '2025-12-18', units: 100 },
+      { date: '2026-01-18', units: 200 },
+      { date: '2026-01-25', units: 250 },
+      { date: '2026-02-18', units: 200 },
+    ],
+  };
+
+  it('applies slabs per month, counts each month once and uses the reading year', () => {
+    const bills = buildBills(meter, {});
+    const [y2026, y2025] = buildYearlyBills(meter, bills);
+    const expected2026 = Number(
+      (calculateElectricityBill(250).total + calculateElectricityBill(200).total).toFixed(2)
+    );
+    expect(y2026.year).toBe(2026);
+    expect(y2026.monthCount).toBe(2);
+    expect(y2026.totalUnits).toBe(450);
+    expect(y2026.totalAmount).toBe(expected2026);
+    // 450 units billed as one block would differ from two monthly slabs.
+    expect(y2026.totalAmount).not.toBe(calculateElectricityBill(450).total);
+    expect(y2025.year).toBe(2025);
+    expect(y2025.monthCount).toBe(1);
+  });
+
+  it('reports mismatches against existing bills', () => {
+    const uniqueMeter = {
+      history: [
+        { date: '2026-01-18', units: 200 },
+        { date: '2026-02-18', units: 200 },
+      ],
+    };
+    const bills = buildBills(uniqueMeter, {});
+    const tampered = bills.map((bill) =>
+      bill.date === '2026-02-18' ? { ...bill, amount: bill.amount + 5 } : bill
+    );
+    const [y2026] = buildYearlyBills(uniqueMeter, tampered);
+    expect(y2026.mismatches).toHaveLength(1);
+    expect(y2026.mismatches[0].monthKey).toBe('2026-02');
+    expect(y2026.mismatches[0].billAmount).toBe(
+      Number((y2026.mismatches[0].calculatedAmount + 5).toFixed(2))
+    );
   });
 });
 

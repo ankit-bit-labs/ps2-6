@@ -86,3 +86,91 @@ export const buildBills = (meter, payments = {}) => {
   });
   return bills.reverse();
 };
+
+const monthKeyOf = (isoDate) =>
+  typeof isoDate === 'string' && /^\d{4}-\d{2}/.test(isoDate) ? isoDate.slice(0, 7) : '';
+
+/**
+ * Builds one summary per year (newest first) from the meter history.
+ * Each billing month is counted once (keyed by the reading date's YYYY-MM),
+ * the reading date decides which year a month belongs to, and the monthly
+ * tariff (slabs, fixed charge, duty) is applied per month before summing.
+ * Months that already have a bill are checked against their calculated amount.
+ */
+export const buildYearlyBills = (meter, bills = []) => {
+  const history = Array.isArray(meter?.history) ? meter.history : [];
+  const monthsByKey = new Map();
+
+  history.forEach((row) => {
+    const key = monthKeyOf(row?.date);
+    const units = Number(row?.units);
+    if (!key || !Number.isFinite(units)) return;
+    // History is chronological, so a later row for the same month supersedes it.
+    monthsByKey.set(key, { key, date: row.date, units: Math.max(0, units) });
+  });
+
+  const billsByMonth = new Map();
+  (Array.isArray(bills) ? bills : []).forEach((bill) => {
+    const key = monthKeyOf(bill?.date);
+    if (!key) return;
+    if (!billsByMonth.has(key)) billsByMonth.set(key, []);
+    billsByMonth.get(key).push(bill);
+  });
+
+  const years = new Map();
+  monthsByKey.forEach((row) => {
+    const year = Number(row.key.slice(0, 4));
+    if (!years.has(year)) years.set(year, []);
+    years.get(year).push(row);
+  });
+
+  return [...years.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .map(([year, rows]) => {
+      rows.sort((a, b) => a.key.localeCompare(b.key));
+      const months = rows.map((row) => {
+        const breakdown = calculateElectricityBill(row.units);
+        return {
+          key: row.key,
+          date: row.date,
+          period: periodLabel(row.date, { month: 'long', year: 'numeric' }),
+          units: breakdown.units,
+          amount: breakdown.total,
+        };
+      });
+
+      const totalUnits = Number(
+        months.reduce((sum, month) => sum + month.units, 0).toFixed(2)
+      );
+      const totalAmount = Number(
+        months.reduce((sum, month) => sum + month.amount, 0).toFixed(2)
+      );
+
+      const mismatches = [];
+      months.forEach((month) => {
+        (billsByMonth.get(month.key) || []).forEach((bill) => {
+          const billAmount = Number(bill?.amount);
+          const differs =
+            !Number.isFinite(billAmount) || Math.abs(billAmount - month.amount) > 0.005;
+          if (differs) {
+            mismatches.push({
+              monthKey: month.key,
+              period: bill?.period || month.period,
+              billId: bill?.id || '',
+              billAmount: Number.isFinite(billAmount) ? billAmount : null,
+              calculatedAmount: month.amount,
+            });
+          }
+        });
+      });
+
+      return {
+        year,
+        months,
+        monthCount: months.length,
+        totalUnits,
+        totalAmount,
+        mismatches,
+      };
+    });
+};

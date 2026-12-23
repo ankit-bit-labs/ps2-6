@@ -206,7 +206,7 @@ export function ComplaintAnalysisView({
                       tone={complaint.workerConfirmed ? "green" : "yellow"}
                     />
                   </div>
-                  <p style={{ fontSize: 12, color: "var(--pm-border)" }}>
+                  <p style={{ fontSize: 12, color: "var(--pm-muted)" }}>
                     {assignedEmployee ? assignedEmployee.name : "No employee assigned yet"}
                   </p>
                   <button
@@ -239,7 +239,7 @@ export function ComplaintAnalysisView({
                       }
                     />
                   </div>
-                  <p style={{ fontSize: 12, color: "var(--pm-border)" }}>{complaint.consumerName}</p>
+                  <p style={{ fontSize: 12, color: "var(--pm-muted)" }}>{complaint.consumerName}</p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button
                       type="button"

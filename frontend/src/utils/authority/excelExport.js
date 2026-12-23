@@ -85,7 +85,7 @@ export function exportComplaintsToExcel({
   ).length;
 
   const summaryRows = [
-    { Field: 'Application', Value: 'POWER MONITOR – AUTHORITY PORTAL' },
+    { Field: 'Application', Value: 'SMART UTILITY MANAGEMENT SYSTEM – AUTHORITY PORTAL' },
     { Field: 'Privacy Notice', Value: 'Aliases only ("Meter 001") — no real PII, phone, or email exported' },
     { Field: 'Report Filter', Value: filterLabel },
     { Field: 'Exported By', Value: exportedBy },

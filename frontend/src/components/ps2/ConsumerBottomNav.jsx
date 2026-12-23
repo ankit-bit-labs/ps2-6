@@ -25,7 +25,7 @@ export default function BottomNav({
     { id: 'account', label: t.bottomNav.account, Icon: UserIcon },
   ];
 
-  const isMoreActive = activePage === 'support' || activePage === 'language';
+  const isMoreActive = activePage === 'support';
 
   return (
     <nav className="mobile-bottom-nav" aria-label="Mobile navigation">

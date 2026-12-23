@@ -84,7 +84,7 @@ export default function AuthorityDashboard() {
           </span>
           <h2>Welcome back, {user?.fullName?.split(' ')[0] || 'Authority'}</h2>
           <p>
-            One command center for every Power Monitor workspace. Jump into any dashboard, manage
+            One command center for every Smart Utility Management System workspace. Jump into any dashboard, manage
             accounts and tune role permissions without signing in again.
           </p>
         </div>

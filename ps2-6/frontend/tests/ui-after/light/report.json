@@ -1,0 +1,520 @@
+[
+  {
+    "role": "consumer",
+    "route": "/dashboard",
+    "file": "consumer_dashboard.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/usage",
+    "file": "consumer_usage.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/history",
+    "file": "consumer_history.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/anomaly-alerts",
+    "file": "consumer_anomaly-alerts.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/peak-demand",
+    "file": "consumer_peak-demand.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/transformer-health",
+    "file": "consumer_transformer-health.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/segment-insight",
+    "file": "consumer_segment-insight.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/complaints",
+    "file": "consumer_complaints.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/tracking",
+    "file": "consumer_tracking.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/segment",
+    "file": "consumer_segment.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/segment-dashboard",
+    "file": "consumer_segment-dashboard.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/fraud",
+    "file": "consumer_fraud.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/fraud-monitoring",
+    "file": "consumer_fraud-monitoring.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/anomaly",
+    "file": "consumer_anomaly.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/anomaly-dashboard",
+    "file": "consumer_anomaly-dashboard.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/bill",
+    "file": "consumer_bill.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/consumption",
+    "file": "consumer_consumption.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/consumption-alert",
+    "file": "consumer_consumption-alert.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/complaints-status",
+    "file": "consumer_complaints-status.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/demand-forecasting",
+    "file": "consumer_demand-forecasting.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/demand-peak",
+    "file": "consumer_demand-peak.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/energy-report",
+    "file": "consumer_energy-report.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/forecast",
+    "file": "consumer_forecast.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/fraud-analysis",
+    "file": "consumer_fraud-analysis.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/fraud-dashboard",
+    "file": "consumer_fraud-dashboard.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/fraud-detection",
+    "file": "consumer_fraud-detection.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/meter",
+    "file": "consumer_meter.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/meter-monitoring",
+    "file": "consumer_meter-monitoring.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/monitoring",
+    "file": "consumer_monitoring.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/notifications",
+    "file": "consumer_notifications.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/personal-profile",
+    "file": "consumer_personal-profile.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/peak",
+    "file": "consumer_peak.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/profile",
+    "file": "consumer_profile.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/report",
+    "file": "consumer_report.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/reports",
+    "file": "consumer_reports.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/settings",
+    "file": "consumer_settings.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/smart-meter",
+    "file": "consumer_smart-meter.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/smart-meter-overview",
+    "file": "consumer_smart-meter-overview.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/theft-detection",
+    "file": "consumer_theft-detection.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/usage-analysis",
+    "file": "consumer_usage-analysis.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/usage-history",
+    "file": "consumer_usage-history.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/user",
+    "file": "consumer_user.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/user-dashboard",
+    "file": "consumer_user-dashboard.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/user-settings",
+    "file": "consumer_user-settings.png",
+    "errors": []
+  },
+  {
+    "role": "consumer",
+    "route": "/usage-overview",
+    "file": "consumer_usage-overview.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/grievance",
+    "file": "grievance_grievance.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/agents",
+    "file": "grievance_agents.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/complaints-dashboard",
+    "file": "grievance_complaints-dashboard.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/complaints",
+    "file": "grievance_complaints.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/consumers",
+    "file": "grievance_consumers.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/field-workers",
+    "file": "grievance_field-workers.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/inform-department",
+    "file": "grievance_inform-department.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/issues",
+    "file": "grievance_issues.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/monitoring",
+    "file": "grievance_monitoring.png",
+    "errors": []
+  },
+  {
+    "role": "grievance",
+    "route": "/settings",
+    "file": "grievance_settings.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/field-worker",
+    "file": "fieldworker_field-worker.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/attendance",
+    "file": "fieldworker_attendance.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/inventory",
+    "file": "fieldworker_inventory.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/power-quality",
+    "file": "fieldworker_power-quality.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/qr-scanner",
+    "file": "fieldworker_qr-scanner.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/tasks",
+    "file": "fieldworker_tasks.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/toolbox",
+    "file": "fieldworker_toolbox.png",
+    "errors": []
+  },
+  {
+    "role": "fieldworker",
+    "route": "/training",
+    "file": "fieldworker_training.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/authority",
+    "file": "authority_authority.png",
+    "errors": [
+      "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+    ]
+  },
+  {
+    "role": "authority",
+    "route": "/admin",
+    "file": "authority_admin.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/administration",
+    "file": "authority_administration.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/billing",
+    "file": "authority_billing.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/complaints",
+    "file": "authority_complaints.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/consumption",
+    "file": "authority_consumption.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/customers",
+    "file": "authority_customers.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/maintenance",
+    "file": "authority_maintenance.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/meter-data",
+    "file": "authority_meter-data.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/reports",
+    "file": "authority_reports.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/settings",
+    "file": "authority_settings.png",
+    "errors": []
+  },
+  {
+    "role": "authority",
+    "route": "/users",
+    "file": "authority_users.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/analytics",
+    "file": "analytics_analytics.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/analyst",
+    "file": "analytics_analyst.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/customer-segmentation",
+    "file": "analytics_customer-segmentation.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/data-explorer",
+    "file": "analytics_data-explorer.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/demand-analysis",
+    "file": "analytics_demand-analysis.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/fraud-detection",
+    "file": "analytics_fraud-detection.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/grid-monitoring",
+    "file": "analytics_grid-monitoring.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/revenue",
+    "file": "analytics_revenue.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/settings",
+    "file": "analytics_settings.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/usage-analytics",
+    "file": "analytics_usage-analytics.png",
+    "errors": []
+  },
+  {
+    "role": "analytics",
+    "route": "/visualization",
+    "file": "analytics_visualization.png",
+    "errors": []
+  }
+]

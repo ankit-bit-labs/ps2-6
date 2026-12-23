@@ -93,7 +93,7 @@ export default function NotificationsModal({
                       {formatDateTime(n.timestamp)}
                     </span>
                   </div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-sidebar-text-active)' }}>{n.title}</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--pm-text)' }}>{n.title}</div>
                   <div style={{ fontSize: 13, color: 'var(--pm-text-soft)' }}>{n.message}</div>
                 </button>
               ))}
